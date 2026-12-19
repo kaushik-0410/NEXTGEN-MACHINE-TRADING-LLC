@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Products Catalogue | NextGen Machine Trading LLC</title>
+  <meta name="description" content="Browse textile and garment production machinery from NextGen Machine Trading LLC across sewing, embroidery, DTF printing, CO2 laser cutting, laundry, threads, spare parts, and software.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to main content</a>
+
+  <header class="site-header">
+    <div class="container site-header__inner">
+      <a class="brand-lockup" href="index.html" aria-label="NextGen Machine Trading LLC Home">
+        <span class="brand-lockup__text">
+          <span class="brand-lockup__name">NextGen Machine Trading LLC</span>
+          <span class="brand-lockup__sub">Create more, produce smarter.</span>
+        </span>
+        <img class="brand-lockup__logo" src="assets/images/logo-nextgen-attached.jpg" alt="NextGen Machine Trading LLC logo">
+      </a>
+
+      <nav class="main-nav" aria-label="Primary navigation">
+        <ul class="main-nav__list">
+          <li><a class="main-nav__link" href="index.html">Home</a></li>
+          <li><a class="main-nav__link" href="about.html">About Us</a></li>
+          <li><a class="main-nav__link" href="products.html" aria-current="page">Products</a></li>
+          <li><a class="main-nav__link" href="services.html">Services</a></li>
+          <li><a class="main-nav__link" href="contact.html">Contact</a></li>
+        </ul>
+        <a class="btn btn--primary btn--sm main-nav__cta" href="contact.html">Get a Quote</a>
+      </nav>
+
+      <button type="button" class="nav-toggle" data-nav-toggle aria-expanded="false" aria-controls="mobile-drawer" aria-label="Toggle navigation menu">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+          <line x1="3" y1="6" x2="21" y2="6"></line>
+          <line x1="3" y1="12" x2="21" y2="12"></line>
+          <line x1="3" y1="18" x2="21" y2="18"></line>
+        </svg>
+      </button>
+    </div>
+
+    <nav id="mobile-drawer" class="mobile-nav" data-mobile-nav aria-label="Mobile navigation" hidden>
+      <ul class="mobile-nav__list">
+        <li><a class="mobile-nav__link" href="index.html">Home</a></li>
+        <li><a class="mobile-nav__link" href="about.html">About Us</a></li>
+        <li><a class="mobile-nav__link" href="products.html" aria-current="page">Products</a></li>
+        <li><a class="mobile-nav__link" href="services.html">Services</a></li>
+        <li><a class="mobile-nav__link" href="contact.html">Contact</a></li>
+      </ul>
+      <a class="btn btn--primary mobile-nav__cta" href="contact.html">Get a Quote</a>
+    </nav>
+  </header>
+
+  <main id="main-content">
+    <section class="page-banner">
+      <div class="container page-banner__inner">
+        <nav class="breadcrumb" aria-label="Breadcrumb">
+          <a href="index.html">Home</a>
+          <span aria-hidden="true">/</span>
+          <span>Products</span>
+        </nav>
+        <span class="eyebrow">Equipment Catalogue</span>
+        <h1 class="heading-display heading-xl">Production Machinery &amp; Solutions</h1>
+        <p class="lead">
+          Filter by production category or search across our machinery range serving the GCC, India, and African region. Request commercial quotations directly from any product page.
+        </p>
+      </div>
+    </section>
+
+    <section class="section section--tint">
+      <div class="container">
+        <div class="catalog-controls" role="region" aria-label="Product catalogue filters">
+          <div class="filter-pills" data-filter-pills></div>
+          <div class="catalog-search">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+            <label class="sr-only" for="catalog-search-input">Search machinery</label>
+            <input id="catalog-search-input" type="search" data-catalog-search placeholder="Search model, category, or material...">
+          </div>
+        </div>
+
+        <p style="margin: 0 0 20px; font-size: 0.9rem; font-weight: 600; color: var(--text-muted);" data-catalog-count aria-live="polite"></p>
+
+        <div class="machines-grid" data-catalog-grid></div>
+      </div>
+    </section>
+
+    <section class="trust-band">
+      <div class="container" style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:20px;">
+        <div>
+          <h2 class="heading-display heading-md" style="margin:0 0 6px;">Looking for a Specific Model or Brand?</h2>
+          <p style="margin:0;color:rgba(255,255,255,0.92);">Speak with our sales team serving the GCC, India, and African region for stock availability, specifications, and pricing.</p>
+        </div>
+        <div style="display:flex;flex-wrap:wrap;gap:12px;">
+          <a class="btn btn--dark" href="contact.html">Request a Quote</a>
+          <a class="btn btn--outline-light" href="https://wa.me/971507346749" target="_blank" rel="noopener noreferrer">WhatsApp +971 50 734 6749</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <a class="brand-lockup" href="index.html">
+            <span class="brand-lockup__badge">
+              <img src="assets/images/logo-nextgen.png" alt="NextGen Sewing Machines logo">
+            </span>
+            <span class="brand-lockup__text">
+              <span class="brand-lockup__name">NextGen Machine Trading LLC</span>
+              <span class="brand-lockup__sub">Create more, produce smarter.</span>
+            </span>
+          </a>
+          <p class="footer-desc">
+            Supplier of industrial sewing, embroidery, printing, laser cutting, and laundry machinery serving the GCC, India, and African region with pre-sales and post-sales support.
+          </p>
+        </div>
+        <div>
+          <h3 class="footer-heading">Quick Links</h3>
+          <ul class="footer-links">
+            <li><a href="index.html">Home</a></li>
+            <li><a href="about.html">About Us</a></li>
+            <li><a href="products.html">Products</a></li>
+            <li><a href="services.html">Services</a></li>
+            <li><a href="contact.html">Contact &amp; Quote</a></li>
+          </ul>
+        </div>
+        <div>
+          <h3 class="footer-heading">Product Categories</h3>
+          <ul class="footer-links">
+            <li><a href="products.html?category=sewing-machines">Sewing machines</a></li>
+            <li><a href="products.html?category=embroidery-machines">Embroidery machines</a></li>
+            <li><a href="products.html?category=printing-machines">Printing machines</a></li>
+            <li><a href="products.html?category=laser-cutting-machines">Laser cutting machines</a></li>
+            <li><a href="products.html?category=laundry-machines">Laundry machines</a></li>
+            <li><a href="products.html?category=threads">Threads</a></li>
+            <li><a href="products.html?category=spare-parts">Spare parts</a></li>
+            <li><a href="products.html?category=software">Software</a></li>
+          </ul>
+        </div>
+        <div>
+          <h3 class="footer-heading">Contact Details</h3>
+          <ul class="footer-contact">
+            <li>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+              <span><a href="tel:+971507346749">+971 50 734 6749</a> (Phone / WhatsApp)</span>
+            </li>
+            <li>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+              <a href="mailto:info@nextgensewingmachines.com">info@nextgensewingmachines.com</a>
+            </li>
+            <li>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>
+              <a href="https://nextgenmachines.ae" target="_blank" rel="noopener noreferrer">nextgenmachines.ae</a>
+            </li>
+            <li>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="2" width="20" height="20" rx="5" ry="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/></svg>
+              <span>@nextgenmachines · GCC, India &amp; Africa</span>
+            </li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <span>&copy; 2026 NextGen Machine Trading LLC. All rights reserved.</span>
+        <span>GCC, India &amp; African Region · Textile &amp; Garment Machinery</span>
+      </div>
+    </div>
+  </footer>
+
+  <script src="js/catalog-data.js"></script>
+  <script src="js/main.js"></script>
+</body>
+</html>
