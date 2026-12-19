@@ -1,0 +1,378 @@
+/* ==========================================================================
+   NextGen Machine Trading LLC — Verified Catalogue Data & Editable Placeholders
+   NOTE: Only client-verified information and supplied specifications are included.
+   Missing technical values are explicitly flagged as editable placeholders.
+   ========================================================================== */
+
+window.NEXTGEN_DATA = {
+  company: {
+    name: 'NextGen Machine Trading LLC',
+    tagline: 'Create more, produce smarter.',
+    phoneDisplay: '+971 50 734 6749',
+    phoneHref: 'tel:+971507346749',
+    whatsappHref: 'https://wa.me/971507346749',
+    email: 'info@nextgensewingmachines.com',
+    website: 'nextgenmachines.ae',
+    websiteHref: 'https://nextgenmachines.ae',
+    socialHandle: '@nextgenmachines',
+    instagramHandle: '@nextgen_sewing_machines_uae',
+    location: 'UAE Base · Serving GCC, India & African Region'
+  },
+
+  categories: [
+    {
+      id: 'sewing-machines',
+      name: 'Sewing machines',
+      shortDesc: 'Industrial and domestic stitching equipment including lockstitch, overlock, and specialized garment machines.',
+      icon: 'sewing'
+    },
+    {
+      id: 'embroidery-machines',
+      name: 'Embroidery machines',
+      shortDesc: 'Single-head and multi-head tubular embroidery systems built for cap, garment, and fabric embroidery.',
+      icon: 'embroidery'
+    },
+    {
+      id: 'printing-machines',
+      name: 'Printing machines',
+      shortDesc: 'DTF printing systems (A3 and 60 cm), DTG printers, and heat press equipment for garment decoration.',
+      icon: 'printing'
+    },
+    {
+      id: 'laser-cutting-machines',
+      name: 'Laser cutting machines',
+      shortDesc: 'CO₂ laser cutting and engraving systems for fabric, leather, acrylic, wood, MDF, and rubber.',
+      icon: 'laser'
+    },
+    {
+      id: 'laundry-machines',
+      name: 'Laundry machines',
+      shortDesc: 'Commercial laundry, industrial washing, and garment ironing & fusing press systems.',
+      icon: 'laundry'
+    },
+    {
+      id: 'threads',
+      name: 'Threads',
+      shortDesc: 'Industrial sewing and embroidery threads for garment workshops. [Editable placeholder: add thread brands & weights]',
+      icon: 'threads'
+    },
+    {
+      id: 'spare-parts',
+      name: 'Spare parts',
+      shortDesc: 'Replacement components, needles, hooks, belts, and attachments supporting garment and printing lines.',
+      icon: 'parts'
+    },
+    {
+      id: 'software',
+      name: 'Software',
+      shortDesc: 'Embroidery digitizing, RIP printing, and pattern software. [Editable placeholder: confirm supported software titles]',
+      icon: 'software'
+    }
+  ],
+
+  products: [
+    {
+      id: 'galaxy-multi-head-embroidery',
+      name: 'Galaxy Multi-Head Tubular Embroidery Machine',
+      categoryId: 'embroidery-machines',
+      categoryLabel: 'Embroidery Machines',
+      featured: true,
+      badge: 'Ready Stock in UAE',
+      image: 'assets/images/machine-embroidery-galaxy.jpg',
+      gallery: [
+        'assets/images/machine-embroidery-galaxy.jpg',
+        'assets/images/machine-embroidery-closeup.jpg'
+      ],
+      shortSummary: 'Multi-head tubular series (GX1206–GX1218) with 6 to 18 heads and 400 × 450 mm embroidery field for cap, garment, and fabric production.',
+      hoverSpecs: [
+        'Models: GX1206, GX1208, GX1210, GX1212, GX1218',
+        'Heads: 6, 8, 10, 12, or 18 heads',
+        'Needles: 9 / 12 / 15 needles per head',
+        'Embroidery area: 400 × 450 mm (15.7" × 17.7")'
+      ],
+      cardSpecs: [
+        '6 to 18 heads (GX1206–GX1218)',
+        '9 / 12 / 15 needle configurations',
+        '400 × 450 mm embroidery area'
+      ],
+      overview: 'Built for industrial cap, garment, and fabric embroidery operations. Supplied under the Galaxy Multi-Head Series across 6-head to 18-head configurations with ready stock availability in the UAE.',
+      specs: [
+        { label: 'Series', value: 'Galaxy Multi Head Series' },
+        { label: 'Available Models', value: 'GX1206, GX1208, GX1210, GX1212, GX1218' },
+        { label: 'Head Configurations', value: '6 / 8 / 10 / 12 / 18 Heads' },
+        { label: 'Needle Options', value: '9 / 12 / 15 Needles' },
+        { label: 'Embroidery Area', value: '400 × 450 mm (15.7" × 17.7")' },
+        { label: 'Power & Stitch Speed (RPM)', value: '[Editable Placeholder: Add verified max RPM, power rating, and controller model]', placeholder: true }
+      ],
+      variantsTable: {
+        headers: ['Model', 'Heads', 'Needles', 'Emb. Area (mm)', 'N.W / G.W (kg)', 'Packing Size (mm)'],
+        rows: [
+          ['GX1206', '6', '9 / 12 / 15', '400 × 450', '1000 / 1200', '3485 × 1220 × 1440'],
+          ['GX1208', '8', '9 / 12 / 15', '400 × 450', '1200 / 1400', '4285 × 1220 × 1440'],
+          ['GX1210', '10', '9 / 12 / 15', '400 × 450', '1400 / 1700', '5085 × 1220 × 1440'],
+          ['GX1212', '12', '9 / 12 / 15', '400 × 450', '1800 / 2200', '5885 × 1220 × 1440'],
+          ['GX1218', '18', '9 / 12 / 15', '400 × 450', '2700 / 3300', '9000 × 2050 × 1440']
+        ]
+      },
+      applications: ['Cap Embroidery', 'Finished Garments', 'Flat Fabric Embroidery', 'Commercial Embroidery Workshops'],
+      brochureAvailable: false
+    },
+    {
+      id: 'co2-laser-cutting-machine',
+      name: 'CO₂ Laser Cutting & Engraving Machine',
+      categoryId: 'laser-cutting-machines',
+      categoryLabel: 'Laser Cutting Machines',
+      featured: true,
+      badge: 'Cutting & Engraving',
+      image: 'assets/images/machine-co2-laser.jpg',
+      gallery: [
+        'assets/images/machine-co2-laser.jpg'
+      ],
+      shortSummary: 'CO₂ laser system for cutting and engraving fabric, leather, acrylic, wood, MDF, and rubber across apparel and signage workflows.',
+      hoverSpecs: [
+        'Processes: Cutting & engraving',
+        'Materials: Fabric, leather, acrylic, wood, MDF, rubber',
+        'Applications: Fabric & apparel, sign making, industrial use',
+        'Supported by UAE sales, service & spare parts'
+      ],
+      cardSpecs: [
+        'Cuts & engraves fabric, leather & acrylic',
+        'Suited for apparel, signage & craft production',
+        'Sales, service & spare parts support'
+      ],
+      overview: 'Industrial CO₂ laser cutting and engraving machine configured for multi-material production across textile, apparel, signage, and light manufacturing environments.',
+      specs: [
+        { label: 'Laser Type', value: 'CO₂ Laser Cutting & Engraving' },
+        { label: 'Supported Materials', value: 'Acrylic, Wood, Fabric, Leather, MDF, Rubber & more' },
+        { label: 'Working Bed Size', value: '[Editable Placeholder: Add verified cutting area in mm]' , placeholder: true },
+        { label: 'Laser Tube Wattage', value: '[Editable Placeholder: Add verified laser power options (W)]', placeholder: true },
+        { label: 'Controller & Cooling', value: '[Editable Placeholder: Add controller type, chiller & exhaust specs]', placeholder: true }
+      ],
+      applications: ['Fabric & Apparel', 'Sign Making', 'Leather Goods', 'Acrylic Products', 'Wood Crafts', 'Industrial Use'],
+      brochureAvailable: false
+    },
+    {
+      id: 'hashima-hp-fusing-press',
+      name: 'Hashima HP-Series Ironing & Fusing Press',
+      categoryId: 'laundry-machines',
+      categoryLabel: 'Laundry & Finishing Machines',
+      featured: true,
+      badge: 'Garment Finishing',
+      image: 'assets/images/machine-hashima-press.jpg',
+      gallery: [
+        'assets/images/machine-hashima-press.jpg'
+      ],
+      shortSummary: 'Hashima HP-Series industrial ironing and fusing press designed for structured garment pressing and interlining fusing operations.',
+      hoverSpecs: [
+        'Brand / Series: Hashima HP-Series',
+        'Function: Industrial ironing & fusing press',
+        'Supplied via NextGen UAE operations',
+        'Exact model specs available on quotation'
+      ],
+      cardSpecs: [
+        'Hashima HP-Series finishing unit',
+        'Industrial ironing & fusing press',
+        'UAE operations & technical support'
+      ],
+      overview: 'Industrial garment pressing and fusing press from the Hashima HP-Series, built for consistent finishing quality in garment factories, tailoring units, and commercial pressing rooms.',
+      specs: [
+        { label: 'Brand & Series', value: 'Hashima HP-Series' },
+        { label: 'Machine Type', value: 'Industrial Ironing & Fusing Press' },
+        { label: 'Pressing Area / Platen Size', value: '[Editable Placeholder: Add exact HP-Series model & platen dimensions]', placeholder: true },
+        { label: 'Temperature & Pressure Range', value: '[Editable Placeholder: Add verified operating temperature & pressure]', placeholder: true },
+        { label: 'Power Supply', value: '[Editable Placeholder: Add voltage / kW rating]', placeholder: true }
+      ],
+      applications: ['Garment Finishing', 'Collar & Cuff Fusing', 'Tailoring Workshops', 'Commercial Laundry Pressing'],
+      brochureAvailable: false
+    },
+    {
+      id: 'dtf-printing-machine',
+      name: 'DTF Printing Machine (A3 & 60 cm)',
+      categoryId: 'printing-machines',
+      categoryLabel: 'Printing Machines',
+      featured: false,
+      badge: 'A3 & 60 cm Available',
+      image: 'assets/images/machine-dtf-printer.jpg',
+      gallery: [
+        'assets/images/machine-dtf-printer.jpg'
+      ],
+      shortSummary: 'Direct-to-Film (DTF) printing line available in A3 (297 × 420 mm) and 60 cm (600 mm) widths with powder curing shaker unit.',
+      hoverSpecs: [
+        'Formats: A3 (297 × 420 mm) & 60 cm (600 mm)',
+        'Paired with inline powder shaker & curing unit',
+        'Suitable for T-shirts, hoodies, bags & caps',
+        'Ready stock & technical support in UAE'
+      ],
+      cardSpecs: [
+        'Available in A3 (297×420 mm) & 60 cm (600 mm)',
+        'Printer + powder shaker curing setup',
+        'Ready stock in UAE'
+      ],
+      overview: 'Complete Direct-to-Film (DTF) garment transfer printing solution offered in compact A3 and commercial 60 cm roll-fed configurations for apparel decorators and print houses.',
+      specs: [
+        { label: 'Available Widths', value: 'A3 (297 × 420 mm) and 60 cm (600 mm)' },
+        { label: 'Printhead Configuration', value: '[Editable Placeholder: Add verified printhead model & count]', placeholder: true },
+        { label: 'Ink Channels', value: '[Editable Placeholder: Add CMYK+W configuration details]', placeholder: true },
+        { label: 'RIP Software & Power', value: '[Editable Placeholder: Add included RIP software & electrical requirements]', placeholder: true }
+      ],
+      applications: ['T-Shirts & Apparel', 'Hoodies & Sportswear', 'Canvas Bags & Caps', 'Custom Gifts & Pillows'],
+      brochureAvailable: false
+    },
+    {
+      id: 'industrial-sewing-systems',
+      name: 'Industrial Sewing Machine Range',
+      categoryId: 'sewing-machines',
+      categoryLabel: 'Sewing Machines',
+      featured: false,
+      badge: 'Multi-Brand Lineup',
+      image: 'assets/images/about-machinery.jpg',
+      gallery: [
+        'assets/images/about-machinery.jpg'
+      ],
+      shortSummary: 'Industrial lockstitch, overlock, and specialty sewing equipment sourced from established brands for garment production.',
+      hoverSpecs: [
+        'Types: Lockstitch, overlock, specialized stitching',
+        'Brands referenced: Juki, Pegasus, Kingtex, Singer',
+        'Full model list available on enquiry'
+      ],
+      cardSpecs: [
+        'Lockstitch, overlock & specialty machines',
+        'Established global brand options',
+        '[Editable placeholder: select specific models]'
+      ],
+      overview: 'Industrial and domestic sewing machinery covering single-needle lockstitch, overlock, interlock, and specialized garment assembly stations. Contact our team for current UAE stock models.',
+      specs: [
+        { label: 'Machine Types', value: 'Lockstitch, Overlock, Specialized Stitching Configurations' },
+        { label: 'Brands Supplied', value: 'Juki, Pegasus, Kingtex, Singer & NextGen lines (subject to model availability)' },
+        { label: 'Specific Model Numbers', value: '[Editable Placeholder: Add specific in-stock model codes & motor types]', placeholder: true },
+        { label: 'Stitch Speed & Needle System', value: '[Editable Placeholder: Add verified model specifications]', placeholder: true }
+      ],
+      applications: ['Garment Factories', 'Tailoring Units', 'Uniform Manufacturing', 'Upholstery & Workwear'],
+      brochureAvailable: false
+    },
+    {
+      id: 'commercial-laundry-equipment',
+      name: 'Commercial Laundry & Pressing Systems',
+      categoryId: 'laundry-machines',
+      categoryLabel: 'Laundry Machines',
+      featured: false,
+      badge: 'Catalogue Placeholder',
+      image: 'assets/images/machine-hashima-press.jpg',
+      gallery: [
+        'assets/images/machine-hashima-press.jpg'
+      ],
+      shortSummary: 'Industrial washing machines, laundry equipment, and pressing tools for commercial laundry and garment care facilities.',
+      hoverSpecs: [
+        'Scope: Laundry & industrial washing machines',
+        'Pressing tools & dry-cleaning equipment',
+        'Detailed model specs confirmed upon enquiry'
+      ],
+      cardSpecs: [
+        'Industrial washing & laundry systems',
+        'Dry-cleaning & pressing configurations',
+        '[Editable placeholder: add model capacities]'
+      ],
+      overview: 'Commercial laundry and dry-cleaning equipment alongside industrial washing machines and pressing tables for garment plants and hospitality laundry operations.',
+      specs: [
+        { label: 'Equipment Scope', value: 'Laundry Machines, Industrial Washing Machines, Pressing Tools' },
+        { label: 'Capacity & Drum Volume', value: '[Editable Placeholder: Add kg capacities & washer/dryer models]', placeholder: true },
+        { label: 'Heating & Utilities', value: '[Editable Placeholder: Add electric/steam specs & dimensions]', placeholder: true }
+      ],
+      applications: ['Commercial Laundries', 'Garment Finishing Plants', 'Dry Cleaning Units'],
+      brochureAvailable: false
+    },
+    {
+      id: 'industrial-threads-supply',
+      name: 'Industrial Sewing & Embroidery Threads',
+      categoryId: 'threads',
+      categoryLabel: 'Threads',
+      featured: false,
+      badge: 'Editable Catalogue Entry',
+      image: 'assets/images/hero-embroidery.jpg',
+      gallery: [
+        'assets/images/hero-embroidery.jpg'
+      ],
+      shortSummary: 'Sewing and embroidery threads supplied for continuous garment and multi-head embroidery production.',
+      hoverSpecs: [
+        'Category: Threads & sewing consumables',
+        'Suitable for industrial sewing & embroidery',
+        'Color cards & cone sizes on request'
+      ],
+      cardSpecs: [
+        'Industrial stitching & embroidery threads',
+        'Brands including Durak (as listed)',
+        '[Editable placeholder: add denier & cone specs]'
+      ],
+      overview: 'Production-grade threads compatible with high-speed industrial lockstitch machines and multi-head embroidery equipment.',
+      specs: [
+        { label: 'Category', value: 'Sewing & Embroidery Threads' },
+        { label: 'Material & Ticket / Denier', value: '[Editable Placeholder: Add polyester/viscose counts, cone length, and color shade count]', placeholder: true },
+        { label: 'Available Brands', value: '[Editable Placeholder: Confirm exact stocked thread brands and MOQ]', placeholder: true }
+      ],
+      applications: ['Multi-Head Embroidery', 'Garment Assembly', 'Cap & Logo Stitching'],
+      brochureAvailable: false
+    },
+    {
+      id: 'genuine-spare-parts',
+      name: 'Machinery Spare Parts & Attachments',
+      categoryId: 'spare-parts',
+      categoryLabel: 'Spare Parts',
+      featured: false,
+      badge: 'UAE Stock Support',
+      image: 'assets/images/machine-embroidery-closeup.jpg',
+      gallery: [
+        'assets/images/machine-embroidery-closeup.jpg'
+      ],
+      shortSummary: 'Replacement spare parts, attachments, and consumables supporting sewing, embroidery, printing, laser, and laundry equipment.',
+      hoverSpecs: [
+        'Coverage: Sewing, embroidery, DTF, laser & laundry',
+        'Part matching by machine model & serial',
+        'Backed by NextGen technical support'
+      ],
+      cardSpecs: [
+        'Spare parts & auxiliary attachments',
+        'Cross-machine maintenance support',
+        'Verify part numbers with our UAE team'
+      ],
+      overview: 'Dedicated spare parts supply and technical support to minimize workshop downtime across industrial sewing, embroidery, laser cutting, DTF printing, and finishing lines.',
+      specs: [
+        { label: 'Supported Equipment', value: 'Sewing, Embroidery, DTF/DTG, CO₂ Laser & Laundry Machines' },
+        { label: 'Common Stock Items', value: '[Editable Placeholder: List stocked hooks, bobbins, needles, laser optics, printheads, belts]', placeholder: true },
+        { label: 'Ordering Method', value: 'Share machine model and part code via phone or WhatsApp (+971 50 734 6749)' }
+      ],
+      applications: ['Preventive Maintenance', 'Emergency Repairs', 'Workshop Attachments'],
+      brochureAvailable: false
+    },
+    {
+      id: 'production-software-solutions',
+      name: 'Embroidery & Production Software',
+      categoryId: 'software',
+      categoryLabel: 'Software',
+      featured: false,
+      badge: 'Editable Catalogue Entry',
+      image: 'assets/images/machine-embroidery-galaxy.jpg',
+      gallery: [
+        'assets/images/machine-embroidery-galaxy.jpg'
+      ],
+      shortSummary: 'Workflow software for embroidery digitizing, DTF print RIP management, and laser cutting file preparation.',
+      hoverSpecs: [
+        'Category: Production & design software',
+        '[Editable placeholder: confirm licensed packages]',
+        'Compatibility check with your machines'
+      ],
+      cardSpecs: [
+        'Embroidery, printing & cutting workflows',
+        '[Editable placeholder: add supported software titles]',
+        'Licensing & setup enquiry available'
+      ],
+      overview: '[Editable Placeholder: Add verified overview of the CAD, embroidery digitizing, or RIP software packages supplied or supported by NextGen Machine Trading LLC.]',
+      specs: [
+        { label: 'Software Packages', value: '[Editable Placeholder: Add exact software names and versions]', placeholder: true },
+        { label: 'Supported Machine Formats', value: '[Editable Placeholder: Add DST, DSB, DXF, PDF, or RIP format details]', placeholder: true },
+        { label: 'Licensing & OS Support', value: '[Editable Placeholder: Add Windows compatibility & license type]', placeholder: true }
+      ],
+      applications: ['Embroidery Digitizing', 'DTF Color Management', 'Laser Path Preparation'],
+      brochureAvailable: false
+    }
+  ]
+};
