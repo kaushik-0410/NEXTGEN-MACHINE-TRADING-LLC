@@ -37,7 +37,7 @@
 
   /* Layout */
   --container-max: 1240px;
-  --header-height: 98px;
+  --header-height: 82px;
   --radius-sm: 4px;
   --radius-md: 6px;
   --radius-lg: 10px;
@@ -468,9 +468,10 @@ textarea {
 
 .site-header .brand-lockup__name {
   color: var(--orange-400);
-  font-size: clamp(1.75rem, 3.6vw, 3.35rem);
-  letter-spacing: 0.03em;
-  line-height: 0.98;
+  font-size: clamp(1.16rem, 1.85vw, 1.72rem);
+  letter-spacing: 0.025em;
+  line-height: 1.02;
+  white-space: nowrap;
 }
 
 .brand-lockup__sub {
@@ -484,9 +485,52 @@ textarea {
 
 .site-header .brand-lockup__sub {
   color: var(--white);
-  font-size: clamp(0.76rem, 0.98vw, 0.98rem);
-  letter-spacing: 0.24em;
-  margin-top: 5px;
+  font-size: clamp(0.68rem, 0.78vw, 0.8rem);
+  letter-spacing: 0.17em;
+  margin-top: 4px;
+  white-space: nowrap;
+}
+
+/* Inline & section company name styling */
+.company-name {
+  display: inline;
+  font-size: 0.9em;
+  font-weight: 700;
+  letter-spacing: 0.015em;
+  color: var(--orange-600);
+  white-space: nowrap;
+}
+
+.company-name--on-dark,
+.section--dark .company-name,
+.section--darker .company-name,
+.hero .company-name,
+.site-footer .company-name {
+  color: var(--orange-400);
+}
+
+.company-name--banner {
+  display: block;
+  margin-top: 8px;
+  font-size: clamp(1rem, 1.9vw, 1.45rem);
+  line-height: 1.15;
+  letter-spacing: 0.03em;
+  color: var(--orange-400);
+  white-space: nowrap;
+}
+
+.quote-form-panel__brand {
+  margin: 0 0 18px;
+  padding-bottom: 14px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+  font-size: 0.92rem;
+}
+
+.quote-form-panel__brand .company-name {
+  font-family: var(--font-display);
+  font-size: clamp(1rem, 1.3vw, 1.18rem);
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
 }
 
 .main-nav {
@@ -672,19 +716,91 @@ textarea {
   max-width: 760px;
 }
 
-/* Homepage hero with left logo showcase & right text block */
+/* Homepage hero with Moving Machine Showcase & left logo panel */
+.hero--with-logo {
+  background-color: #12151b;
+  padding-block: 72px;
+  min-height: clamp(500px, 70vh, 660px);
+}
+
+.hero-showcase {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  overflow: hidden;
+  pointer-events: none;
+  background: #141820;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-evenly;
+  gap: 18px;
+  padding-block: 16px;
+}
+
+.showcase-track {
+  --showcase-gap: 20px;
+  display: flex;
+  align-items: center;
+  gap: var(--showcase-gap);
+  padding-right: var(--showcase-gap);
+  width: max-content;
+  will-change: transform;
+  animation: showcaseGlide 56s linear infinite;
+}
+
+.showcase-track--reverse {
+  animation: showcaseGlideReverse 66s linear infinite;
+}
+
+.showcase-card {
+  flex: 0 0 auto;
+  width: clamp(240px, 23vw, 360px);
+  height: clamp(170px, 26vh, 245px);
+  border-radius: 12px;
+  overflow: hidden;
+  border: 1px solid rgba(255, 255, 255, 0.22);
+  background-color: #1e232c;
+  box-shadow: 0 12px 28px rgba(0, 0, 0, 0.36);
+}
+
+.showcase-card img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+  filter: brightness(1.04) contrast(1.04);
+}
+
+@keyframes showcaseGlide {
+  from {
+    transform: translate3d(0, 0, 0);
+  }
+  to {
+    transform: translate3d(-50%, 0, 0);
+  }
+}
+
+@keyframes showcaseGlideReverse {
+  from {
+    transform: translate3d(-50%, 0, 0);
+  }
+  to {
+    transform: translate3d(0, 0, 0);
+  }
+}
+
 .hero--with-logo .hero__overlay {
   background:
-    linear-gradient(95deg, rgba(13, 15, 18, 0.82) 0%, rgba(13, 15, 18, 0.86) 55%, rgba(13, 15, 18, 0.72) 100%),
-    linear-gradient(180deg, rgba(13, 15, 18, 0.35) 0%, rgba(13, 15, 18, 0.72) 100%);
+    linear-gradient(95deg, rgba(11, 13, 17, 0.56) 0%, rgba(11, 13, 17, 0.72) 52%, rgba(11, 13, 17, 0.62) 100%),
+    linear-gradient(180deg, rgba(11, 13, 17, 0.36) 0%, rgba(11, 13, 17, 0.66) 100%);
 }
 
 .hero__layout {
   position: relative;
   z-index: 2;
   display: grid;
-  grid-template-columns: minmax(340px, 510px) minmax(0, 1fr);
-  gap: clamp(28px, 4vw, 54px);
+  grid-template-columns: minmax(260px, 355px) minmax(0, 1fr);
+  gap: clamp(26px, 4.2vw, 56px);
   align-items: start;
 }
 
@@ -695,22 +811,29 @@ textarea {
 .hero__brand-showcase {
   display: flex;
   align-items: flex-start;
-  justify-content: flex-start;
-  margin-top: 32px;
+  justify-content: center;
+  margin-top: 26px;
 }
 
 .hero__logo {
   display: block;
   width: 100%;
-  max-width: 510px;
+  max-width: 342px;
   height: auto;
   object-fit: contain;
-  border-radius: clamp(24px, 2.8vw, 38px);
-  box-shadow: 0 22px 54px rgba(0, 0, 0, 0.52);
+  border-radius: 0;
+  box-shadow: none;
+  filter: drop-shadow(0 20px 44px rgba(0, 0, 0, 0.5));
 }
 
 .hero__title {
   margin-bottom: 20px;
+}
+
+.hero--with-logo .hero__title {
+  font-size: clamp(2.1rem, 4.05vw, 3.35rem);
+  line-height: 1.03;
+  margin-bottom: 16px;
 }
 
 .hero__title span {
@@ -1128,11 +1251,73 @@ textarea {
 
 .machine-card__footer {
   display: flex;
+  flex-wrap: wrap;
   align-items: center;
   justify-content: space-between;
   gap: 10px;
+  margin-top: auto;
   padding-top: 16px;
   border-top: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.machine-card__footer .btn {
+  flex: 1 1 auto;
+}
+
+.machine-card__media--pending {
+  aspect-ratio: auto;
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+  padding: 20px 22px 0;
+  background: transparent;
+  border-bottom: none;
+}
+
+.machine-card__media--pending .machine-card__badge {
+  position: static;
+}
+
+.section--light .machine-card__media--pending,
+.section--tint .machine-card__media--pending {
+  background: transparent;
+  border-bottom: none;
+}
+
+.machine-card__media-note {
+  font-size: 0.84rem;
+  font-weight: 600;
+  letter-spacing: 0.03em;
+  color: var(--text-muted);
+  text-align: center;
+  max-width: 34ch;
+  line-height: 1.45;
+}
+
+.machine-card__review-flag {
+  margin: 0 0 18px;
+  padding: 10px 12px;
+  border-radius: var(--radius-sm);
+  background-color: rgba(246, 90, 5, 0.12);
+  border: 1px dashed rgba(246, 90, 5, 0.55);
+  color: var(--orange-400);
+  font-size: 0.82rem;
+  font-weight: 600;
+  line-height: 1.45;
+}
+
+.section--light .machine-card__review-flag,
+.section--tint .machine-card__review-flag {
+  color: var(--orange-600);
+  background-color: var(--orange-50);
+}
+
+.detail-gallery__main--pending {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 36px 24px;
+  background: linear-gradient(145deg, #f3f5f8 0%, #e9edf2 100%);
 }
 
 .section--light .machine-card__footer,
@@ -1748,6 +1933,27 @@ textarea.form-control {
   border-top: 3px solid var(--orange-500);
 }
 
+.site-footer .brand-lockup {
+  gap: 12px;
+  max-width: 100%;
+}
+
+.site-footer .brand-lockup__badge img {
+  height: 38px;
+}
+
+.site-footer .brand-lockup__name {
+  color: var(--orange-400);
+  font-size: clamp(0.98rem, 1.3vw, 1.2rem);
+  letter-spacing: 0.025em;
+  white-space: nowrap;
+}
+
+.site-footer .brand-lockup__sub {
+  font-size: 0.68rem;
+  letter-spacing: 0.12em;
+}
+
 .footer-grid {
   display: grid;
   grid-template-columns: 1.35fr 0.8fr 1fr 1.15fr;
@@ -1894,17 +2100,38 @@ textarea.form-control {
   }
 
   .site-header .brand-lockup__name {
-    font-size: clamp(1.45rem, 3.6vw, 2.4rem);
+    font-size: clamp(1.08rem, 2.7vw, 1.56rem);
   }
 
   .site-header .brand-lockup__sub {
-    letter-spacing: 0.14em;
+    font-size: clamp(0.64rem, 1.2vw, 0.76rem);
+    letter-spacing: 0.13em;
   }
 }
 
 @media (max-width: 960px) {
   .hero--with-logo {
     padding-block: 52px 68px;
+  }
+
+  .hero-showcase {
+    opacity: 0.82;
+    gap: 12px;
+    padding-block: 12px;
+  }
+
+  .showcase-track {
+    --showcase-gap: 14px;
+    animation-duration: 78s;
+  }
+
+  .showcase-track--reverse {
+    animation-duration: 90s;
+  }
+
+  .showcase-card {
+    width: clamp(195px, 44vw, 255px);
+    height: clamp(135px, 21vh, 180px);
   }
 
   .hero__layout {
@@ -1918,14 +2145,13 @@ textarea.form-control {
   }
 
   .hero__logo {
-    max-width: 300px;
-    border-radius: 26px;
+    max-width: 245px;
   }
 }
 
 @media (max-width: 640px) {
   .site-header {
-    --header-height: 74px;
+    --header-height: 68px;
   }
 
   .site-header__inner {
@@ -1944,22 +2170,34 @@ textarea.form-control {
   }
 
   .site-header .brand-lockup__name {
-    font-size: clamp(1.08rem, 4.5vw, 1.48rem);
-    line-height: 1.05;
-    white-space: normal;
+    font-size: clamp(0.92rem, 3.65vw, 1.18rem);
+    line-height: 1.04;
+    white-space: nowrap;
   }
 
   .site-header .brand-lockup__sub {
     display: block;
-    font-size: 0.64rem;
-    letter-spacing: 0.11em;
+    font-size: 0.58rem;
+    letter-spacing: 0.09em;
     color: var(--white);
     margin-top: 2px;
+    white-space: nowrap;
+  }
+
+  .hero--with-logo .hero__title {
+    font-size: clamp(1.95rem, 7.6vw, 2.55rem);
   }
 
   .hero__logo {
-    max-width: 240px;
-    border-radius: 22px;
+    max-width: 210px;
+  }
+
+  .site-footer .brand-lockup__name {
+    font-size: clamp(0.9rem, 3.5vw, 1.1rem);
+  }
+
+  .company-name--banner {
+    font-size: clamp(0.95rem, 4.1vw, 1.2rem);
   }
 
   .nav-toggle {
@@ -2019,7 +2257,9 @@ textarea.form-control {
     scroll-behavior: auto;
   }
 
-  .hero__img {
+  .hero__img,
+  .showcase-track,
+  .showcase-track--reverse {
     animation: none;
     transform: none;
   }

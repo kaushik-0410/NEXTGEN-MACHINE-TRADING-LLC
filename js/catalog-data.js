@@ -76,7 +76,7 @@ window.NEXTGEN_DATA = {
       name: 'Galaxy Multi-Head Tubular Embroidery Machine',
       categoryId: 'embroidery-machines',
       categoryLabel: 'Embroidery Machines',
-      featured: true,
+      featured: false,
       badge: 'Ready Stock in UAE',
       image: 'assets/images/machine-embroidery-galaxy.jpg',
       gallery: [
@@ -122,7 +122,7 @@ window.NEXTGEN_DATA = {
       name: 'CO₂ Laser Cutting & Engraving Machine',
       categoryId: 'laser-cutting-machines',
       categoryLabel: 'Laser Cutting Machines',
-      featured: true,
+      featured: false,
       badge: 'Cutting & Engraving',
       image: 'assets/images/machine-co2-laser.jpg',
       gallery: [
@@ -144,7 +144,7 @@ window.NEXTGEN_DATA = {
       specs: [
         { label: 'Laser Type', value: 'CO₂ Laser Cutting & Engraving' },
         { label: 'Supported Materials', value: 'Acrylic, Wood, Fabric, Leather, MDF, Rubber & more' },
-        { label: 'Working Bed Size', value: '[Editable Placeholder: Add verified cutting area in mm]' , placeholder: true },
+        { label: 'Working Bed Size', value: '[Editable Placeholder: Add verified cutting area in mm]', placeholder: true },
         { label: 'Laser Tube Wattage', value: '[Editable Placeholder: Add verified laser power options (W)]', placeholder: true },
         { label: 'Controller & Cooling', value: '[Editable Placeholder: Add controller type, chiller & exhaust specs]', placeholder: true }
       ],
@@ -156,7 +156,7 @@ window.NEXTGEN_DATA = {
       name: 'Hashima HP-Series Ironing & Fusing Press',
       categoryId: 'laundry-machines',
       categoryLabel: 'Laundry & Finishing Machines',
-      featured: true,
+      featured: false,
       badge: 'Garment Finishing',
       image: 'assets/images/machine-hashima-press.jpg',
       gallery: [
@@ -183,6 +183,116 @@ window.NEXTGEN_DATA = {
         { label: 'Power Supply', value: '[Editable Placeholder: Add voltage / kW rating]', placeholder: true }
       ],
       applications: ['Garment Finishing', 'Collar & Cuff Fusing', 'Tailoring Workshops', 'Commercial Laundry Pressing'],
+      brochureAvailable: false
+    },
+    {
+      id: 'singer-4411',
+      name: 'Singer 4411',
+      categoryId: 'sewing-machines',
+      categoryLabel: '',
+      featured: true,
+      badge: 'Flagged for Review',
+      image: '',
+      gallery: [],
+      shortSummary: 'Listed from handwritten client note. Confirm exact model number and supply verified image.',
+      hoverSpecs: [],
+      cardSpecs: [],
+      reviewFlag: 'Flagged for Review: Confirm handwritten model number ("Singer 4411") and supply product image & specs.',
+      overview: 'Flagged for review from handwritten client note. Please confirm the exact model number ("Singer 4411"), verified specifications, and product photo before publishing final details.',
+      specs: [
+        { label: 'Model Confirmation', value: '[Flagged for Review: Handwritten note may need verification — confirm "Singer 4411"]', placeholder: true },
+        { label: 'Technical Specifications', value: '[Editable Placeholder: Add verified specifications once model is confirmed]', placeholder: true },
+        { label: 'Product Image', value: '[Pending Client Photo]', placeholder: true }
+      ],
+      applications: [],
+      brochureAvailable: false
+    },
+    {
+      id: 'juki-ddl-8000c',
+      name: 'Juki DDL-8000C',
+      categoryId: 'sewing-machines',
+      categoryLabel: '',
+      featured: true,
+      badge: 'Image & Specs Pending',
+      image: '',
+      gallery: [],
+      shortSummary: 'Listed from client note. Verified product image and specifications pending.',
+      hoverSpecs: [],
+      cardSpecs: [],
+      reviewFlag: 'Review Needed: Product image and technical specifications are unconfirmed and pending client supply.',
+      overview: 'Listed from client machinery note. Verified product photo and confirmed technical specifications for Juki DDL-8000C are pending client review.',
+      specs: [
+        { label: 'Model', value: 'Juki DDL-8000C' },
+        { label: 'Technical Specifications', value: '[Editable Placeholder: Add verified Juki DDL-8000C specifications]', placeholder: true },
+        { label: 'Product Image', value: '[Pending Client Photo]', placeholder: true }
+      ],
+      applications: [],
+      brochureAvailable: false
+    },
+    {
+      id: 'jack-f6',
+      name: 'Jack F6',
+      categoryId: 'sewing-machines',
+      categoryLabel: '',
+      featured: true,
+      badge: 'Image & Specs Pending',
+      image: '',
+      gallery: [],
+      shortSummary: 'Listed from client note. Verified product image and specifications pending.',
+      hoverSpecs: [],
+      cardSpecs: [],
+      reviewFlag: 'Review Needed: Product image and technical specifications are unconfirmed and pending client supply.',
+      overview: 'Listed from client machinery note. Verified product photo and confirmed technical specifications for Jack F6 are pending client review.',
+      specs: [
+        { label: 'Model', value: 'Jack F6' },
+        { label: 'Technical Specifications', value: '[Editable Placeholder: Add verified Jack F6 specifications]', placeholder: true },
+        { label: 'Product Image', value: '[Pending Client Photo]', placeholder: true }
+      ],
+      applications: [],
+      brochureAvailable: false
+    },
+    {
+      id: 'galaxy-gx1201-single-head',
+      name: 'Galaxy Single-Head Embroidery Machine — GX1201',
+      categoryId: 'embroidery-machines',
+      categoryLabel: '',
+      featured: true,
+      badge: 'Image & Specs Pending',
+      image: '',
+      gallery: [],
+      shortSummary: 'Listed from client note. Single-head GX1201 image and specifications pending.',
+      hoverSpecs: [],
+      cardSpecs: [],
+      reviewFlag: 'Review Needed: Single-head GX1201 product image and technical specifications pending client supply.',
+      overview: 'Listed from client machinery note. Verified single-head GX1201 product photo and confirmed technical specifications are pending client review.',
+      specs: [
+        { label: 'Model', value: 'Galaxy Single-Head Embroidery Machine — GX1201' },
+        { label: 'Technical Specifications', value: '[Editable Placeholder: Add verified GX1201 specifications]', placeholder: true },
+        { label: 'Product Image', value: '[Pending Client Photo]', placeholder: true }
+      ],
+      applications: [],
+      brochureAvailable: false
+    },
+    {
+      id: 'conel-pratibha-steam-iron',
+      name: 'Conel Pratibha Steam Iron Machine',
+      categoryId: 'laundry-machines',
+      categoryLabel: '',
+      featured: true,
+      badge: 'Flagged for Review',
+      image: '',
+      gallery: [],
+      shortSummary: 'Listed from client note. Confirm spelling and supply verified image and specifications.',
+      hoverSpecs: [],
+      cardSpecs: [],
+      reviewFlag: 'Flagged for Review: Confirm brand/model spelling ("Conel" vs "Comel") and supply product image & specs.',
+      overview: 'Listed from client machinery note. Please verify the exact brand and model spelling ("Conel Pratibha" vs "Comel") and supply a confirmed product photo and specifications.',
+      specs: [
+        { label: 'Model Confirmation', value: '[Flagged for Review: Verify spelling "Conel Pratibha" vs "Comel"]', placeholder: true },
+        { label: 'Technical Specifications', value: '[Editable Placeholder: Add verified steam iron machine specifications]', placeholder: true },
+        { label: 'Product Image', value: '[Pending Client Photo]', placeholder: true }
+      ],
+      applications: [],
       brochureAvailable: false
     },
     {

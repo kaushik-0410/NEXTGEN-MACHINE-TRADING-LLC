@@ -124,13 +124,15 @@
   }
 
   function createMachineCardMarkup(machine) {
-    const hoverItems = machine.hoverSpecs
+    const hoverList = Array.isArray(machine.hoverSpecs) ? machine.hoverSpecs : [];
+    const hoverItems = hoverList
       .map(function (s) {
         return '<li>' + escapeHtml(s) + '</li>';
       })
       .join('');
 
-    const visibleSpecs = machine.cardSpecs
+    const cardSpecsList = Array.isArray(machine.cardSpecs) ? machine.cardSpecs : [];
+    const visibleSpecs = cardSpecsList
       .map(function (s) {
         return '<li>' + escapeHtml(s) + '</li>';
       })
@@ -138,20 +140,42 @@
 
     const detailUrl = 'product-detail.html?id=' + encodeURIComponent(machine.id);
 
+    const mediaHtml = machine.image
+      ? (
+          '<div class="machine-card__media">' +
+            '<span class="machine-card__badge">' + escapeHtml(machine.badge) + '</span>' +
+            '<img src="' + escapeHtml(machine.image) + '" alt="' + escapeHtml(machine.name + ' supplied by NextGen Machine Trading LLC') + '" loading="lazy">' +
+            (hoverItems
+              ? '<div class="machine-card__drawer"><div class="machine-card__drawer-title">Key Specifications</div><ul>' + hoverItems + '</ul></div>'
+              : '') +
+          '</div>'
+        )
+      : (
+          '<div class="machine-card__media machine-card__media--pending">' +
+            '<span class="machine-card__badge">' + escapeHtml(machine.badge || 'Pending Review') + '</span>' +
+          '</div>'
+        );
+
+    const categoryHtml = machine.categoryLabel
+      ? '<div class="machine-card__category">' + escapeHtml(machine.categoryLabel) + '</div>'
+      : '';
+
+    const specsHtml = visibleSpecs
+      ? '<ul class="machine-card__specs">' + visibleSpecs + '</ul>'
+      : '';
+
+    const reviewHtml = machine.reviewFlag
+      ? '<p class="machine-card__review-flag">' + escapeHtml(machine.reviewFlag) + '</p>'
+      : '';
+
     return (
       '<article class="machine-card" data-reveal>' +
-        '<div class="machine-card__media">' +
-          '<span class="machine-card__badge">' + escapeHtml(machine.badge) + '</span>' +
-          '<img src="' + escapeHtml(machine.image) + '" alt="' + escapeHtml(machine.name + ' supplied by NextGen Machine Trading LLC') + '" loading="lazy">' +
-          '<div class="machine-card__drawer">' +
-            '<div class="machine-card__drawer-title">Key Specifications</div>' +
-            '<ul>' + hoverItems + '</ul>' +
-          '</div>' +
-        '</div>' +
+        mediaHtml +
         '<div class="machine-card__body">' +
-          '<div class="machine-card__category">' + escapeHtml(machine.categoryLabel) + '</div>' +
+          categoryHtml +
           '<h3 class="machine-card__title">' + escapeHtml(machine.name) + '</h3>' +
-          '<ul class="machine-card__specs">' + visibleSpecs + '</ul>' +
+          specsHtml +
+          reviewHtml +
           '<div class="machine-card__footer">' +
             '<a class="btn btn--primary btn--sm" href="' + detailUrl + '">View Machine</a>' +
             '<a class="btn btn--outline-light btn--sm" href="' + detailUrl + '#enquiry">Request Details</a>' +
@@ -300,17 +324,26 @@
 
     if (breadcrumbName) breadcrumbName.textContent = machine.name;
     if (titleEl) titleEl.textContent = machine.name;
-    if (catEl) catEl.textContent = machine.categoryLabel;
+    if (catEl) catEl.textContent = machine.categoryLabel || 'Flagged for Client Confirmation';
     if (badgeEl) badgeEl.textContent = machine.badge;
     if (overviewEl) overviewEl.textContent = machine.overview;
 
     if (mainImg) {
-      mainImg.src = machine.image;
-      mainImg.alt = machine.name + ' — NextGen Machine Trading LLC';
+      if (machine.image) {
+        mainImg.src = machine.image;
+        mainImg.alt = machine.name + ' — NextGen Machine Trading LLC';
+      } else {
+        const mainWrap = mainImg.parentElement;
+        mainWrap.classList.add('detail-gallery__main--pending');
+        mainWrap.innerHTML =
+          '<span class="machine-card__media-note">Product photo not yet supplied for ' + escapeHtml(machine.name) + '</span>';
+      }
     }
 
     if (thumbsWrap) {
-      const gallery = machine.gallery && machine.gallery.length ? machine.gallery : [machine.image];
+      const gallery = Array.isArray(machine.gallery) && machine.gallery.length
+        ? machine.gallery
+        : (machine.image ? [machine.image] : []);
       if (gallery.length > 1) {
         thumbsWrap.innerHTML = gallery
           .map(function (src, idx) {
@@ -363,9 +396,10 @@
     }
 
     if (appsList) {
-      appsList.innerHTML = (machine.applications || [])
-        .map(function (a) { return '<li>' + escapeHtml(a) + '</li>'; })
-        .join('');
+      const apps = Array.isArray(machine.applications) ? machine.applications : [];
+      appsList.innerHTML = apps.length
+        ? apps.map(function (a) { return '<li>' + escapeHtml(a) + '</li>'; }).join('')
+        : '<li>[Editable Placeholder: Confirm suitable applications with client]</li>';
     }
 
     if (brochureWrap) {
