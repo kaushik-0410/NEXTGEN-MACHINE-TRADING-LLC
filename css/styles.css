@@ -902,12 +902,12 @@ textarea {
 }
 
 .section--about {
-  padding-bottom: 0;
+  padding-block: 64px 0;
 }
 
 .about-trust-band {
-  margin-top: 40px;
-  padding-block: 38px;
+  margin-top: 44px;
+  padding-block: 36px;
 }
 
 .trust-grid {
