@@ -906,7 +906,8 @@ textarea {
 }
 
 .about-trust-band {
-  margin-top: 72px;
+  margin-top: 40px;
+  padding-block: 38px;
 }
 
 .trust-grid {
