@@ -467,8 +467,9 @@ textarea {
 }
 
 .site-header .brand-lockup__name {
-  font-size: clamp(1.65rem, 3.2vw, 3.1rem);
-  letter-spacing: 0.02em;
+  color: var(--orange-400);
+  font-size: clamp(1.75rem, 3.6vw, 3.35rem);
+  letter-spacing: 0.03em;
   line-height: 0.98;
 }
 
@@ -482,20 +483,6 @@ textarea {
 }
 
 .site-header .brand-lockup__sub {
-  font-size: clamp(0.7rem, 0.85vw, 0.9rem);
-  letter-spacing: 0.13em;
-  margin-top: 4px;
-}
-
-/* Homepage header variation: expanded orange name & white tagline */
-.site-header--home .brand-lockup__name {
-  color: var(--orange-400);
-  font-size: clamp(1.75rem, 3.6vw, 3.35rem);
-  letter-spacing: 0.03em;
-  line-height: 0.98;
-}
-
-.site-header--home .brand-lockup__sub {
   color: var(--white);
   font-size: clamp(0.76rem, 0.98vw, 0.98rem);
   letter-spacing: 0.24em;
@@ -789,6 +776,33 @@ textarea {
 .page-banner__inner {
   position: relative;
   z-index: 1;
+}
+
+.page-banner__layout {
+  display: grid;
+  grid-template-columns: minmax(180px, 240px) minmax(0, 1fr);
+  gap: clamp(22px, 3.5vw, 44px);
+  align-items: center;
+}
+
+.page-banner__brand {
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+}
+
+.page-banner__logo {
+  display: block;
+  width: 100%;
+  max-width: 240px;
+  height: auto;
+  object-fit: contain;
+  border-radius: 22px;
+  box-shadow: 0 16px 38px rgba(0, 0, 0, 0.45);
+}
+
+.page-banner__copy {
+  min-width: 0;
 }
 
 .page-banner .eyebrow {
@@ -1892,18 +1906,10 @@ textarea.form-control {
   }
 
   .site-header .brand-lockup__name {
-    font-size: clamp(1.35rem, 3.2vw, 2.2rem);
-  }
-
-  .site-header .brand-lockup__logo {
-    height: 52px;
-  }
-
-  .site-header--home .brand-lockup__name {
     font-size: clamp(1.45rem, 3.6vw, 2.4rem);
   }
 
-  .site-header--home .brand-lockup__sub {
+  .site-header .brand-lockup__sub {
     letter-spacing: 0.14em;
   }
 }
@@ -1929,6 +1935,22 @@ textarea.form-control {
   }
 }
 
+@media (max-width: 768px) {
+  .page-banner {
+    padding-block: 38px 42px;
+  }
+
+  .page-banner__layout {
+    grid-template-columns: 1fr;
+    gap: 20px;
+  }
+
+  .page-banner__logo {
+    max-width: 200px;
+    border-radius: 18px;
+  }
+}
+
 @media (max-width: 640px) {
   .site-header {
     --header-height: 74px;
@@ -1949,38 +1971,28 @@ textarea.form-control {
     min-width: 0;
   }
 
-  .site-header .brand-lockup__logo {
-    height: 36px;
-    width: auto;
-    object-fit: contain;
-  }
-
   .site-header .brand-lockup__name {
-    font-size: clamp(0.98rem, 3.8vw, 1.32rem);
+    font-size: clamp(1.08rem, 4.5vw, 1.48rem);
     line-height: 1.05;
     white-space: normal;
   }
 
   .site-header .brand-lockup__sub {
     display: block;
-    font-size: 0.58rem;
-    letter-spacing: 0.06em;
-    margin-top: 2px;
-  }
-
-  .site-header--home .brand-lockup__name {
-    font-size: clamp(1.08rem, 4.5vw, 1.48rem);
-  }
-
-  .site-header--home .brand-lockup__sub {
     font-size: 0.64rem;
     letter-spacing: 0.11em;
     color: var(--white);
+    margin-top: 2px;
   }
 
   .hero__logo {
     max-width: 240px;
     border-radius: 22px;
+  }
+
+  .page-banner__logo {
+    max-width: 180px;
+    border-radius: 16px;
   }
 
   .nav-toggle {
