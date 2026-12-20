@@ -187,112 +187,153 @@ window.NEXTGEN_DATA = {
     },
     {
       id: 'singer-4411',
-      name: 'Singer 4411',
+      name: 'Singer Heavy Duty 4411',
       categoryId: 'sewing-machines',
-      categoryLabel: '',
+      categoryLabel: 'Sewing Machines',
       featured: true,
-      badge: 'Flagged for Review',
-      image: '',
-      gallery: [],
-      shortSummary: 'Listed from handwritten client note. Confirm exact model number and supply verified image.',
-      hoverSpecs: [],
-      cardSpecs: [],
-      reviewFlag: 'Flagged for Review: Confirm handwritten model number ("Singer 4411") and supply product image & specs.',
-      overview: 'Flagged for review from handwritten client note. Please confirm the exact model number ("Singer 4411"), verified specifications, and product photo before publishing final details.',
-      specs: [
-        { label: 'Model Confirmation', value: '[Flagged for Review: Handwritten note may need verification — confirm "Singer 4411"]', placeholder: true },
-        { label: 'Technical Specifications', value: '[Editable Placeholder: Add verified specifications once model is confirmed]', placeholder: true },
-        { label: 'Product Image', value: '[Pending Client Photo]', placeholder: true }
+      badge: 'Heavy Duty',
+      image: 'assets/images/machine-singer-4411.jpg',
+      gallery: [
+        'assets/images/machine-singer-4411.jpg'
       ],
-      applications: [],
+      shortSummary: 'The Heavy Duty 4411 sewing machine is designed with your heavy duty projects in mind, from denim to canvas.',
+      hoverSpecs: [
+        'Model: Singer Heavy Duty 4411',
+        'Use: Heavy duty projects, from denim to canvas',
+        'Additional specifications confirmed on quotation'
+      ],
+      cardSpecs: [
+        'Model: Singer Heavy Duty 4411',
+        'Designed for heavy-duty sewing from denim to canvas'
+      ],
+      overview: 'The Heavy Duty 4411 sewing machine is designed with your heavy duty projects in mind, from denim to canvas.',
+      specs: [
+        { label: 'Model', value: 'Singer Heavy Duty 4411' },
+        { label: 'Intended Use', value: 'Heavy duty projects, from denim to canvas' },
+        { label: 'Technical Specifications', value: '[Editable Placeholder: Add verified Singer Heavy Duty 4411 specifications]', placeholder: true }
+      ],
+      applications: ['Heavy Duty Sewing', 'Denim', 'Canvas', 'Tailoring Workshops'],
       brochureAvailable: false
     },
     {
       id: 'juki-ddl-8000c',
       name: 'Juki DDL-8000C',
       categoryId: 'sewing-machines',
-      categoryLabel: '',
+      categoryLabel: 'Sewing Machines',
       featured: true,
-      badge: 'Image & Specs Pending',
-      image: '',
-      gallery: [],
-      shortSummary: 'Listed from client note. Verified product image and specifications pending.',
-      hoverSpecs: [],
-      cardSpecs: [],
-      reviewFlag: 'Review Needed: Product image and technical specifications are unconfirmed and pending client supply.',
-      overview: 'Listed from client machinery note. Verified product photo and confirmed technical specifications for Juki DDL-8000C are pending client review.',
-      specs: [
-        { label: 'Model', value: 'Juki DDL-8000C' },
-        { label: 'Technical Specifications', value: '[Editable Placeholder: Add verified Juki DDL-8000C specifications]', placeholder: true },
-        { label: 'Product Image', value: '[Pending Client Photo]', placeholder: true }
+      badge: 'DDL 8000 C Series',
+      image: 'assets/images/machine-juki-ddl-8000c.jpg',
+      gallery: [
+        'assets/images/machine-juki-ddl-8000c.jpg'
       ],
-      applications: [],
+      shortSummary: 'Direct-drive, high-speed, 1-needle lockstitch machine with automatic thread trimmer (Electric Feed Length Control System).',
+      hoverSpecs: [
+        'Series: JUKI DDL 8000 C Series',
+        'Type: Direct-drive, high-speed, 1-needle lockstitch',
+        'System: Automatic thread trimmer & electric feed length control'
+      ],
+      cardSpecs: [
+        'Direct-drive, high-speed, 1-needle lockstitch',
+        'Automatic thread trimmer & electric feed length control'
+      ],
+      overview: 'Direct-drive, High-speed, 1-needle, Lockstitch Machine with Automatic Thread Trimmer (Electric Feed Length Control System).',
+      specs: [
+        { label: 'Series / Model', value: 'Juki DDL-8000C' },
+        { label: 'Machine Type', value: 'Direct-drive, High-speed, 1-needle, Lockstitch Machine' },
+        { label: 'Thread & Feed System', value: 'Automatic Thread Trimmer (Electric Feed Length Control System)' },
+        { label: 'Additional Specifications', value: '[Editable Placeholder: Add verified Juki DDL-8000C specifications]', placeholder: true }
+      ],
+      applications: ['Garment Factories', 'High-Speed Lockstitch Sewing', 'Tailoring Units'],
       brochureAvailable: false
     },
     {
       id: 'jack-f6',
       name: 'Jack F6',
       categoryId: 'sewing-machines',
-      categoryLabel: '',
+      categoryLabel: 'Sewing Machines',
       featured: true,
-      badge: 'Image & Specs Pending',
-      image: '',
-      gallery: [],
-      shortSummary: 'Listed from client note. Verified product image and specifications pending.',
-      hoverSpecs: [],
-      cardSpecs: [],
-      reviewFlag: 'Review Needed: Product image and technical specifications are unconfirmed and pending client supply.',
-      overview: 'Listed from client machinery note. Verified product photo and confirmed technical specifications for Jack F6 are pending client review.',
+      badge: 'Lockstitch Machine',
+      image: 'assets/images/machine-jack-f6.jpg',
+      gallery: [
+        'assets/images/machine-jack-f6.jpg'
+      ],
+      shortSummary: 'Jack F6 Energy Saver Lockstitch Machine.',
+      hoverSpecs: [
+        'Model: Jack F6',
+        'Type: Energy Saver Lockstitch Machine',
+        'Additional specifications confirmed on quotation'
+      ],
+      cardSpecs: [
+        'Model: Jack F6',
+        'Energy Saver Lockstitch Machine'
+      ],
+      overview: 'Jack F6 Energy Saver Lockstitch Machine supplied by NextGen Machine Trading LLC.',
       specs: [
         { label: 'Model', value: 'Jack F6' },
-        { label: 'Technical Specifications', value: '[Editable Placeholder: Add verified Jack F6 specifications]', placeholder: true },
-        { label: 'Product Image', value: '[Pending Client Photo]', placeholder: true }
+        { label: 'Machine Type', value: 'Energy Saver Lockstitch Machine' },
+        { label: 'Technical Specifications', value: '[Editable Placeholder: Add verified Jack F6 specifications]', placeholder: true }
       ],
-      applications: [],
+      applications: ['Garment Factories', 'Tailoring Workshops', 'Lockstitch Production'],
       brochureAvailable: false
     },
     {
       id: 'galaxy-gx1201-single-head',
-      name: 'Galaxy Single-Head Embroidery Machine — GX1201',
+      name: 'Galaxy GX1201 Single-Head Embroidery Machine',
       categoryId: 'embroidery-machines',
-      categoryLabel: '',
+      categoryLabel: 'Embroidery Machines',
       featured: true,
-      badge: 'Image & Specs Pending',
-      image: '',
-      gallery: [],
-      shortSummary: 'Listed from client note. Single-head GX1201 image and specifications pending.',
-      hoverSpecs: [],
-      cardSpecs: [],
-      reviewFlag: 'Review Needed: Single-head GX1201 product image and technical specifications pending client supply.',
-      overview: 'Listed from client machinery note. Verified single-head GX1201 product photo and confirmed technical specifications are pending client review.',
-      specs: [
-        { label: 'Model', value: 'Galaxy Single-Head Embroidery Machine — GX1201' },
-        { label: 'Technical Specifications', value: '[Editable Placeholder: Add verified GX1201 specifications]', placeholder: true },
-        { label: 'Product Image', value: '[Pending Client Photo]', placeholder: true }
+      badge: 'Single-Head',
+      image: 'assets/images/machine-galaxy-gx1201.jpg',
+      gallery: [
+        'assets/images/machine-galaxy-gx1201.jpg'
       ],
-      applications: [],
+      shortSummary: 'Galaxy GX1201 single-head embroidery machine.',
+      hoverSpecs: [
+        'Model: Galaxy GX1201',
+        'Type: Single-head embroidery machine',
+        'Additional specifications confirmed on quotation'
+      ],
+      cardSpecs: [
+        'Model: Galaxy GX1201',
+        'Single-head embroidery machine'
+      ],
+      overview: 'Galaxy GX1201 single-head embroidery machine supplied by NextGen Machine Trading LLC.',
+      specs: [
+        { label: 'Model', value: 'Galaxy GX1201 Single-Head Embroidery Machine' },
+        { label: 'Configuration', value: 'Single-head embroidery machine' },
+        { label: 'Technical Specifications', value: '[Editable Placeholder: Add verified GX1201 specifications]', placeholder: true }
+      ],
+      applications: ['Custom Embroidery', 'Apparel & Flat Fabric', 'Embroidery Workshops'],
       brochureAvailable: false
     },
     {
-      id: 'conel-pratibha-steam-iron',
-      name: 'Conel Pratibha Steam Iron Machine',
+      id: 'comel-pratika-steam-iron',
+      name: 'Comel Pratika Steam Iron Machine',
       categoryId: 'laundry-machines',
-      categoryLabel: '',
+      categoryLabel: 'Laundry & Finishing Machines',
       featured: true,
-      badge: 'Flagged for Review',
-      image: '',
-      gallery: [],
-      shortSummary: 'Listed from client note. Confirm spelling and supply verified image and specifications.',
-      hoverSpecs: [],
-      cardSpecs: [],
-      reviewFlag: 'Flagged for Review: Confirm brand/model spelling ("Conel" vs "Comel") and supply product image & specs.',
-      overview: 'Listed from client machinery note. Please verify the exact brand and model spelling ("Conel Pratibha" vs "Comel") and supply a confirmed product photo and specifications.',
-      specs: [
-        { label: 'Model Confirmation', value: '[Flagged for Review: Verify spelling "Conel Pratibha" vs "Comel"]', placeholder: true },
-        { label: 'Technical Specifications', value: '[Editable Placeholder: Add verified steam iron machine specifications]', placeholder: true },
-        { label: 'Product Image', value: '[Pending Client Photo]', placeholder: true }
+      badge: 'Steam Iron Machine',
+      image: 'assets/images/machine-comel-pratika.jpg',
+      gallery: [
+        'assets/images/machine-comel-pratika.jpg'
       ],
-      applications: [],
+      shortSummary: 'Comel Pratika commercial steam iron machine.',
+      hoverSpecs: [
+        'Brand / Model: Comel Pratika',
+        'Type: Steam iron machine',
+        'Detailed specifications confirmed on quotation'
+      ],
+      cardSpecs: [
+        'Brand / Model: Comel Pratika',
+        'Commercial steam iron machine'
+      ],
+      overview: 'Comel Pratika steam iron machine supplied by NextGen Machine Trading LLC.',
+      specs: [
+        { label: 'Model', value: 'Comel Pratika Steam Iron Machine' },
+        { label: 'Machine Type', value: 'Steam Iron Machine' },
+        { label: 'Technical Specifications', value: '[Editable Placeholder: Add verified Comel Pratika specifications]', placeholder: true }
+      ],
+      applications: ['Garment Finishing', 'Commercial Pressing', 'Tailoring Workshops', 'Laundry Operations'],
       brochureAvailable: false
     },
     {

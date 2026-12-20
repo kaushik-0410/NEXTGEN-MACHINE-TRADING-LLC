@@ -798,27 +798,29 @@ textarea {
 .hero__layout {
   position: relative;
   z-index: 2;
+  max-width: 1380px;
+  padding-inline: clamp(16px, 2.4vw, 36px);
   display: grid;
-  grid-template-columns: minmax(260px, 355px) minmax(0, 1fr);
-  gap: clamp(26px, 4.2vw, 56px);
+  grid-template-columns: minmax(225px, 298px) minmax(0, 1fr);
+  gap: clamp(22px, 3vw, 42px);
   align-items: start;
 }
 
 .hero--with-logo .hero__content {
-  max-width: none;
+  max-width: 780px;
 }
 
 .hero__brand-showcase {
   display: flex;
   align-items: flex-start;
-  justify-content: center;
-  margin-top: 26px;
+  justify-content: flex-start;
+  margin-top: 60px;
 }
 
 .hero__logo {
   display: block;
   width: 100%;
-  max-width: 342px;
+  max-width: 288px;
   height: auto;
   object-fit: contain;
   border-radius: 0;
@@ -1938,6 +1940,14 @@ textarea.form-control {
   max-width: 100%;
 }
 
+.footer-brand__logo {
+  width: 58px;
+  height: 58px;
+  object-fit: contain;
+  flex-shrink: 0;
+  border-radius: 0;
+}
+
 .site-footer .brand-lockup__badge img {
   height: 38px;
 }
@@ -1950,8 +1960,10 @@ textarea.form-control {
 }
 
 .site-footer .brand-lockup__sub {
+  color: var(--white);
   font-size: 0.68rem;
   letter-spacing: 0.12em;
+  margin-top: 4px;
 }
 
 .footer-grid {
@@ -2145,7 +2157,7 @@ textarea.form-control {
   }
 
   .hero__logo {
-    max-width: 245px;
+    max-width: 220px;
   }
 }
 
@@ -2189,7 +2201,12 @@ textarea.form-control {
   }
 
   .hero__logo {
-    max-width: 210px;
+    max-width: 192px;
+  }
+
+  .footer-brand__logo {
+    width: 48px;
+    height: 48px;
   }
 
   .site-footer .brand-lockup__name {
@@ -2206,7 +2223,11 @@ textarea.form-control {
   }
 
   .site-footer .brand-lockup__sub {
-    display: none;
+    display: block;
+    color: var(--white);
+    font-size: 0.6rem;
+    letter-spacing: 0.08em;
+    margin-top: 3px;
   }
   .section {
     padding-block: 58px;
