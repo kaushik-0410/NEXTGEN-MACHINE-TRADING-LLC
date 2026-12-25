@@ -31,7 +31,7 @@
           <li><a class="main-nav__link" href="services.html">Services</a></li>
           <li><a class="main-nav__link" href="contact.html">Contact</a></li>
         </ul>
-        <a class="btn btn--primary btn--sm main-nav__cta" href="#get-a-quote">Get a Quote</a>
+        <a class="btn btn--primary btn--sm main-nav__cta" href="contact.html#quote-form-section">Get a Quote</a>
       </nav>
 
       <button
@@ -58,7 +58,7 @@
         <li><a class="mobile-nav__link" href="services.html">Services</a></li>
         <li><a class="mobile-nav__link" href="contact.html">Contact</a></li>
       </ul>
-      <a class="btn btn--primary mobile-nav__cta" href="#get-a-quote">Get a Quote</a>
+      <a class="btn btn--primary mobile-nav__cta" href="contact.html#quote-form-section">Get a Quote</a>
     </nav>
   </header>
 
@@ -119,7 +119,7 @@
               Explore Products
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
             </a>
-            <a class="btn btn--outline-light" href="#get-a-quote">Talk to Our Team</a>
+            <a class="btn btn--outline-light" href="contact.html#quote-form-section">Talk to Our Team</a>
           </div>
 
           <div class="hero__meta">
@@ -249,45 +249,89 @@
           <a class="btn btn--outline-dark" href="services.html">Explore Services</a>
         </div>
 
-        <div class="services-grid" data-stagger>
-          <article class="service-card" data-reveal>
-            <div class="service-card__icon">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg>
+        <div class="services-collage" data-stagger>
+          <article class="service-panel service-panel--tl" data-reveal>
+            <div class="service-panel__media">
+              <img src="assets/images/hero-embroidery.jpg" alt="Industrial sewing and multi-head embroidery machines supported by NextGen" loading="lazy">
             </div>
-            <h3 class="service-card__title">Project Advisory &amp; Consultation</h3>
-            <p class="service-card__desc">
-              Pre-sales machinery guidance and commercial quotations tailored to garment factories, tailoring units, and print workshops.
-            </p>
+            <div class="service-panel__scrim" aria-hidden="true"></div>
+            <div class="service-panel__body">
+              <span class="service-panel__eyebrow">Technical Support</span>
+              <h3 class="service-panel__title">Machine-Specific Service</h3>
+              <p class="service-panel__desc">
+                Post-sales technical support covering sewing machine service, embroidery machine service, and ongoing workshop care.
+              </p>
+              <a class="service-panel__link" href="services.html">
+                Explore Service
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+              </a>
+            </div>
           </article>
 
-          <article class="service-card" data-reveal>
-            <div class="service-card__icon">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/><polyline points="3.27 6.96 12 12.01 20.73 6.96"/><line x1="12" y1="22.08" x2="12" y2="12"/></svg>
+          <article class="service-panel service-panel--bl" data-reveal>
+            <div class="service-panel__media">
+              <img src="assets/images/machine-dtf-printer.jpg" alt="Direct-to-Film (DTF) printing line and curing unit" loading="lazy">
             </div>
-            <h3 class="service-card__title">Machine-Specific Service</h3>
-            <p class="service-card__desc">
-              Post-sales technical support covering sewing machine service, embroidery machine service, and DTF printing service.
-            </p>
+            <div class="service-panel__scrim" aria-hidden="true"></div>
+            <div class="service-panel__body">
+              <span class="service-panel__eyebrow">Print Lines</span>
+              <h3 class="service-panel__title">DTF Printing Service &amp; Support</h3>
+              <p class="service-panel__desc">
+                Technical support covering DTF printing service (A3 and 60 cm systems), powder shaker curing units, and decoration setups.
+              </p>
+              <a class="service-panel__link" href="services.html">
+                Explore Service
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+              </a>
+            </div>
           </article>
 
-          <article class="service-card" data-reveal>
-            <div class="service-card__icon">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
+          <article class="service-panel service-panel--featured" data-reveal>
+            <div class="service-panel__media">
+              <img src="assets/images/about-machinery.jpg" alt="Garment manufacturing floor equipped with industrial sewing lines" loading="lazy">
             </div>
-            <h3 class="service-card__title">Spare Parts &amp; Regional Supply</h3>
-            <p class="service-card__desc">
-              Provision of replacement components and attachments across the GCC, India, and African region to minimize workshop downtime.
-            </p>
+            <div class="service-panel__scrim" aria-hidden="true"></div>
+            <div class="service-panel__body">
+              <span class="service-panel__eyebrow">Pre-Sales Guidance</span>
+              <h3 class="service-panel__title">Project Advisory &amp; Consultation</h3>
+              <p class="service-panel__desc">
+                Pre-sales machinery guidance and commercial quotations tailored to garment factories, tailoring units, and print workshops.
+              </p>
+              <a class="btn btn--primary btn--sm" href="contact.html#quote-form-section">Request Consultation</a>
+            </div>
           </article>
 
-          <article class="service-card" data-reveal>
-            <div class="service-card__icon">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"/></svg>
+          <article class="service-panel service-panel--tr" data-reveal>
+            <div class="service-panel__media">
+              <img src="assets/images/machine-embroidery-closeup.jpg" alt="Precision sewing and embroidery replacement parts close-up" loading="lazy">
             </div>
-            <h3 class="service-card__title">Installation, Training &amp; AMC</h3>
-            <p class="service-card__desc">
-              Installation, training, general checkup, and maintenance contracts (Comprehensive &amp; Non-Comprehensive AMC). <span class="placeholder-tag" style="margin-top:8px;">Editable: confirm terms on Services page</span>
-            </p>
+            <div class="service-panel__scrim" aria-hidden="true"></div>
+            <div class="service-panel__body">
+              <span class="service-panel__eyebrow">Workshop Uptime</span>
+              <h3 class="service-panel__title">Spare Parts &amp; Regional Supply</h3>
+              <p class="service-panel__desc">
+                Provision of replacement components and attachments across the GCC, India, and African region to minimize workshop downtime.
+              </p>
+              <a class="service-panel__link" href="services.html">
+                Parts Support
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+              </a>
+            </div>
+          </article>
+
+          <article class="service-panel service-panel--br" data-reveal>
+            <div class="service-panel__media">
+              <img src="assets/images/machine-hashima-press.jpg" alt="Commercial garment finishing and maintenance equipment" loading="lazy">
+            </div>
+            <div class="service-panel__scrim" aria-hidden="true"></div>
+            <div class="service-panel__body">
+              <span class="service-panel__eyebrow">Programs &amp; AMC</span>
+              <h3 class="service-panel__title">Installation, Training &amp; AMC</h3>
+              <p class="service-panel__desc">
+                Installation, training, general checkup, and maintenance contracts (Comprehensive &amp; Non-Comprehensive AMC).
+              </p>
+              <a class="placeholder-tag" href="services.html">Editable: confirm terms on Services page</a>
+            </div>
           </article>
         </div>
       </div>
@@ -478,9 +522,9 @@
             </form>
 
             <div class="form-status" data-form-status tabindex="-1" hidden>
-              <p class="form-status__title">Enquiry validated &amp; ready to send</p>
-              <p style="margin: 0; font-size: 0.9rem;">
-                This static frontend is ready to connect to your email API or CRM backend. To dispatch your enquiry immediately, choose WhatsApp or your email app below:
+              <p class="form-status__title" data-form-status-title>Enquiry prepared — not yet sent</p>
+              <p style="margin: 0; font-size: 0.9rem;" data-form-status-msg>
+                Your enquiry has not been sent yet. Choose WhatsApp or open your email client below to send it directly to our team:
               </p>
               <div class="form-status__actions">
                 <a class="btn btn--primary btn--sm" data-wa-handoff href="https://wa.me/971507346749" target="_blank" rel="noopener noreferrer">Send via WhatsApp</a>

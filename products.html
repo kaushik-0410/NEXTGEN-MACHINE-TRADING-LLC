@@ -30,7 +30,7 @@
           <li><a class="main-nav__link" href="services.html">Services</a></li>
           <li><a class="main-nav__link" href="contact.html">Contact</a></li>
         </ul>
-        <a class="btn btn--primary btn--sm main-nav__cta" href="contact.html">Get a Quote</a>
+        <a class="btn btn--primary btn--sm main-nav__cta" href="contact.html#quote-form-section">Get a Quote</a>
       </nav>
 
       <button type="button" class="nav-toggle" data-nav-toggle aria-expanded="false" aria-controls="mobile-drawer" aria-label="Toggle navigation menu">
@@ -50,7 +50,7 @@
         <li><a class="mobile-nav__link" href="services.html">Services</a></li>
         <li><a class="mobile-nav__link" href="contact.html">Contact</a></li>
       </ul>
-      <a class="btn btn--primary mobile-nav__cta" href="contact.html">Get a Quote</a>
+      <a class="btn btn--primary mobile-nav__cta" href="contact.html#quote-form-section">Get a Quote</a>
     </nav>
   </header>
 
@@ -81,6 +81,38 @@
           </div>
         </div>
 
+        <div class="embroidery-filters" data-embroidery-filters hidden>
+          <label>Brand
+            <select data-emb-filter="brand" aria-label="Filter by Brand">
+              <option value="">All brands</option>
+              <option value="Galaxy">Galaxy</option>
+              <option value="Fuja">Fuja</option>
+              <option value="Fortever">Fortever</option>
+              <option value="Ricoma">Ricoma</option>
+            </select>
+          </label>
+          <label>No. of Heads
+            <select data-emb-filter="heads" aria-label="Filter by No. of Heads">
+              <option value="">All heads</option>
+              <option value="1">1</option>
+              <option value="2">2</option>
+              <option value="4">4</option>
+              <option value="6">6</option>
+              <option value="8">8</option>
+              <option value="10">10</option>
+              <option value="12">12</option>
+            </select>
+          </label>
+          <label>Machine Type
+            <select data-emb-filter="machineType" aria-label="Filter by Machine Type">
+              <option value="">All types</option>
+              <option value="Tubular">Tubular</option>
+              <option value="Flatbed">Flatbed</option>
+            </select>
+          </label>
+          <button type="button" class="btn btn--outline-dark btn--sm" data-clear-emb>Clear Filters</button>
+        </div>
+
         <p style="margin: 0 0 20px; font-size: 0.9rem; font-weight: 600; color: var(--text-muted);" data-catalog-count aria-live="polite"></p>
 
         <div class="machines-grid" data-catalog-grid></div>
@@ -94,7 +126,7 @@
           <p style="margin:0;color:rgba(255,255,255,0.92);">Speak with our sales team serving the GCC, India, and African region for stock availability, specifications, and pricing.</p>
         </div>
         <div style="display:flex;flex-wrap:wrap;gap:12px;">
-          <a class="btn btn--dark" href="contact.html">Request a Quote</a>
+          <a class="btn btn--dark" href="contact.html#quote-form-section">Request a Quote</a>
           <a class="btn btn--outline-light" href="https://wa.me/971507346749" target="_blank" rel="noopener noreferrer">WhatsApp +971 50 734 6749</a>
         </div>
       </div>

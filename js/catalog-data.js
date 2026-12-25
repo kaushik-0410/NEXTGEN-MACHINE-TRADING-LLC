@@ -527,3 +527,72 @@ window.NEXTGEN_DATA = {
     }
   ]
 };
+
+// Client-supplied embroidery configurations (26 configurations total).
+// Add approved image paths here as photos arrive, keyed by listing ID.
+(function () {
+  const photos = {
+    // 'galaxy-single-tubular': 'assets/images/galaxy-single-tubular.jpg'
+  };
+  const heads = [
+    [1, 'Single'], [2, 'Double'], [4, 'Four'], [6, 'Six'],
+    [8, 'Eight'], [10, 'Ten'], [12, 'Twelve']
+  ];
+  const brands = [
+    { name: 'Galaxy', heads: heads },
+    { name: 'Fuja', heads: heads.slice(0, 2) },
+    { name: 'Fortever', heads: heads.slice(0, 2) },
+    { name: 'Ricoma', heads: heads.slice(0, 2) }
+  ];
+  const listings = [];
+  brands.forEach(function (brand) {
+    brand.heads.forEach(function (head) {
+      ['Tubular', 'Flatbed'].forEach(function (type) {
+        const id = brand.name.toLowerCase() + '-' + head[1].toLowerCase() + '-' + type.toLowerCase();
+        const name = brand.name + ' ' + head[1] + ' Head – ' + type + ' Embroidery Machine';
+        const application = type === 'Tubular'
+          ? 'Suitable for exploring embroidery work on garments and tubular items, subject to hoop compatibility.'
+          : 'Designed for flat fabric embroidery workflows; confirm hoop sizes for your material with our team.';
+        const image = photos[id] || '';
+        listings.push({
+          id: id,
+          name: name,
+          categoryId: 'embroidery-machines',
+          categoryLabel: 'Embroidery Machines',
+          brand: brand.name,
+          heads: head[0],
+          machineType: type,
+          featured: false,
+          badge: 'Embroidery',
+          image: image,
+          gallery: image ? [image] : [],
+          shortSummary: brand.name + ' ' + head[1].toLowerCase() + '-head ' + type.toLowerCase() + ' embroidery configuration.',
+          hoverSpecs: ['Brand: ' + brand.name, 'Heads: ' + head[0], 'Type: ' + type],
+          cardSpecs: [head[1] + ' head configuration', type + ' embroidery'],
+          overview: brand.name + ' ' + head[1].toLowerCase() + '-head ' + type.toLowerCase() +
+            ' embroidery machine configuration. ' + application + ' Contact NextGen for current specifications and availability.',
+          specs: [
+            { label: 'Brand', value: brand.name },
+            { label: 'Number of heads', value: String(head[0]) },
+            { label: 'Machine type', value: type },
+            { label: 'Technical specifications', value: 'Confirm with our team' }
+          ],
+          applications: type === 'Tubular' ? ['Garment embroidery', 'Tubular work'] : ['Flat fabric embroidery'],
+          brochureAvailable: false
+        });
+      });
+    });
+  });
+  const products = window.NEXTGEN_DATA.products;
+  // Preserve legacy/featured embroidery entries on the homepage & direct URLs while keeping the catalogue category at 26 configurations.
+  ['galaxy-multi-head-embroidery', 'galaxy-gx1201-single-head'].forEach(function (legacyId) {
+    const idx = products.findIndex(function (p) { return p.id === legacyId; });
+    if (idx >= 0) products[idx].catalogueLegacy = true;
+  });
+  const firstIdx = products.findIndex(function (p) { return p.id === 'galaxy-multi-head-embroidery'; });
+  if (firstIdx >= 0) {
+    products.splice.apply(products, [firstIdx + 1, 0].concat(listings));
+  } else {
+    Array.prototype.push.apply(products, listings);
+  }
+})();

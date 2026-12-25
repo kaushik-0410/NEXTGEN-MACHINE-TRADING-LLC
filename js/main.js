@@ -140,21 +140,16 @@
 
     const detailUrl = 'product-detail.html?id=' + encodeURIComponent(machine.id);
 
-    const mediaHtml = machine.image
-      ? (
-          '<div class="machine-card__media">' +
-            '<span class="machine-card__badge">' + escapeHtml(machine.badge) + '</span>' +
-            '<img src="' + escapeHtml(machine.image) + '" alt="' + escapeHtml(machine.name + ' supplied by NextGen Machine Trading LLC') + '" loading="lazy">' +
-            (hoverItems
-              ? '<div class="machine-card__drawer"><div class="machine-card__drawer-title">Key Specifications</div><ul>' + hoverItems + '</ul></div>'
-              : '') +
-          '</div>'
-        )
-      : (
-          '<div class="machine-card__media machine-card__media--pending">' +
-            '<span class="machine-card__badge">' + escapeHtml(machine.badge || 'Pending Review') + '</span>' +
-          '</div>'
-        );
+    const mediaHtml =
+      '<div class="machine-card__media">' +
+        '<span class="machine-card__badge">' + escapeHtml(machine.badge || 'Embroidery') + '</span>' +
+        (machine.image
+          ? '<img src="' + escapeHtml(machine.image) + '" alt="' + escapeHtml(machine.name + ' supplied by NextGen Machine Trading LLC') + '" loading="lazy">'
+          : '<div class="machine-image-pending">Photo coming soon</div>') +
+        (hoverItems
+          ? '<div class="machine-card__drawer"><div class="machine-card__drawer-title">Key Specifications</div><ul>' + hoverItems + '</ul></div>'
+          : '') +
+      '</div>';
 
     const categoryHtml = machine.categoryLabel
       ? '<div class="machine-card__category">' + escapeHtml(machine.categoryLabel) + '</div>'
@@ -206,6 +201,66 @@
     const params = new URLSearchParams(window.location.search);
     let activeCategory = params.get('category') || 'all';
     let searchTerm = '';
+    const embroideryFilters = document.querySelector('[data-embroidery-filters]');
+    const filterInputs = Array.from(document.querySelectorAll('[data-emb-filter]'));
+    const brandSelect = document.querySelector('[data-emb-filter="brand"]');
+    const headsSelect = document.querySelector('[data-emb-filter="heads"]');
+    const typeSelect = document.querySelector('[data-emb-filter="machineType"]');
+    const clearFilters = document.querySelector('[data-clear-emb]');
+
+    function getEmbroideryProducts() {
+      return window.NEXTGEN_DATA.products.filter(function (p) {
+        return !p.catalogueLegacy && p.categoryId === 'embroidery-machines';
+      });
+    }
+
+    function populateSelectOptions(selectEl, defaultLabel, values) {
+      if (!selectEl) return;
+      const previous = selectEl.value;
+      const opts = ['<option value="">' + escapeHtml(defaultLabel) + '</option>'].concat(
+        values.map(function (val) {
+          return '<option value="' + escapeHtml(val) + '">' + escapeHtml(val) + '</option>';
+        })
+      );
+      selectEl.innerHTML = opts.join('');
+      selectEl.value = values.indexOf(previous) !== -1 ? previous : '';
+    }
+
+    function updateEmbroideryFilterOptions() {
+      const embProducts = getEmbroideryProducts();
+
+      const brands = [];
+      embProducts.forEach(function (p) {
+        if (p.brand && brands.indexOf(p.brand) === -1) brands.push(p.brand);
+      });
+      populateSelectOptions(brandSelect, 'All brands', brands);
+
+      const selectedBrand = brandSelect ? brandSelect.value : '';
+      const brandMatches = selectedBrand
+        ? embProducts.filter(function (p) { return p.brand === selectedBrand; })
+        : embProducts;
+
+      const heads = [];
+      brandMatches.forEach(function (p) {
+        if (p.heads !== undefined && p.heads !== null) {
+          const h = String(p.heads);
+          if (heads.indexOf(h) === -1) heads.push(h);
+        }
+      });
+      heads.sort(function (a, b) { return Number(a) - Number(b); });
+      populateSelectOptions(headsSelect, 'All heads', heads);
+
+      const types = [];
+      brandMatches.forEach(function (p) {
+        if (p.machineType && types.indexOf(p.machineType) === -1) types.push(p.machineType);
+      });
+      populateSelectOptions(typeSelect, 'All types', types);
+    }
+
+    function resetEmbroideryFilters() {
+      filterInputs.forEach(function (input) { input.value = ''; });
+      updateEmbroideryFilterOptions();
+    }
 
     const categories = [{ id: 'all', name: 'All Equipment' }].concat(
       window.NEXTGEN_DATA.categories.map(function (c) {
@@ -234,8 +289,12 @@
     function renderGrid() {
       const q = searchTerm.trim().toLowerCase();
       const filtered = window.NEXTGEN_DATA.products.filter(function (item) {
+        if (item.catalogueLegacy) return false;
         const matchesCat = activeCategory === 'all' || item.categoryId === activeCategory;
         if (!matchesCat) return false;
+        if (activeCategory === 'embroidery-machines' && filterInputs.some(function (input) {
+          return input.value && String(item[input.dataset.embFilter]) !== input.value;
+        })) return false;
         if (!q) return true;
         const haystack = [item.name, item.categoryLabel, item.shortSummary, item.overview]
           .concat(item.cardSpecs || [])
@@ -245,13 +304,13 @@
       });
 
       if (countEl) {
-        countEl.textContent = filtered.length + ' ' + (filtered.length === 1 ? 'listing' : 'listings') + ' shown';
+        countEl.textContent = filtered.length + ' ' + (filtered.length === 1 ? 'product' : 'products') + ' found';
       }
 
       if (!filtered.length) {
         grid.innerHTML =
           '<div class="placeholder-note" style="grid-column: 1 / -1;">' +
-            'No matching machinery entries found. Try clearing your filter or <a href="contact.html" style="text-decoration:underline;font-weight:700;">contact our UAE team</a> for direct availability.' +
+            'No matching machinery entries found. Try clearing your filters or <a href="contact.html" style="text-decoration:underline;font-weight:700;">contact our team</a> for direct availability.' +
           '</div>';
         return;
       }
@@ -272,6 +331,8 @@
       const btn = e.target.closest('[data-category]');
       if (!btn) return;
       activeCategory = btn.getAttribute('data-category');
+      resetEmbroideryFilters();
+      if (embroideryFilters) embroideryFilters.hidden = activeCategory !== 'embroidery-machines';
       const url = new URL(window.location.href);
       if (activeCategory === 'all') {
         url.searchParams.delete('category');
@@ -290,6 +351,24 @@
       });
     }
 
+    if (embroideryFilters) embroideryFilters.hidden = activeCategory !== 'embroidery-machines';
+    updateEmbroideryFilterOptions();
+    filterInputs.forEach(function (input) {
+      input.addEventListener('change', function () {
+        if (input === brandSelect) {
+          updateEmbroideryFilterOptions();
+        }
+        renderGrid();
+      });
+    });
+    if (clearFilters) {
+      clearFilters.addEventListener('click', function () {
+        resetEmbroideryFilters();
+        if (searchInput) searchInput.value = '';
+        searchTerm = '';
+        renderGrid();
+      });
+    }
     renderPills();
     renderGrid();
   }
@@ -333,10 +412,10 @@
         mainImg.src = machine.image;
         mainImg.alt = machine.name + ' — NextGen Machine Trading LLC';
       } else {
-        const mainWrap = mainImg.parentElement;
-        mainWrap.classList.add('detail-gallery__main--pending');
-        mainWrap.innerHTML =
-          '<span class="machine-card__media-note">Product photo not yet supplied for ' + escapeHtml(machine.name) + '</span>';
+        const pending = document.createElement('div');
+        pending.className = 'machine-image-pending';
+        pending.textContent = 'Photo coming soon';
+        mainImg.replaceWith(pending);
       }
     }
 
@@ -415,7 +494,7 @@
     }
 
     if (relatedWrap) {
-      const related = products.filter(function (p) { return p.id !== machine.id; }).slice(0, 3);
+      const related = products.filter(function (p) { return p.id !== machine.id && !p.catalogueLegacy; }).slice(0, 3);
       relatedWrap.innerHTML = related
         .map(function (item) {
           return createMachineCardMarkup(item).replace('btn--outline-light', 'btn--outline-dark');
@@ -441,11 +520,60 @@
   }
 
   /* ------------------------------------------------------------------------
+     Same-Page Smooth Scroll for Top & Quote Form Links (No Page Reload)
+     ------------------------------------------------------------------------ */
+  function initQuoteAnchorScroll() {
+    const formSection = document.getElementById('quote-form-section');
+    if (!formSection) return;
+
+    const reducedMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+    document.addEventListener('click', function (e) {
+      const link = e.target.closest('a[href]');
+      if (!link) return;
+      const href = link.getAttribute('href') || '';
+      const behavior = reducedMotion ? 'auto' : 'smooth';
+
+      if (href === '#quote-form-section' || href === 'contact.html#quote-form-section') {
+        e.preventDefault();
+        formSection.scrollIntoView({ behavior: behavior, block: 'start' });
+        if (window.location.hash !== '#quote-form-section' && window.history && window.history.replaceState) {
+          window.history.replaceState(null, '', '#quote-form-section');
+        }
+      } else if (href === '#top' || href === 'contact.html') {
+        e.preventDefault();
+        window.scrollTo({ top: 0, behavior: behavior });
+        if (window.location.hash && window.history && window.history.replaceState) {
+          window.history.replaceState(null, '', window.location.pathname + window.location.search);
+        }
+      }
+    });
+  }
+
+  /* ------------------------------------------------------------------------
      Quote / Contact Form Validation & Frontend-Ready Submission State
      ------------------------------------------------------------------------ */
   function initQuoteForms() {
     document.querySelectorAll('[data-quote-form]').forEach(function (form) {
       const statusBox = form.parentElement.querySelector('[data-form-status]');
+      const statusTitle = statusBox ? statusBox.querySelector('[data-form-status-title]') : null;
+      const statusMsg = statusBox ? statusBox.querySelector('[data-form-status-msg]') : null;
+      const waBtn = statusBox ? statusBox.querySelector('[data-wa-handoff]') : null;
+      const mailBtn = statusBox ? statusBox.querySelector('[data-mail-handoff]') : null;
+
+      if (waBtn) {
+        waBtn.addEventListener('click', function () {
+          if (statusTitle) statusTitle.textContent = 'WhatsApp selected — complete sending in WhatsApp';
+          if (statusMsg) statusMsg.textContent = 'Your pre-filled WhatsApp message was opened. Submit it inside WhatsApp to deliver your enquiry to our team.';
+        });
+      }
+
+      if (mailBtn) {
+        mailBtn.addEventListener('click', function () {
+          if (statusTitle) statusTitle.textContent = 'Email client selected — send the draft to finish';
+          if (statusMsg) statusMsg.textContent = 'Your email draft was opened. Press Send in your email application to deliver your enquiry to our team.';
+        });
+      }
 
       function setFieldError(input, message) {
         const group = input.closest('.form-group');
@@ -536,9 +664,9 @@
           encodeURIComponent(summaryLines);
 
         if (statusBox) {
+          if (statusTitle) statusTitle.textContent = 'Enquiry prepared — not yet sent';
+          if (statusMsg) statusMsg.textContent = 'Your enquiry has not been sent yet. Choose WhatsApp or open your email client below to send it directly to our team:';
           statusBox.hidden = false;
-          const waBtn = statusBox.querySelector('[data-wa-handoff]');
-          const mailBtn = statusBox.querySelector('[data-mail-handoff]');
           if (waBtn) waBtn.href = whatsappUrl;
           if (mailBtn) mailBtn.href = mailtoUrl;
           statusBox.focus();
@@ -548,15 +676,407 @@
   }
 
   /* ------------------------------------------------------------------------
+     Floating Left Guided Catalogue Recommendation Assistant (Preview Only)
+     ------------------------------------------------------------------------ */
+  function initFloatingChatbot() {
+    if (!window.NEXTGEN_DATA || !Array.isArray(window.NEXTGEN_DATA.products)) return;
+    if (document.querySelector('[data-chat-log]')) return; // Inline prototype page has its own chat panel
+    if (document.querySelector('[data-advisor-fab]')) return;
+
+    const products = window.NEXTGEN_DATA.products;
+
+    function findProd(id) {
+      return products.find(function (p) { return p.id === id; });
+    }
+
+    const fab = document.createElement('button');
+    fab.type = 'button';
+    fab.className = 'advisor-fab';
+    fab.setAttribute('data-advisor-fab', '');
+    fab.setAttribute('aria-expanded', 'false');
+    fab.setAttribute('aria-controls', 'advisor-drawer');
+    fab.setAttribute('aria-label', 'Open Product Recommendation Assistant');
+    fab.title = 'Product Recommendation Preview';
+    fab.innerHTML =
+      '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' +
+        '<path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/>' +
+      '</svg>';
+
+    const drawer = document.createElement('aside');
+    drawer.id = 'advisor-drawer';
+    drawer.className = 'advisor-drawer';
+    drawer.setAttribute('data-advisor-drawer', '');
+    drawer.setAttribute('role', 'dialog');
+    drawer.setAttribute('aria-modal', 'false');
+    drawer.setAttribute('aria-labelledby', 'advisor-drawer-title');
+    drawer.hidden = true;
+
+    drawer.innerHTML =
+      '<div class="advisor-drawer__header">' +
+        '<div>' +
+          '<h2 id="advisor-drawer-title" class="advisor-drawer__title">Catalogue Assistant</h2>' +
+          '<span class="advisor-drawer__badge">Guided Recommendation Preview · Not a Final Quotation</span>' +
+        '</div>' +
+        '<button type="button" class="advisor-drawer__close" data-advisor-close aria-label="Close Product Recommendation Assistant">' +
+          '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>' +
+        '</button>' +
+      '</div>' +
+      '<div class="advisor-drawer__body">' +
+        '<p class="advisor-drawer__intro">Tell us your production details for a guided match from our listed website catalogue (preview only, not a final quotation):</p>' +
+        '<div class="advisor-samples-bar" aria-label="Quick example inputs">' +
+          '<button type="button" class="advisor-sample-chip" data-advisor-sample="embroidery">Example: Cap Embroidery</button>' +
+          '<button type="button" class="advisor-sample-chip" data-advisor-sample="denim">Example: Denim Sewing</button>' +
+          '<button type="button" class="advisor-sample-chip" data-advisor-sample="nomatch">Example: No Catalogue Match</button>' +
+        '</div>' +
+        '<form class="advisor-form" data-advisor-form novalidate>' +
+          '<div class="form-group">' +
+            '<label class="form-label" for="adv-purpose">Production purpose <span class="req">*</span></label>' +
+            '<input class="form-control" id="adv-purpose" name="purpose" type="text" placeholder="e.g. Caps, T-shirts, workwear, collar fusing, labels" required>' +
+            '<span class="form-error" aria-live="polite"></span>' +
+          '</div>' +
+          '<div class="form-group">' +
+            '<label class="form-label" for="adv-material">Material worked with <span class="req">*</span></label>' +
+            '<input class="form-control" id="adv-material" name="material" type="text" placeholder="e.g. Cotton, heavy denim, canvas, leather, acrylic" required>' +
+            '<span class="form-error" aria-live="polite"></span>' +
+          '</div>' +
+          '<div class="form-group">' +
+            '<label class="form-label" for="adv-volume">Expected volume <span class="req">*</span></label>' +
+            '<select class="form-control" id="adv-volume" name="volume" required>' +
+              '<option value="">Select expected volume...</option>' +
+              '<option value="small">Small / Custom Single-Unit</option>' +
+              '<option value="medium">Medium Workshop</option>' +
+              '<option value="high">High-Volume / Factory Line</option>' +
+            '</select>' +
+            '<span class="form-error" aria-live="polite"></span>' +
+          '</div>' +
+          '<div class="form-group">' +
+            '<label class="form-label" for="adv-category">Desired machine category <span class="req">*</span></label>' +
+            '<select class="form-control" id="adv-category" name="category" required>' +
+              '<option value="">Select machine category...</option>' +
+              '<option value="sewing-machines">Sewing machines</option>' +
+              '<option value="embroidery-machines">Embroidery machines</option>' +
+              '<option value="printing-machines">Printing machines</option>' +
+              '<option value="laser-cutting-machines">Laser cutting machines</option>' +
+              '<option value="laundry-machines">Laundry &amp; finishing machines</option>' +
+              '<option value="threads">Threads</option>' +
+              '<option value="spare-parts">Spare parts</option>' +
+              '<option value="software">Software</option>' +
+              '<option value="other">Other / Not sure yet</option>' +
+            '</select>' +
+            '<span class="form-error" aria-live="polite"></span>' +
+          '</div>' +
+          '<button class="btn btn--primary btn--sm" type="submit">Show Matching Products</button>' +
+        '</form>' +
+        '<div class="advisor-reply" data-advisor-reply hidden aria-live="polite"></div>' +
+      '</div>';
+
+    document.body.appendChild(fab);
+    document.body.appendChild(drawer);
+
+    const closeBtn = drawer.querySelector('[data-advisor-close]');
+    const form = drawer.querySelector('[data-advisor-form]');
+    const replyWrap = drawer.querySelector('[data-advisor-reply]');
+    const introEl = drawer.querySelector('.advisor-drawer__intro');
+    const sampleBar = drawer.querySelector('.advisor-samples-bar');
+
+    function setOpen(open) {
+      fab.setAttribute('aria-expanded', String(open));
+      drawer.hidden = !open;
+      if (open) {
+        const focusTarget = form.hidden ? replyWrap.querySelector('a, button') : drawer.querySelector('#adv-purpose');
+        if (focusTarget) focusTarget.focus();
+      }
+    }
+
+    fab.addEventListener('click', function () {
+      setOpen(drawer.hidden);
+    });
+
+    closeBtn.addEventListener('click', function () {
+      setOpen(false);
+      fab.focus();
+    });
+
+    document.addEventListener('keydown', function (e) {
+      if (e.key === 'Escape' && !drawer.hidden) {
+        setOpen(false);
+        fab.focus();
+      }
+    });
+
+    function buildRecommendationHtml(purpose, material, volume, category) {
+      const combined = (purpose + ' ' + material).toLowerCase();
+      const items = [];
+      let noMatchReason = '';
+
+      if (category === 'embroidery-machines') {
+        if (volume === 'high') {
+          items.push({
+            machine: findProd('galaxy-multi-head-embroidery'),
+            why: 'Listed in the catalogue for multi-head cap, garment, and flat fabric production across 6 to 18 heads (GX1206–GX1218) with 9/12/15 needle options and a 400 × 450 mm area.'
+          });
+        } else if (volume === 'medium') {
+          items.push({
+            machine: findProd('galaxy-gx1201-single-head'),
+            why: 'Listed as a single-head embroidery configuration suited to custom embroidery and small-to-medium workshop runs.'
+          });
+          items.push({
+            machine: findProd('galaxy-multi-head-embroidery'),
+            why: 'Multi-head tubular option (6 to 18 heads, 400 × 450 mm field) if your workshop needs higher parallel output on caps or garments.'
+          });
+        } else {
+          items.push({
+            machine: findProd('galaxy-gx1201-single-head'),
+            why: 'Matches custom or single-unit embroidery needs with the listed Galaxy GX1201 single-head model.'
+          });
+        }
+      } else if (category === 'sewing-machines') {
+        if (/(denim|canvas|heavy)/.test(combined)) {
+          items.push({
+            machine: findProd('singer-4411'),
+            why: 'Its catalogue summary notes the Singer Heavy Duty 4411 is designed specifically for heavy-duty projects from denim to canvas.'
+          });
+          if (volume !== 'small') {
+            items.push({
+              machine: findProd('industrial-sewing-systems'),
+              why: 'Represents industrial lockstitch, overlock, and specialty stitching equipment for ongoing workshop or factory production.'
+            });
+          }
+        } else if (volume === 'high') {
+          items.push({
+            machine: findProd('juki-ddl-8000c'),
+            why: 'Listed as a direct-drive, high-speed, 1-needle lockstitch machine with automatic thread trimmer and electric feed length control for garment factories.'
+          });
+          items.push({
+            machine: findProd('jack-f6'),
+            why: 'Listed Energy Saver Lockstitch Machine suited for continuous lockstitch garment production lines.'
+          });
+        } else {
+          items.push({
+            machine: findProd('jack-f6'),
+            why: 'Listed Energy Saver Lockstitch Machine suitable for workshop and tailoring garment assembly.'
+          });
+          items.push({
+            machine: findProd('juki-ddl-8000c'),
+            why: 'Direct-drive, high-speed 1-needle lockstitch option with automatic thread trimmer when higher stitching automation is needed.'
+          });
+        }
+      } else if (category === 'printing-machines') {
+        if (/(sublimation|screen\s*print|offset|uv\s*flatbed)/.test(combined)) {
+          noMatchReason = 'Our website catalogue currently lists Direct-to-Film (DTF) printing machines only, not sublimation, screen-printing, offset, or UV flatbed systems.';
+        } else {
+          items.push({
+            machine: findProd('dtf-printing-machine'),
+            why: 'Listed Direct-to-Film (DTF) system in A3 (297 × 420 mm) and 60 cm (600 mm) widths with a powder curing shaker unit for T-shirts, hoodies, canvas bags, and caps.'
+          });
+        }
+      } else if (category === 'laser-cutting-machines') {
+        if (/(metal|steel|iron|aluminum|aluminium|brass|copper|stone|marble|granite|glass|ceramic)/.test(combined)) {
+          noMatchReason = 'Our listed CO₂ laser machine covers fabric, leather, acrylic, wood, MDF, and rubber—not metals, stone, or glass.';
+        } else {
+          items.push({
+            machine: findProd('co2-laser-cutting-machine'),
+            why: 'Listed CO₂ laser cutting and engraving system supporting fabric, leather, acrylic, wood, MDF, and rubber across apparel and signage workflows.'
+          });
+        }
+      } else if (category === 'laundry-machines') {
+        if (/(wash|washing|laundry|dry\s*clean)/.test(combined)) {
+          items.push({
+            machine: findProd('commercial-laundry-equipment'),
+            why: 'Listed category entry covering industrial washing machines, dry-cleaning, and commercial laundry systems.'
+          });
+          items.push({
+            machine: findProd('comel-pratika-steam-iron'),
+            why: 'Commercial steam iron machine listed for laundry and garment pressing workflows.'
+          });
+        } else if (/(fusing|interlining|collar|cuff)/.test(combined)) {
+          items.push({
+            machine: findProd('hashima-hp-fusing-press'),
+            why: 'Hashima HP-Series industrial ironing & fusing press listed specifically for garment pressing and collar/cuff interlining fusing.'
+          });
+          items.push({
+            machine: findProd('comel-pratika-steam-iron'),
+            why: 'Comel Pratika commercial steam iron machine for complementary garment finishing.'
+          });
+        } else {
+          items.push({
+            machine: findProd('comel-pratika-steam-iron'),
+            why: 'Listed Comel Pratika commercial steam iron machine for garment pressing and finishing.'
+          });
+          items.push({
+            machine: findProd('hashima-hp-fusing-press'),
+            why: 'Listed Hashima HP-Series industrial ironing & fusing press for factories and tailoring rooms.'
+          });
+        }
+      } else if (category === 'threads') {
+        items.push({
+          machine: findProd('industrial-threads-supply'),
+          why: 'Listed for industrial sewing and multi-head embroidery workflows; confirm thread weights, deniers, and colors with our team.'
+        });
+      } else if (category === 'spare-parts') {
+        items.push({
+          machine: findProd('genuine-spare-parts'),
+          why: 'Listed replacement spare parts and attachments supporting sewing, embroidery, DTF printing, CO₂ laser, and laundry machines by model or part code.'
+        });
+      } else if (category === 'software') {
+        items.push({
+          machine: findProd('production-software-solutions'),
+          why: 'Listed catalogue entry for embroidery digitizing, DTF print RIP, and laser file workflows (licensed software titles are confirmed by enquiry).'
+        });
+      } else {
+        noMatchReason = 'No single listed catalogue category was selected or matched for this requirement. Use our contact and quote form so the team can review your setup directly.';
+      }
+
+      const volLabelMap = { small: 'Small / Single-Unit', medium: 'Medium Workshop', high: 'High-Volume / Factory Line' };
+      const catObj = (window.NEXTGEN_DATA.categories || []).find(function (c) { return c.id === category; });
+      const catLabel = catObj ? catObj.name : 'Other / Not sure yet';
+
+      let html =
+        '<div class="advisor-summary-bubble">' +
+          '<strong>Preview Inputs:</strong> ' + escapeHtml(purpose) + ' · ' + escapeHtml(material) +
+          ' · ' + escapeHtml(volLabelMap[volume] || volume) + ' · ' + escapeHtml(catLabel) +
+        '</div>' +
+        '<p class="advisor-preview-banner"><strong>Guided Recommendation Preview:</strong> Drawn from existing website catalogue listings only. This is not a final quotation, price, stock confirmation, or delivery commitment.</p>';
+
+      if (!items.length || !items[0].machine) {
+        html +=
+          '<div class="advisor-rec-card">' +
+            '<h3 class="advisor-rec-card__title">No Suitable Catalogue Match Found</h3>' +
+            '<p class="advisor-rec-card__why">' + escapeHtml(noMatchReason) + '</p>' +
+            '<p class="advisor-rec-card__disclaimer">Share your exact requirements through our Contact &amp; Quote form for direct team guidance.</p>' +
+            '<div class="advisor-actions">' +
+              '<a class="btn btn--primary btn--sm" href="contact.html#quote-form-section">Open Contact &amp; Quote Form</a>' +
+            '</div>' +
+          '</div>';
+      } else {
+        items.forEach(function (entry) {
+          const m = entry.machine;
+          if (!m) return;
+          const imgHtml = m.image
+            ? '<img class="advisor-rec-card__img" src="' + escapeHtml(m.image) + '" alt="' + escapeHtml(m.name) + '">'
+            : '';
+          html +=
+            '<div class="advisor-rec-card">' +
+              '<div class="advisor-rec-card__head">' +
+                imgHtml +
+                '<div>' +
+                  '<div class="advisor-rec-card__cat">' + escapeHtml(m.categoryLabel || catLabel) + '</div>' +
+                  '<h3 class="advisor-rec-card__title">' + escapeHtml(m.name) + '</h3>' +
+                '</div>' +
+              '</div>' +
+              '<p class="advisor-rec-card__why"><strong>Why it may fit:</strong> ' + escapeHtml(entry.why) + '</p>' +
+              '<div class="advisor-actions">' +
+                '<a class="btn btn--primary btn--sm" href="product-detail.html?id=' + encodeURIComponent(m.id) + '">View Product Details</a>' +
+                '<a class="btn btn--outline-light btn--sm" href="contact.html#quote-form-section">Get a Quote</a>' +
+              '</div>' +
+            '</div>';
+        });
+      }
+
+      html +=
+        '<button type="button" class="btn btn--outline-light btn--sm" data-advisor-edit>Edit Inputs / Search Again</button>';
+      return html;
+    }
+
+    drawer.querySelectorAll('[data-advisor-sample]').forEach(function (btn) {
+      btn.addEventListener('click', function () {
+        const key = btn.getAttribute('data-advisor-sample');
+        const purpIn = form.querySelector('[name="purpose"]');
+        const matIn = form.querySelector('[name="material"]');
+        const volIn = form.querySelector('[name="volume"]');
+        const catIn = form.querySelector('[name="category"]');
+        if (key === 'embroidery') {
+          purpIn.value = 'Caps and uniforms';
+          matIn.value = 'Cotton twill';
+          volIn.value = 'high';
+          catIn.value = 'embroidery-machines';
+        } else if (key === 'denim') {
+          purpIn.value = 'Heavy seams & workwear bags';
+          matIn.value = 'Heavy denim and canvas';
+          volIn.value = 'small';
+          catIn.value = 'sewing-machines';
+        } else {
+          purpIn.value = 'Architectural metal cutting';
+          matIn.value = 'Stainless steel sheet';
+          volIn.value = 'medium';
+          catIn.value = 'laser-cutting-machines';
+        }
+        form.querySelectorAll('.is-invalid').forEach(function (el) { el.classList.remove('is-invalid'); });
+        form.querySelectorAll('.form-error').forEach(function (el) { el.textContent = ''; });
+      });
+    });
+
+    form.addEventListener('input', function (e) {
+      if (e.target.matches('.form-control') && e.target.classList.contains('is-invalid')) {
+        e.target.classList.remove('is-invalid');
+        const g = e.target.closest('.form-group');
+        const err = g ? g.querySelector('.form-error') : null;
+        if (err) err.textContent = '';
+      }
+    });
+
+    form.addEventListener('submit', function (e) {
+      e.preventDefault();
+      const fields = ['purpose', 'material', 'volume', 'category'];
+      let ok = true;
+
+      fields.forEach(function (name) {
+        const input = form.querySelector('[name="' + name + '"]');
+        const group = input.closest('.form-group');
+        const err = group ? group.querySelector('.form-error') : null;
+        const val = input.value.trim();
+        if (!val) {
+          input.classList.add('is-invalid');
+          if (err) err.textContent = 'Required';
+          ok = false;
+        } else {
+          input.classList.remove('is-invalid');
+          if (err) err.textContent = '';
+        }
+      });
+
+      if (!ok) {
+        const firstErr = form.querySelector('.is-invalid');
+        if (firstErr) firstErr.focus();
+        return;
+      }
+
+      const purpVal = form.querySelector('[name="purpose"]').value.trim();
+      const matVal = form.querySelector('[name="material"]').value.trim();
+      const volVal = form.querySelector('[name="volume"]').value;
+      const catVal = form.querySelector('[name="category"]').value;
+
+      replyWrap.innerHTML = buildRecommendationHtml(purpVal, matVal, volVal, catVal);
+      form.hidden = true;
+      introEl.hidden = true;
+      sampleBar.hidden = true;
+      replyWrap.hidden = false;
+
+      const editBtn = replyWrap.querySelector('[data-advisor-edit]');
+      if (editBtn) {
+        editBtn.addEventListener('click', function () {
+          replyWrap.hidden = true;
+          form.hidden = false;
+          introEl.hidden = false;
+          sampleBar.hidden = false;
+          form.querySelector('[name="purpose"]').focus();
+        });
+      }
+    });
+  }
+
+  /* ------------------------------------------------------------------------
      Boot
      ------------------------------------------------------------------------ */
   document.addEventListener('DOMContentLoaded', function () {
     initNavigation();
+    initQuoteAnchorScroll();
     renderCategoryCards(document.querySelector('[data-categories-grid]'));
     renderFeaturedMachines(document.querySelector('[data-featured-machines]'));
     initCataloguePage();
     initProductDetailPage();
     initQuoteForms();
+    initFloatingChatbot();
     initReveal();
   });
 })();
