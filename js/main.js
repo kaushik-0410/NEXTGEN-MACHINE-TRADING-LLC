@@ -420,30 +420,195 @@
     }
 
     if (thumbsWrap) {
+      // Remove the legacy thumbnail grid on all product detail pages.
+      thumbsWrap.innerHTML = '';
+      thumbsWrap.hidden = true;
+    }
+
+    const galleryWrap = document.querySelector('.detail-gallery');
+    const galleryStage = document.querySelector('.detail-gallery__main');
+    if (galleryWrap && galleryStage && mainImg && mainImg.isConnected) {
       const gallery = Array.isArray(machine.gallery) && machine.gallery.length
         ? machine.gallery
         : (machine.image ? [machine.image] : []);
+
+      // Remove any previously injected controls (defensive).
+      galleryWrap.querySelectorAll('.detail-gallery__controls').forEach(function (el) {
+        el.remove();
+      });
+
       if (gallery.length > 1) {
-        thumbsWrap.innerHTML = gallery
-          .map(function (src, idx) {
-            return (
-              '<button type="button" class="detail-thumb' + (idx === 0 ? ' is-active' : '') + '" data-thumb-src="' + escapeHtml(src) + '" aria-label="View photo ' + (idx + 1) + '">' +
-                '<img src="' + escapeHtml(src) + '" alt="' + escapeHtml(machine.name) + ' view ' + (idx + 1) + '">' +
-              '</button>'
-            );
-          })
-          .join('');
-        thumbsWrap.addEventListener('click', function (e) {
-          const btn = e.target.closest('[data-thumb-src]');
-          if (!btn || !mainImg) return;
-          mainImg.src = btn.getAttribute('data-thumb-src');
-          thumbsWrap.querySelectorAll('.detail-thumb').forEach(function (t) {
-            t.classList.remove('is-active');
+        const reducedMotionQuery = window.matchMedia
+          ? window.matchMedia('(prefers-reduced-motion: reduce)')
+          : null;
+        const SLIDE_INTERVAL_MS = 4500;
+        let currentIndex = 0;
+        let timerId = null;
+        let isHovering = false;
+        let isFocused = false;
+        let isTouching = false;
+        let touchStartX = null;
+
+        galleryWrap.setAttribute('role', 'region');
+        galleryWrap.setAttribute('aria-roledescription', 'carousel');
+        galleryWrap.setAttribute('aria-label', machine.name + ' image gallery');
+
+        const controls = document.createElement('div');
+        controls.className = 'detail-gallery__controls';
+        controls.innerHTML =
+          '<button type="button" class="detail-gallery__btn" data-gallery-prev aria-label="Previous image">' +
+            '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 18-6-6 6-6"/></svg>' +
+          '</button>' +
+          '<span class="detail-gallery__counter" data-gallery-counter aria-live="polite" aria-atomic="true">1 / ' + gallery.length + '</span>' +
+          '<button type="button" class="detail-gallery__btn" data-gallery-next aria-label="Next image">' +
+            '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg>' +
+          '</button>';
+        galleryWrap.appendChild(controls);
+
+        const prevBtn = controls.querySelector('[data-gallery-prev]');
+        const nextBtn = controls.querySelector('[data-gallery-next]');
+        const counterEl = controls.querySelector('[data-gallery-counter]');
+
+        function preloadNext() {
+          const nextIdx = (currentIndex + 1) % gallery.length;
+          const img = new Image();
+          img.src = gallery[nextIdx];
+        }
+
+        function showSlide(nextIdx) {
+          currentIndex = ((nextIdx % gallery.length) + gallery.length) % gallery.length;
+          const nextSrc = gallery[currentIndex];
+          const reduceMotion = reducedMotionQuery && reducedMotionQuery.matches;
+
+          if (counterEl) {
+            counterEl.textContent = (currentIndex + 1) + ' / ' + gallery.length;
+          }
+
+          if (reduceMotion) {
+            mainImg.src = nextSrc;
+            mainImg.alt = machine.name + ' — photo ' + (currentIndex + 1) + ' of ' + gallery.length;
+            preloadNext();
+            return;
+          }
+
+          mainImg.classList.add('is-fading');
+          window.setTimeout(function () {
+            mainImg.src = nextSrc;
+            mainImg.alt = machine.name + ' — photo ' + (currentIndex + 1) + ' of ' + gallery.length;
+            const reveal = function () {
+              mainImg.classList.remove('is-fading');
+            };
+            if (mainImg.complete) {
+              reveal();
+            } else {
+              mainImg.addEventListener('load', reveal, { once: true });
+              mainImg.addEventListener('error', reveal, { once: true });
+            }
+            preloadNext();
+          }, 140);
+        }
+
+        function shouldPause() {
+          return isHovering || isFocused || isTouching || document.hidden || (reducedMotionQuery && reducedMotionQuery.matches);
+        }
+
+        function stopAuto() {
+          if (timerId !== null) {
+            window.clearInterval(timerId);
+            timerId = null;
+          }
+        }
+
+        function startAuto() {
+          stopAuto();
+          if (shouldPause()) return;
+          timerId = window.setInterval(function () {
+            showSlide(currentIndex + 1);
+          }, SLIDE_INTERVAL_MS);
+        }
+
+        if (prevBtn) {
+          prevBtn.addEventListener('click', function () {
+            showSlide(currentIndex - 1);
+            startAuto();
           });
-          btn.classList.add('is-active');
+        }
+        if (nextBtn) {
+          nextBtn.addEventListener('click', function () {
+            showSlide(currentIndex + 1);
+            startAuto();
+          });
+        }
+
+        galleryWrap.addEventListener('mouseenter', function () {
+          isHovering = true;
+          stopAuto();
         });
-      } else {
-        thumbsWrap.hidden = true;
+        galleryWrap.addEventListener('mouseleave', function () {
+          isHovering = false;
+          startAuto();
+        });
+        galleryWrap.addEventListener('focusin', function () {
+          isFocused = true;
+          stopAuto();
+        });
+        galleryWrap.addEventListener('focusout', function (e) {
+          if (!galleryWrap.contains(e.relatedTarget)) {
+            isFocused = false;
+            startAuto();
+          }
+        });
+        galleryWrap.addEventListener('keydown', function (e) {
+          if (e.key === 'ArrowLeft') {
+            e.preventDefault();
+            showSlide(currentIndex - 1);
+            startAuto();
+          } else if (e.key === 'ArrowRight') {
+            e.preventDefault();
+            showSlide(currentIndex + 1);
+            startAuto();
+          }
+        });
+        galleryStage.addEventListener('touchstart', function (e) {
+          isTouching = true;
+          touchStartX = e.touches && e.touches[0] ? e.touches[0].clientX : null;
+          stopAuto();
+        }, { passive: true });
+        galleryStage.addEventListener('touchend', function (e) {
+          if (touchStartX !== null && e.changedTouches && e.changedTouches[0]) {
+            const dx = e.changedTouches[0].clientX - touchStartX;
+            if (Math.abs(dx) > 40) {
+              showSlide(dx < 0 ? currentIndex + 1 : currentIndex - 1);
+            }
+          }
+          touchStartX = null;
+          isTouching = false;
+          startAuto();
+        }, { passive: true });
+        controls.addEventListener('pointerdown', function () {
+          isTouching = true;
+          stopAuto();
+        });
+        window.addEventListener('pointerup', function () {
+          if (isTouching && touchStartX === null) {
+            isTouching = false;
+            startAuto();
+          }
+        });
+        document.addEventListener('visibilitychange', function () {
+          if (document.hidden) stopAuto();
+          else startAuto();
+        });
+        if (reducedMotionQuery && typeof reducedMotionQuery.addEventListener === 'function') {
+          reducedMotionQuery.addEventListener('change', function () {
+            if (reducedMotionQuery.matches) stopAuto();
+            else startAuto();
+          });
+        }
+
+        mainImg.alt = machine.name + ' — photo 1 of ' + gallery.length;
+        preloadNext();
+        startAuto();
       }
     }
 
