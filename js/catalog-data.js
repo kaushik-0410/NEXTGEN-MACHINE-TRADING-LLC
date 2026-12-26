@@ -192,8 +192,9 @@ window.NEXTGEN_DATA = {
       categoryLabel: 'Sewing Machines',
       featured: true,
       badge: 'Heavy Duty',
-      image: 'assets/images/machine-singer-4411.jpg',
+      image: 'assets/images/client-products/Singer4411-Technical.webp',
       gallery: [
+        'assets/images/client-products/Singer4411-Technical.webp',
         'assets/images/machine-singer-4411.jpg'
       ],
       shortSummary: 'The Heavy Duty 4411 sewing machine is designed with your heavy duty projects in mind, from denim to canvas.',
@@ -222,9 +223,20 @@ window.NEXTGEN_DATA = {
       categoryLabel: 'Sewing Machines',
       featured: true,
       badge: 'DDL 8000 C Series',
-      image: 'assets/images/machine-juki-ddl-8000c.jpg',
+      image: 'assets/images/client-products/juki-ddl-8000c-01-industrial-lockstitch.webp',
       gallery: [
-        'assets/images/machine-juki-ddl-8000c.jpg'
+        'assets/images/client-products/juki-ddl-8000c-01-industrial-lockstitch.webp',
+        'assets/images/client-products/juki-ddl-8000c-02-sewing-speed.webp',
+        'assets/images/client-products/juki-ddl-8000c-03-electric-feed.webp',
+        'assets/images/client-products/juki-ddl-8000c-04-touchscreen.webp',
+        'assets/images/client-products/juki-ddl-8000c-05-short-thread-trim.webp',
+        'assets/images/client-products/juki-ddl-8000c-06-shirt-cuff.webp',
+        'assets/images/client-products/juki-ddl-8000c-07-hand-switches.webp',
+        'assets/images/client-products/juki-ddl-8000c-08-power-usb.webp',
+        'assets/images/client-products/juki-ddl-8000c-09-thread-tension.webp',
+        'assets/images/client-products/juki-ddl-8000c-10-rotary-hook.webp',
+        'assets/images/client-products/juki-ddl-8000c-11-trimming-area.webp',
+        'assets/images/client-products/juki-ddl-8000c-12-hook-drive-diagram.webp'
       ],
       shortSummary: 'Direct-drive, high-speed, 1-needle lockstitch machine with automatic thread trimmer (Electric Feed Length Control System).',
       hoverSpecs: [
@@ -253,9 +265,20 @@ window.NEXTGEN_DATA = {
       categoryLabel: 'Sewing Machines',
       featured: true,
       badge: 'Lockstitch Machine',
-      image: 'assets/images/machine-jack-f6.jpg',
+      image: 'assets/images/client-products/jack-f6-01-direct-drive-lockstitch.webp',
       gallery: [
-        'assets/images/machine-jack-f6.jpg'
+        'assets/images/client-products/jack-f6-01-direct-drive-lockstitch.webp',
+        'assets/images/client-products/jack-f6-02-sewing-speed.webp',
+        'assets/images/client-products/jack-f6-03-integrated-motor.webp',
+        'assets/images/client-products/jack-f6-04-needle-position.webp',
+        'assets/images/client-products/jack-f6-05-folded-denim.webp',
+        'assets/images/client-products/jack-f6-06-shirt-pocket.webp',
+        'assets/images/client-products/jack-f6-07-stitch-length-dial.webp',
+        'assets/images/client-products/jack-f6-08-thread-tension.webp',
+        'assets/images/client-products/jack-f6-09-handwheel.webp',
+        'assets/images/client-products/jack-f6-10-presser-foot.webp',
+        'assets/images/client-products/jack-f6-11-thread-take-up.webp',
+        'assets/images/client-products/jack-f6-12-component-guide.webp'
       ],
       shortSummary: 'Jack F6 Energy Saver Lockstitch Machine.',
       hoverSpecs: [
@@ -283,9 +306,20 @@ window.NEXTGEN_DATA = {
       categoryLabel: 'Embroidery Machines',
       featured: true,
       badge: 'Single-Head',
-      image: 'assets/images/machine-galaxy-gx1201.jpg',
+      image: 'assets/images/client-products/galaxy-gx1201-01-hero.webp',
       gallery: [
-        'assets/images/machine-galaxy-gx1201.jpg'
+        'assets/images/client-products/galaxy-gx1201-01-hero.webp',
+        'assets/images/client-products/galaxy-gx1201-02-speed.webp',
+        'assets/images/client-products/galaxy-gx1201-03-automatic-colour-change.webp',
+        'assets/images/client-products/galaxy-gx1201-04-lcd-touchscreen.webp',
+        'assets/images/client-products/galaxy-gx1201-05-embroidery-field.webp',
+        'assets/images/client-products/galaxy-gx1201-06-uniform-embroidery.webp',
+        'assets/images/client-products/galaxy-gx1201-07-thread-guides.webp',
+        'assets/images/client-products/galaxy-gx1201-08-tension-controls.webp',
+        'assets/images/client-products/galaxy-gx1201-09-thread-cones.webp',
+        'assets/images/client-products/galaxy-gx1201-10-needle-bank.webp',
+        'assets/images/client-products/galaxy-gx1201-11-stitched-badges.webp',
+        'assets/images/client-products/galaxy-gx1201-12-external-components.webp'
       ],
       shortSummary: 'Galaxy GX1201 single-head embroidery machine.',
       hoverSpecs: [
@@ -532,7 +566,23 @@ window.NEXTGEN_DATA = {
 // Add approved image paths here as photos arrive, keyed by listing ID.
 (function () {
   const photos = {
-    // 'galaxy-single-tubular': 'assets/images/galaxy-single-tubular.jpg'
+    'galaxy-single-flatbed': 'assets/images/client-products/galaxy-gx1201-01-hero.webp'
+  };
+  const galleries = {
+    'galaxy-single-flatbed': [
+      'assets/images/client-products/galaxy-gx1201-01-hero.webp',
+      'assets/images/client-products/galaxy-gx1201-02-speed.webp',
+      'assets/images/client-products/galaxy-gx1201-03-automatic-colour-change.webp',
+      'assets/images/client-products/galaxy-gx1201-04-lcd-touchscreen.webp',
+      'assets/images/client-products/galaxy-gx1201-05-embroidery-field.webp',
+      'assets/images/client-products/galaxy-gx1201-06-uniform-embroidery.webp',
+      'assets/images/client-products/galaxy-gx1201-07-thread-guides.webp',
+      'assets/images/client-products/galaxy-gx1201-08-tension-controls.webp',
+      'assets/images/client-products/galaxy-gx1201-09-thread-cones.webp',
+      'assets/images/client-products/galaxy-gx1201-10-needle-bank.webp',
+      'assets/images/client-products/galaxy-gx1201-11-stitched-badges.webp',
+      'assets/images/client-products/galaxy-gx1201-12-external-components.webp'
+    ]
   };
   const heads = [
     [1, 'Single'], [2, 'Double'], [4, 'Four'], [6, 'Six'],
@@ -549,7 +599,10 @@ window.NEXTGEN_DATA = {
     brand.heads.forEach(function (head) {
       ['Tubular', 'Flatbed'].forEach(function (type) {
         const id = brand.name.toLowerCase() + '-' + head[1].toLowerCase() + '-' + type.toLowerCase();
-        const name = brand.name + ' ' + head[1] + ' Head – ' + type + ' Embroidery Machine';
+        const isGalaxyGx1201 = id === 'galaxy-single-flatbed';
+        const name = isGalaxyGx1201
+          ? 'Galaxy GX1201 Single Head – Flatbed Embroidery Machine'
+          : brand.name + ' ' + head[1] + ' Head – ' + type + ' Embroidery Machine';
         const application = type === 'Tubular'
           ? 'Suitable for exploring embroidery work on garments and tubular items, subject to hoop compatibility.'
           : 'Designed for flat fabric embroidery workflows; confirm hoop sizes for your material with our team.';
@@ -565,10 +618,16 @@ window.NEXTGEN_DATA = {
           featured: false,
           badge: 'Embroidery',
           image: image,
-          gallery: image ? [image] : [],
-          shortSummary: brand.name + ' ' + head[1].toLowerCase() + '-head ' + type.toLowerCase() + ' embroidery configuration.',
-          hoverSpecs: ['Brand: ' + brand.name, 'Heads: ' + head[0], 'Type: ' + type],
-          cardSpecs: [head[1] + ' head configuration', type + ' embroidery'],
+          gallery: galleries[id] || (image ? [image] : []),
+          shortSummary: isGalaxyGx1201
+            ? 'Galaxy GX1201 single-head flatbed embroidery machine configuration.'
+            : brand.name + ' ' + head[1].toLowerCase() + '-head ' + type.toLowerCase() + ' embroidery configuration.',
+          hoverSpecs: isGalaxyGx1201
+            ? ['Brand: Galaxy', 'Model: GX1201', 'Heads: 1', 'Type: Flatbed']
+            : ['Brand: ' + brand.name, 'Heads: ' + head[0], 'Type: ' + type],
+          cardSpecs: isGalaxyGx1201
+            ? ['Model: Galaxy GX1201', 'Single head · Flatbed embroidery']
+            : [head[1] + ' head configuration', type + ' embroidery'],
           overview: brand.name + ' ' + head[1].toLowerCase() + '-head ' + type.toLowerCase() +
             ' embroidery machine configuration. ' + application + ' Contact NextGen for current specifications and availability.',
           specs: [
@@ -594,5 +653,50 @@ window.NEXTGEN_DATA = {
     products.splice.apply(products, [firstIdx + 1, 0].concat(listings));
   } else {
     Array.prototype.push.apply(products, listings);
+  }
+  // Client-supplied laundry/finishing unit (not already listed in main catalogue).
+  if (!products.some(function (existing) { return existing.id === 'battistella-saturnino'; })) {
+    const battistellaGallery = [
+      'assets/images/client-products/battistella-saturnino-01-steam-generator.webp',
+      'assets/images/client-products/battistella-saturnino-02-ironing-time.webp',
+      'assets/images/client-products/battistella-saturnino-03-boiler-power.webp',
+      'assets/images/client-products/battistella-saturnino-04-controls.webp',
+      'assets/images/client-products/battistella-saturnino-05-steam-on-demand.webp',
+      'assets/images/client-products/battistella-saturnino-06-shirt-finishing.webp',
+      'assets/images/client-products/battistella-saturnino-07-cork-grip.webp',
+      'assets/images/client-products/battistella-saturnino-08-braided-cable.webp',
+      'assets/images/client-products/battistella-saturnino-09-iron-rest.webp',
+      'assets/images/client-products/battistella-saturnino-10-safety-plug.webp',
+      'assets/images/client-products/battistella-saturnino-11-rocker-switches.webp',
+      'assets/images/client-products/battistella-saturnino-12-exploded-view.webp'
+    ];
+    products.push({
+      id: 'battistella-saturnino',
+      name: 'Battistella Saturnino Steam Generator',
+      categoryId: 'laundry-machines',
+      categoryLabel: 'Laundry & Finishing Machines',
+      brand: 'Battistella',
+      featured: false,
+      badge: 'Battistella Product',
+      image: battistellaGallery[0],
+      gallery: battistellaGallery,
+      shortSummary: 'Battistella Saturnino steam generator for garment finishing workflows. Contact our team to confirm configuration, availability and specifications.',
+      hoverSpecs: [
+        'Brand: Battistella',
+        'Ask us to confirm current specifications'
+      ],
+      cardSpecs: [
+        'Product photos supplied by client',
+        'Contact us for availability'
+      ],
+      overview: 'Battistella Saturnino steam generator for garment finishing workflows. Contact our team to confirm configuration, availability and specifications.',
+      specs: [
+        { label: 'Brand', value: 'Battistella' },
+        { label: 'Model', value: 'Battistella Saturnino Steam Generator' },
+        { label: 'Configuration', value: 'Please confirm with our team' }
+      ],
+      applications: ['Garment and textile production'],
+      brochureAvailable: false
+    });
   }
 })();
