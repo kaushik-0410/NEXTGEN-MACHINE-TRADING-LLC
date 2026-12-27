@@ -393,6 +393,8 @@
     const badgeEl = document.querySelector('[data-detail-badge]');
     const overviewEl = document.querySelector('[data-detail-overview]');
     const mainImg = document.querySelector('[data-detail-main-img]');
+    const mainVideo = document.querySelector('[data-detail-main-video]');
+    const videoSource = document.querySelector('[data-detail-video-source]');
     const thumbsWrap = document.querySelector('[data-detail-thumbs]');
     const specsBody = document.querySelector('[data-detail-specs]');
     const variantsWrap = document.querySelector('[data-detail-variants]');
@@ -428,22 +430,29 @@
     const galleryWrap = document.querySelector('.detail-gallery');
     const galleryStage = document.querySelector('.detail-gallery__main');
     if (galleryWrap && galleryStage && mainImg && mainImg.isConnected) {
-      const gallery = Array.isArray(machine.gallery) && machine.gallery.length
+      const imageGallery = Array.isArray(machine.gallery) && machine.gallery.length
         ? machine.gallery
         : (machine.image ? [machine.image] : []);
+      const hasVideoSlide = Boolean(machine.video && mainVideo && videoSource);
+      const slides = (hasVideoSlide ? [{ type: 'video', src: machine.video }] : []).concat(
+        imageGallery.map(function (src) {
+          return { type: 'image', src: src };
+        })
+      );
 
       // Remove any previously injected controls (defensive).
       galleryWrap.querySelectorAll('.detail-gallery__controls').forEach(function (el) {
         el.remove();
       });
 
-      if (gallery.length > 1) {
+      if (slides.length > 1) {
         const reducedMotionQuery = window.matchMedia
           ? window.matchMedia('(prefers-reduced-motion: reduce)')
           : null;
         const SLIDE_INTERVAL_MS = 4500;
         let currentIndex = 0;
         let timerId = null;
+        let fadeTimerId = null;
         let isHovering = false;
         let isFocused = false;
         let isTouching = false;
@@ -451,16 +460,16 @@
 
         galleryWrap.setAttribute('role', 'region');
         galleryWrap.setAttribute('aria-roledescription', 'carousel');
-        galleryWrap.setAttribute('aria-label', machine.name + ' image gallery');
+        galleryWrap.setAttribute('aria-label', machine.name + ' media gallery');
 
         const controls = document.createElement('div');
         controls.className = 'detail-gallery__controls';
         controls.innerHTML =
-          '<button type="button" class="detail-gallery__btn" data-gallery-prev aria-label="Previous image">' +
+          '<button type="button" class="detail-gallery__btn" data-gallery-prev aria-label="Previous slide">' +
             '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 18-6-6 6-6"/></svg>' +
           '</button>' +
-          '<span class="detail-gallery__counter" data-gallery-counter aria-live="polite" aria-atomic="true">1 / ' + gallery.length + '</span>' +
-          '<button type="button" class="detail-gallery__btn" data-gallery-next aria-label="Next image">' +
+          '<span class="detail-gallery__counter" data-gallery-counter aria-live="polite" aria-atomic="true">1 / ' + slides.length + '</span>' +
+          '<button type="button" class="detail-gallery__btn" data-gallery-next aria-label="Next slide">' +
             '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg>' +
           '</button>';
         galleryWrap.appendChild(controls);
@@ -470,46 +479,11 @@
         const counterEl = controls.querySelector('[data-gallery-counter]');
 
         function preloadNext() {
-          const nextIdx = (currentIndex + 1) % gallery.length;
-          const img = new Image();
-          img.src = gallery[nextIdx];
-        }
-
-        function showSlide(nextIdx) {
-          currentIndex = ((nextIdx % gallery.length) + gallery.length) % gallery.length;
-          const nextSrc = gallery[currentIndex];
-          const reduceMotion = reducedMotionQuery && reducedMotionQuery.matches;
-
-          if (counterEl) {
-            counterEl.textContent = (currentIndex + 1) + ' / ' + gallery.length;
+          const nextSlide = slides[(currentIndex + 1) % slides.length];
+          if (nextSlide && nextSlide.type === 'image') {
+            const img = new Image();
+            img.src = nextSlide.src;
           }
-
-          if (reduceMotion) {
-            mainImg.src = nextSrc;
-            mainImg.alt = machine.name + ' — photo ' + (currentIndex + 1) + ' of ' + gallery.length;
-            preloadNext();
-            return;
-          }
-
-          mainImg.classList.add('is-fading');
-          window.setTimeout(function () {
-            mainImg.src = nextSrc;
-            mainImg.alt = machine.name + ' — photo ' + (currentIndex + 1) + ' of ' + gallery.length;
-            const reveal = function () {
-              mainImg.classList.remove('is-fading');
-            };
-            if (mainImg.complete) {
-              reveal();
-            } else {
-              mainImg.addEventListener('load', reveal, { once: true });
-              mainImg.addEventListener('error', reveal, { once: true });
-            }
-            preloadNext();
-          }, 140);
-        }
-
-        function shouldPause() {
-          return isHovering || isFocused || isTouching || document.hidden || (reducedMotionQuery && reducedMotionQuery.matches);
         }
 
         function stopAuto() {
@@ -517,6 +491,19 @@
             window.clearInterval(timerId);
             timerId = null;
           }
+        }
+
+        function shouldPause() {
+          const active = slides[currentIndex];
+          return (
+            !active ||
+            active.type === 'video' ||
+            isHovering ||
+            isFocused ||
+            isTouching ||
+            document.hidden ||
+            (reducedMotionQuery && reducedMotionQuery.matches)
+          );
         }
 
         function startAuto() {
@@ -527,16 +514,104 @@
           }, SLIDE_INTERVAL_MS);
         }
 
+        function showSlide(nextIdx, skipFade) {
+          stopAuto();
+          if (fadeTimerId !== null) {
+            window.clearTimeout(fadeTimerId);
+            fadeTimerId = null;
+          }
+
+          currentIndex = ((nextIdx % slides.length) + slides.length) % slides.length;
+          const slide = slides[currentIndex];
+          const reduceMotion = reducedMotionQuery && reducedMotionQuery.matches;
+
+          if (counterEl) {
+            counterEl.textContent = (currentIndex + 1) + ' / ' + slides.length;
+          }
+
+          if (slide.type === 'video' && mainVideo && videoSource) {
+            mainImg.classList.remove('is-fading');
+            mainImg.hidden = true;
+            mainVideo.hidden = false;
+            mainVideo.muted = true;
+            mainVideo.playsInline = true;
+            if (machine.image) {
+              mainVideo.poster = machine.image;
+            }
+            if (videoSource.getAttribute('src') !== slide.src) {
+              mainVideo.pause();
+              videoSource.setAttribute('src', slide.src);
+              mainVideo.load();
+            } else {
+              try {
+                mainVideo.currentTime = 0;
+              } catch (err) {
+                // Ignore seek error before metadata is loaded.
+              }
+            }
+            preloadNext();
+            if (!reduceMotion && !document.hidden) {
+              const playAttempt = mainVideo.play();
+              if (playAttempt && typeof playAttempt.catch === 'function') {
+                playAttempt.catch(function () {});
+              }
+            }
+            return;
+          }
+
+          if (mainVideo) {
+            mainVideo.pause();
+            mainVideo.hidden = true;
+          }
+          const wasHidden = mainImg.hidden;
+          mainImg.hidden = false;
+          const photoIndex = currentIndex - (hasVideoSlide ? 1 : 0) + 1;
+          const photoAlt = machine.name + ' — photo ' + photoIndex + ' of ' + imageGallery.length;
+
+          if (skipFade || reduceMotion || wasHidden) {
+            mainImg.classList.remove('is-fading');
+            mainImg.src = slide.src;
+            mainImg.alt = photoAlt;
+            preloadNext();
+            startAuto();
+            return;
+          }
+
+          mainImg.classList.add('is-fading');
+          fadeTimerId = window.setTimeout(function () {
+            fadeTimerId = null;
+            mainImg.src = slide.src;
+            mainImg.alt = photoAlt;
+            const reveal = function () {
+              mainImg.classList.remove('is-fading');
+            };
+            if (mainImg.complete) {
+              reveal();
+            } else {
+              mainImg.addEventListener('load', reveal, { once: true });
+              mainImg.addEventListener('error', reveal, { once: true });
+            }
+            preloadNext();
+            startAuto();
+          }, 140);
+        }
+
         if (prevBtn) {
           prevBtn.addEventListener('click', function () {
             showSlide(currentIndex - 1);
-            startAuto();
           });
         }
         if (nextBtn) {
           nextBtn.addEventListener('click', function () {
             showSlide(currentIndex + 1);
-            startAuto();
+          });
+        }
+        if (mainVideo) {
+          mainVideo.addEventListener('ended', function () {
+            const active = slides[currentIndex];
+            if (active && active.type === 'video') {
+              showSlide(currentIndex + 1);
+            }
           });
         }
 
@@ -562,28 +637,30 @@
           if (e.key === 'ArrowLeft') {
             e.preventDefault();
             showSlide(currentIndex - 1);
-            startAuto();
           } else if (e.key === 'ArrowRight') {
             e.preventDefault();
             showSlide(currentIndex + 1);
-            startAuto();
           }
         });
         galleryStage.addEventListener('touchstart', function (e) {
+          const active = slides[currentIndex];
+          if (active && active.type === 'video') return;
           isTouching = true;
           touchStartX = e.touches && e.touches[0] ? e.touches[0].clientX : null;
           stopAuto();
         }, { passive: true });
         galleryStage.addEventListener('touchend', function (e) {
-          if (touchStartX !== null && e.changedTouches && e.changedTouches[0]) {
-            const dx = e.changedTouches[0].clientX - touchStartX;
-            if (Math.abs(dx) > 40) {
-              showSlide(dx < 0 ? currentIndex + 1 : currentIndex - 1);
-            }
-          }
+          if (touchStartX === null) return;
+          const dx = e.changedTouches && e.changedTouches[0]
+            ? e.changedTouches[0].clientX - touchStartX
+            : 0;
           touchStartX = null;
           isTouching = false;
-          startAuto();
+          if (Math.abs(dx) > 40) {
+            showSlide(dx < 0 ? currentIndex + 1 : currentIndex - 1);
+          } else {
+            startAuto();
+          }
         }, { passive: true });
         controls.addEventListener('pointerdown', function () {
           isTouching = true;
@@ -606,9 +683,24 @@
           });
         }
 
-        mainImg.alt = machine.name + ' — photo 1 of ' + gallery.length;
-        preloadNext();
-        startAuto();
+        showSlide(0, true);
+      } else if (hasVideoSlide && mainVideo && videoSource) {
+        mainImg.hidden = true;
+        mainVideo.hidden = false;
+        mainVideo.muted = true;
+        mainVideo.playsInline = true;
+        if (machine.image) {
+          mainVideo.poster = machine.image;
+        }
+        videoSource.setAttribute('src', machine.video);
+        mainVideo.load();
+        const reduced = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+        if (!reduced) {
+          const playAttempt = mainVideo.play();
+          if (playAttempt && typeof playAttempt.catch === 'function') {
+            playAttempt.catch(function () {});
+          }
+        }
       }
     }
 
@@ -1051,8 +1143,8 @@
             why: 'Listed category entry covering industrial washing machines, dry-cleaning, and commercial laundry systems.'
           });
           items.push({
-            machine: findProd('comel-pratika-steam-iron'),
-            why: 'Commercial steam iron machine listed for laundry and garment pressing workflows.'
+            machine: findProd('battistella-saturnino'),
+            why: 'Battistella Saturnino steam generator listed for laundry and garment pressing workflows.'
           });
         } else if (/(fusing|interlining|collar|cuff)/.test(combined)) {
           items.push({
@@ -1060,13 +1152,13 @@
             why: 'Hashima HP-Series industrial ironing & fusing press listed specifically for garment pressing and collar/cuff interlining fusing.'
           });
           items.push({
-            machine: findProd('comel-pratika-steam-iron'),
-            why: 'Comel Pratika commercial steam iron machine for complementary garment finishing.'
+            machine: findProd('battistella-saturnino'),
+            why: 'Battistella Saturnino steam generator for complementary garment finishing.'
           });
         } else {
           items.push({
-            machine: findProd('comel-pratika-steam-iron'),
-            why: 'Listed Comel Pratika commercial steam iron machine for garment pressing and finishing.'
+            machine: findProd('battistella-saturnino'),
+            why: 'Listed Battistella Saturnino steam generator for garment pressing and finishing.'
           });
           items.push({
             machine: findProd('hashima-hp-fusing-press'),

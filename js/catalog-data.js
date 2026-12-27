@@ -195,7 +195,9 @@ window.NEXTGEN_DATA = {
       image: 'assets/images/client-products/Singer4411-Technical.webp',
       gallery: [
         'assets/images/client-products/Singer4411-Technical.webp',
-        'assets/images/machine-singer-4411.jpg'
+        'assets/images/client-products/singer-4411-feature-story.png',
+        'assets/images/client-products/Top-Loading Bobbin Close-Up-3.png',
+        'assets/images/client-products/Four-Step Buttonhole Close-Up-4.png'
       ],
       shortSummary: 'The Heavy Duty 4411 sewing machine is designed with your heavy duty projects in mind, from denim to canvas.',
       hoverSpecs: [
@@ -224,6 +226,7 @@ window.NEXTGEN_DATA = {
       featured: true,
       badge: 'DDL 8000 C Series',
       image: 'assets/images/client-products/juki-ddl-8000c-01-industrial-lockstitch.webp',
+      video: 'assets/videos/juki-ddl-8000c-hook-drive.webm',
       gallery: [
         'assets/images/client-products/juki-ddl-8000c-01-industrial-lockstitch.webp',
         'assets/images/client-products/juki-ddl-8000c-02-sewing-speed.webp',
@@ -341,31 +344,44 @@ window.NEXTGEN_DATA = {
       brochureAvailable: false
     },
     {
-      id: 'comel-pratika-steam-iron',
-      name: 'Comel Pratika Steam Iron Machine',
+      id: 'battistella-saturnino',
+      name: 'Battistella Saturnino Steam Generator',
       categoryId: 'laundry-machines',
       categoryLabel: 'Laundry & Finishing Machines',
+      brand: 'Battistella',
       featured: true,
-      badge: 'Steam Iron Machine',
-      image: 'assets/images/machine-comel-pratika.jpg',
+      badge: 'Battistella Product',
+      image: 'assets/images/client-products/battistella-saturnino-01-steam-generator.webp',
       gallery: [
-        'assets/images/machine-comel-pratika.jpg'
+        'assets/images/client-products/battistella-saturnino-01-steam-generator.webp',
+        'assets/images/client-products/battistella-saturnino-02-ironing-time.webp',
+        'assets/images/client-products/battistella-saturnino-03-boiler-power.webp',
+        'assets/images/client-products/battistella-saturnino-04-controls.webp',
+        'assets/images/client-products/battistella-saturnino-05-steam-on-demand.webp',
+        'assets/images/client-products/battistella-saturnino-06-shirt-finishing.webp',
+        'assets/images/client-products/battistella-saturnino-07-cork-grip.webp',
+        'assets/images/client-products/battistella-saturnino-08-braided-cable.webp',
+        'assets/images/client-products/battistella-saturnino-09-iron-rest.webp',
+        'assets/images/client-products/battistella-saturnino-10-safety-plug.webp',
+        'assets/images/client-products/battistella-saturnino-11-rocker-switches.webp',
+        'assets/images/client-products/battistella-saturnino-12-exploded-view.webp'
       ],
-      shortSummary: 'Comel Pratika commercial steam iron machine.',
+      video: 'assets/videos/battistella-saturnino-assembly.webm',
+      shortSummary: 'Battistella Saturnino steam generator for garment finishing workflows.',
       hoverSpecs: [
-        'Brand / Model: Comel Pratika',
-        'Type: Steam iron machine',
+        'Brand / Model: Battistella Saturnino',
+        'Type: Steam generator',
         'Detailed specifications confirmed on quotation'
       ],
       cardSpecs: [
-        'Brand / Model: Comel Pratika',
-        'Commercial steam iron machine'
+        'Brand / Model: Battistella Saturnino',
+        'Steam generation for garment finishing'
       ],
-      overview: 'Comel Pratika steam iron machine supplied by NextGen Machine Trading LLC.',
+      overview: 'Battistella Saturnino steam generator for garment finishing workflows. Contact our team to confirm configuration and availability.',
       specs: [
-        { label: 'Model', value: 'Comel Pratika Steam Iron Machine' },
-        { label: 'Machine Type', value: 'Steam Iron Machine' },
-        { label: 'Technical Specifications', value: '[Editable Placeholder: Add verified Comel Pratika specifications]', placeholder: true }
+        { label: 'Brand / Model', value: 'Battistella Saturnino' },
+        { label: 'Machine Type', value: 'Steam generator' },
+        { label: 'Technical Specifications', value: 'Please confirm with our team' }
       ],
       applications: ['Garment Finishing', 'Commercial Pressing', 'Tailoring Workshops', 'Laundry Operations'],
       brochureAvailable: false
@@ -653,50 +669,5 @@ window.NEXTGEN_DATA = {
     products.splice.apply(products, [firstIdx + 1, 0].concat(listings));
   } else {
     Array.prototype.push.apply(products, listings);
-  }
-  // Client-supplied laundry/finishing unit (not already listed in main catalogue).
-  if (!products.some(function (existing) { return existing.id === 'battistella-saturnino'; })) {
-    const battistellaGallery = [
-      'assets/images/client-products/battistella-saturnino-01-steam-generator.webp',
-      'assets/images/client-products/battistella-saturnino-02-ironing-time.webp',
-      'assets/images/client-products/battistella-saturnino-03-boiler-power.webp',
-      'assets/images/client-products/battistella-saturnino-04-controls.webp',
-      'assets/images/client-products/battistella-saturnino-05-steam-on-demand.webp',
-      'assets/images/client-products/battistella-saturnino-06-shirt-finishing.webp',
-      'assets/images/client-products/battistella-saturnino-07-cork-grip.webp',
-      'assets/images/client-products/battistella-saturnino-08-braided-cable.webp',
-      'assets/images/client-products/battistella-saturnino-09-iron-rest.webp',
-      'assets/images/client-products/battistella-saturnino-10-safety-plug.webp',
-      'assets/images/client-products/battistella-saturnino-11-rocker-switches.webp',
-      'assets/images/client-products/battistella-saturnino-12-exploded-view.webp'
-    ];
-    products.push({
-      id: 'battistella-saturnino',
-      name: 'Battistella Saturnino Steam Generator',
-      categoryId: 'laundry-machines',
-      categoryLabel: 'Laundry & Finishing Machines',
-      brand: 'Battistella',
-      featured: false,
-      badge: 'Battistella Product',
-      image: battistellaGallery[0],
-      gallery: battistellaGallery,
-      shortSummary: 'Battistella Saturnino steam generator for garment finishing workflows. Contact our team to confirm configuration, availability and specifications.',
-      hoverSpecs: [
-        'Brand: Battistella',
-        'Ask us to confirm current specifications'
-      ],
-      cardSpecs: [
-        'Product photos supplied by client',
-        'Contact us for availability'
-      ],
-      overview: 'Battistella Saturnino steam generator for garment finishing workflows. Contact our team to confirm configuration, availability and specifications.',
-      specs: [
-        { label: 'Brand', value: 'Battistella' },
-        { label: 'Model', value: 'Battistella Saturnino Steam Generator' },
-        { label: 'Configuration', value: 'Please confirm with our team' }
-      ],
-      applications: ['Garment and textile production'],
-      brochureAvailable: false
-    });
   }
 })();
