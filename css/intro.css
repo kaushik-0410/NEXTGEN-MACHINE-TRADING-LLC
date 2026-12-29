@@ -1,0 +1,945 @@
+/* ==========================================================================
+   NextGen Machine Trading LLC — Exploded-to-Assembled Machine Intro
+   One machine at a time in a dark charcoal studio with controlled amber/orange
+   lighting, circular turntable pedestal, and dimensional part assembly.
+   ========================================================================== */
+
+html.ng-intro-active,
+html.ng-intro-active body {
+  overflow: hidden;
+  height: 100%;
+}
+
+.ng-intro {
+  position: fixed;
+  inset: 0;
+  z-index: 9999;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  padding: clamp(16px, 2.6vw, 30px);
+  color: var(--white, #ffffff);
+  background:
+    radial-gradient(ellipse 64% 52% at 50% 48%, rgba(246, 90, 5, 0.14) 0%, rgba(18, 21, 26, 0.96) 56%, #080a0d 100%),
+    #080a0d;
+  font-family: var(--font-body, 'Inter', sans-serif);
+  overflow: hidden;
+  opacity: 1;
+  visibility: visible;
+  transition:
+    opacity 760ms cubic-bezier(0.22, 1, 0.36, 1),
+    transform 760ms cubic-bezier(0.22, 1, 0.36, 1),
+    visibility 760ms;
+}
+
+.ng-intro[hidden],
+html:not(.ng-intro-active) .ng-intro {
+  display: none;
+}
+
+.ng-intro.is-exiting {
+  opacity: 0;
+  transform: scale(1.03);
+  pointer-events: none;
+}
+
+/* Controlled dark studio walls & overhead spotlight */
+.ng-intro__studio {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  overflow: hidden;
+}
+
+.ng-intro__spotlight {
+  position: absolute;
+  left: 50%;
+  top: -12%;
+  width: min(92vw, 960px);
+  height: 68vh;
+  transform: translateX(-50%);
+  background: radial-gradient(ellipse 55% 65% at 50% 25%, rgba(255, 255, 255, 0.08), rgba(246, 90, 5, 0.06) 44%, transparent 74%);
+}
+
+.ng-intro__studio::before,
+.ng-intro__studio::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: 24vw;
+  min-width: 110px;
+  max-width: 340px;
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.03), rgba(255, 255, 255, 0.004) 70%);
+}
+
+.ng-intro__studio::before {
+  left: -3vw;
+  border-right: 1px solid rgba(246, 90, 5, 0.18);
+  transform: perspective(1000px) rotateY(24deg);
+  transform-origin: left center;
+}
+
+.ng-intro__studio::after {
+  right: -3vw;
+  border-left: 1px solid rgba(246, 90, 5, 0.18);
+  transform: perspective(1000px) rotateY(-24deg);
+  transform-origin: right center;
+}
+
+.ng-intro__floor-plane {
+  position: absolute;
+  left: -12%;
+  right: -12%;
+  bottom: -20%;
+  height: 48%;
+  background:
+    radial-gradient(ellipse 56% 52% at 50% 42%, rgba(246, 90, 5, 0.16), transparent 68%),
+    linear-gradient(180deg, rgba(255, 255, 255, 0.025) 0%, rgba(8, 10, 13, 0.9) 70%);
+  transform: perspective(520px) rotateX(68deg);
+  border-top: 1px solid rgba(255, 255, 255, 0.05);
+}
+
+/* Minimal top bar */
+.ng-intro__top {
+  position: relative;
+  z-index: 6;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.ng-intro__brand {
+  display: flex;
+  align-items: center;
+  gap: 11px;
+  min-width: 0;
+}
+
+.ng-intro__brand-logo {
+  width: 38px;
+  height: 38px;
+  border-radius: 8px;
+  object-fit: cover;
+  box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.14), 0 8px 22px rgba(246, 90, 5, 0.28);
+  flex-shrink: 0;
+}
+
+.ng-intro__brand-text {
+  display: flex;
+  flex-direction: column;
+  line-height: 1.08;
+  min-width: 0;
+}
+
+.ng-intro__brand-name {
+  font-family: var(--font-display, 'Barlow Condensed', sans-serif);
+  font-size: clamp(1rem, 1.7vw, 1.3rem);
+  font-weight: 800;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.ng-intro__brand-sub {
+  font-size: 0.68rem;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--orange-400, #ff762b);
+}
+
+.ng-intro__skip {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 9px 18px;
+  border-radius: 999px;
+  border: 1px solid rgba(255, 255, 255, 0.24);
+  background: rgba(13, 15, 18, 0.78);
+  color: var(--white, #ffffff);
+  font-family: inherit;
+  font-size: 0.84rem;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  cursor: pointer;
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  transition: background-color 180ms ease, border-color 180ms ease, transform 180ms ease;
+  flex-shrink: 0;
+}
+
+.ng-intro__skip:hover,
+.ng-intro__skip:focus-visible {
+  background: var(--orange-500, #f65a05);
+  border-color: var(--orange-500, #f65a05);
+  outline: none;
+  transform: translateY(-1px);
+}
+
+/* Single centered machine showcase */
+.ng-intro__center {
+  position: relative;
+  z-index: 4;
+  flex: 1 1 auto;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  min-height: 0;
+  width: 100%;
+  padding: clamp(6px, 1.5vh, 18px) 0;
+}
+
+.ng-intro__stage {
+  position: relative;
+  width: min(94vw, 940px);
+  aspect-ratio: 16 / 9;
+  max-height: 58vh;
+  perspective: 1400px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* Individual machine scene */
+.ng-scene {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  opacity: 0;
+  transform: translate3d(0, 12px, -60px) scale(0.95);
+  pointer-events: none;
+  transform-style: preserve-3d;
+  transition:
+    opacity 540ms cubic-bezier(0.22, 1, 0.36, 1),
+    transform 680ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.ng-scene.is-active {
+  opacity: 1;
+  transform: translate3d(0, 0, 0) scale(1);
+  pointer-events: auto;
+}
+
+.ng-scene.is-exit {
+  opacity: 0;
+  transform: translate3d(0, -10px, 40px) scale(1.04);
+}
+
+/* Shared frame holding real machine pixels cleanly */
+.ng-machine {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  border-radius: 14px;
+  overflow: hidden;
+  background: radial-gradient(ellipse 76% 68% at 50% 50%, #1c2129 0%, #0b0d10 100%);
+  box-shadow:
+    0 32px 72px rgba(0, 0, 0, 0.72),
+    0 0 0 1px rgba(255, 255, 255, 0.09);
+  transform-style: preserve-3d;
+  transition: transform 1100ms cubic-bezier(0.22, 1, 0.36, 1), box-shadow 700ms ease;
+}
+
+.ng-scene.is-assembled .ng-machine {
+  box-shadow:
+    0 32px 78px rgba(0, 0, 0, 0.76),
+    0 0 0 1px rgba(246, 90, 5, 0.42),
+    0 0 48px rgba(246, 90, 5, 0.16);
+}
+
+.ng-scene.is-hold .ng-machine {
+  transform: scale(1.03);
+}
+
+/* Sub-layers inside a machine scene (exploded -> assembled -> completed hold) */
+.ng-layer {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  transition:
+    opacity 620ms cubic-bezier(0.22, 1, 0.36, 1),
+    transform 1050ms cubic-bezier(0.16, 1, 0.3, 1),
+    filter 620ms ease;
+}
+
+.ng-layer img,
+.ng-layer video {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  background: transparent;
+}
+
+.ng-layer--video {
+  opacity: 0;
+  z-index: 2;
+  background: #0b0d10;
+}
+
+.ng-layer--final {
+  opacity: 0;
+  z-index: 3;
+  background: #0b0d10;
+  transform: scale(1.025);
+}
+
+.ng-layer--closeup {
+  opacity: 0;
+  z-index: 4;
+  background: #0b0d10;
+  overflow: hidden;
+  transition: opacity 680ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.ng-layer--closeup img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+  transform: scale(1.02);
+  transform-origin: center;
+  will-change: transform;
+}
+
+.ng-scene.is-closeup .ng-layer--closeup {
+  opacity: 1;
+}
+
+.ng-scene.is-closeup .ng-layer--closeup img {
+  animation: ng-closeup-glide 2.2s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+.ng-closeup-scrim {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: radial-gradient(
+    ellipse 78% 76% at 52% 50%,
+    transparent 56%,
+    rgba(8, 10, 13, 0.56) 84%,
+    rgba(8, 10, 13, 0.92) 100%
+  );
+}
+
+/* --------------------------------------------------------------------------
+   2. RICOMA EM-10S — Real video restyled for dark charcoal & orange theme
+      Keeps center machine crisp, bright & fully unobstructed while darkening
+      only the outer room surroundings + adding subtle amber rim accents.
+   -------------------------------------------------------------------------- */
+.ng-ricoma-frame {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  background: #0b0d10;
+  transform: scale(1.04);
+  transition: transform 950ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.ng-scene[data-scene='1'].is-assembling .ng-ricoma-frame,
+.ng-scene[data-scene='1'].is-assembled .ng-ricoma-frame {
+  transform: scale(1);
+}
+
+.ng-ricoma-video {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+  /* Keep the Ricoma machine well lit & metallic details crisp */
+  filter: contrast(1.08) saturate(0.95) brightness(1.03);
+}
+
+/* Darken only outer blurred room edges — center machine remains clear */
+.ng-ricoma-vignette {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background:
+    radial-gradient(ellipse 68% 68% at 55% 52%, transparent 48%, rgba(8, 10, 13, 0.58) 78%, rgba(8, 10, 13, 0.94) 100%),
+    linear-gradient(90deg, rgba(8, 10, 13, 0.84) 0%, rgba(8, 10, 13, 0.28) 16%, transparent 32%, transparent 86%, rgba(8, 10, 13, 0.72) 100%),
+    linear-gradient(180deg, rgba(8, 10, 13, 0.52) 0%, transparent 16%, transparent 84%, rgba(8, 10, 13, 0.68) 100%);
+}
+
+.ng-scene[data-scene='1'] .ng-seam-flash {
+  display: none;
+}
+
+/* Subtle charcoal & orange studio frame brackets around outer perimeter */
+.ng-ricoma-corners {
+  position: absolute;
+  inset: 14px;
+  pointer-events: none;
+  border-radius: 8px;
+  background:
+    linear-gradient(#f65a05, #f65a05) left top / 28px 2px no-repeat,
+    linear-gradient(#f65a05, #f65a05) left top / 2px 28px no-repeat,
+    linear-gradient(#f65a05, #f65a05) right top / 28px 2px no-repeat,
+    linear-gradient(#f65a05, #f65a05) right top / 2px 28px no-repeat,
+    linear-gradient(#f65a05, #f65a05) left bottom / 28px 2px no-repeat,
+    linear-gradient(#f65a05, #f65a05) left bottom / 2px 28px no-repeat,
+    linear-gradient(#f65a05, #f65a05) right bottom / 28px 2px no-repeat,
+    linear-gradient(#f65a05, #f65a05) right bottom / 2px 28px no-repeat;
+  opacity: 0.78;
+}
+
+@keyframes ng-closeup-glide {
+  from {
+    transform: scale(1.02) translate3d(-1.2%, 0.6%, 0);
+  }
+  to {
+    transform: scale(1.1) translate3d(1.2%, -0.6%, 0);
+  }
+}
+
+.ng-layer--exploded {
+  z-index: 1;
+  transform-style: preserve-3d;
+}
+
+/* Real sliced exploded planes (100% real pixels, zero invented parts) */
+.ng-slice {
+  position: absolute;
+  inset: 0;
+  transform-style: preserve-3d;
+  will-change: transform, opacity;
+  transition:
+    transform 1100ms cubic-bezier(0.16, 1, 0.3, 1),
+    opacity 720ms cubic-bezier(0.22, 1, 0.36, 1),
+    filter 800ms ease;
+}
+
+.ng-slice img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+
+/* Amber seam highlight flashing gently as parts lock in */
+.ng-seam-flash {
+  position: absolute;
+  inset: 0;
+  z-index: 4;
+  pointer-events: none;
+  background: radial-gradient(ellipse 65% 42% at 50% 52%, rgba(255, 118, 43, 0.28), transparent 70%);
+  opacity: 0;
+  transition: opacity 520ms ease;
+}
+
+.ng-scene.is-assembled .ng-seam-flash {
+  animation: ng-lock-flash 900ms cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+@keyframes ng-lock-flash {
+  0% {
+    opacity: 0;
+  }
+  28% {
+    opacity: 0.9;
+  }
+  100% {
+    opacity: 0;
+  }
+}
+
+/* --------------------------------------------------------------------------
+   1. JUKI DDL-8000C — Real partial exploded view + hook drive video -> real photo
+   -------------------------------------------------------------------------- */
+.ng-juki-head {
+  clip-path: inset(17% 0 46% 0);
+  transform: translate3d(-4%, -13%, 90px) rotateX(8deg) scale(0.95);
+  filter: drop-shadow(0 24px 32px rgba(0, 0, 0, 0.55));
+}
+
+.ng-juki-hook {
+  clip-path: inset(54% 0 18% 0);
+  transform: translate3d(5%, 16%, -60px) rotateX(-10deg) scale(0.94);
+  filter: drop-shadow(0 18px 26px rgba(246, 90, 5, 0.28));
+}
+
+.ng-juki-frame {
+  opacity: 0;
+  transform: scale(0.96);
+}
+
+.ng-scene[data-scene='0'].is-assembling .ng-juki-head,
+.ng-scene[data-scene='0'].is-assembled .ng-juki-head {
+  transform: translate3d(0, 0, 0) rotateX(0deg) scale(1);
+}
+
+.ng-scene[data-scene='0'].is-assembling .ng-juki-hook,
+.ng-scene[data-scene='0'].is-assembled .ng-juki-hook {
+  transform: translate3d(0, 0, 0) rotateX(0deg) scale(1);
+  transition-delay: 140ms;
+}
+
+.ng-scene[data-scene='0'].is-assembling .ng-juki-frame,
+.ng-scene[data-scene='0'].is-assembled .ng-juki-frame {
+  opacity: 0.2;
+  transform: scale(1);
+}
+
+.ng-scene[data-scene='0'].is-video .ng-layer--video {
+  opacity: 1;
+}
+
+.ng-scene[data-scene='0'].is-hold .ng-layer--final {
+  opacity: 1;
+  transform: scale(1);
+}
+
+/* --------------------------------------------------------------------------
+   3. GALAXY GX1206 — 6 real head bands from the real 6-head machine photo
+   -------------------------------------------------------------------------- */
+.ng-galaxy-base {
+  opacity: 0;
+  transition: opacity 500ms ease 420ms;
+}
+
+.ng-galaxy-base img,
+.ng-galaxy-slice img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  background: transparent;
+}
+
+.ng-galaxy-bg {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: clamp(14px, 2.8vw, 34px);
+  background: radial-gradient(ellipse 72% 62% at 50% 50%, rgba(246, 90, 5, 0.2), rgba(14, 17, 22, 0.96) 72%);
+}
+
+.ng-galaxy-photo-box {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  transform-style: preserve-3d;
+}
+
+.ng-gx-1 { clip-path: inset(0 78% 0 0);     transform: translate3d(-10%, -14%, 80px) rotateY(10deg); }
+.ng-gx-2 { clip-path: inset(0 66% 0 21.8%); transform: translate3d(-5%, 16%, -50px) rotateY(-8deg); }
+.ng-gx-3 { clip-path: inset(0 54% 0 33.8%); transform: translate3d(-2%, -18%, 70px) rotateY(6deg); }
+.ng-gx-4 { clip-path: inset(0 42% 0 45.8%); transform: translate3d(2%, 17%, -60px) rotateY(-6deg); }
+.ng-gx-5 { clip-path: inset(0 30% 0 57.8%); transform: translate3d(5%, -15%, 75px) rotateY(8deg); }
+.ng-gx-6 { clip-path: inset(0 0 0 69.8%);   transform: translate3d(10%, 13%, 90px) rotateY(-10deg); }
+
+.ng-scene[data-scene='2'].is-assembling .ng-gx-1,
+.ng-scene[data-scene='2'].is-assembled .ng-gx-1 { transform: translate3d(0, 0, 0) rotateY(0deg); transition-delay: 0ms; }
+.ng-scene[data-scene='2'].is-assembling .ng-gx-2,
+.ng-scene[data-scene='2'].is-assembled .ng-gx-2 { transform: translate3d(0, 0, 0) rotateY(0deg); transition-delay: 80ms; }
+.ng-scene[data-scene='2'].is-assembling .ng-gx-3,
+.ng-scene[data-scene='2'].is-assembled .ng-gx-3 { transform: translate3d(0, 0, 0) rotateY(0deg); transition-delay: 160ms; }
+.ng-scene[data-scene='2'].is-assembling .ng-gx-4,
+.ng-scene[data-scene='2'].is-assembled .ng-gx-4 { transform: translate3d(0, 0, 0) rotateY(0deg); transition-delay: 240ms; }
+.ng-scene[data-scene='2'].is-assembling .ng-gx-5,
+.ng-scene[data-scene='2'].is-assembled .ng-gx-5 { transform: translate3d(0, 0, 0) rotateY(0deg); transition-delay: 320ms; }
+.ng-scene[data-scene='2'].is-assembling .ng-gx-6,
+.ng-scene[data-scene='2'].is-assembled .ng-gx-6 { transform: translate3d(0, 0, 0) rotateY(0deg); transition-delay: 400ms; }
+
+.ng-scene[data-scene='2'].is-assembled .ng-galaxy-base {
+  opacity: 1;
+}
+
+/* --------------------------------------------------------------------------
+   5. BATTISTELLA Saturnino — Real exploded view (iron / rest / boiler) -> video -> photo
+   -------------------------------------------------------------------------- */
+.ng-bat-iron {
+  clip-path: inset(15% 0 56% 0);
+  transform: translate3d(0, -18%, 95px) rotateX(10deg) scale(0.96);
+  filter: drop-shadow(0 28px 34px rgba(0, 0, 0, 0.58));
+}
+
+.ng-bat-rest {
+  clip-path: inset(44% 0 47% 0);
+  transform: translate3d(-4%, -6%, 45px) rotateX(4deg);
+  filter: drop-shadow(0 18px 26px rgba(246, 90, 5, 0.25));
+}
+
+.ng-bat-boiler {
+  clip-path: inset(53% 0 15% 0);
+  transform: translate3d(0, 14%, -50px) rotateX(-6deg) scale(0.96);
+  filter: drop-shadow(0 22px 32px rgba(0, 0, 0, 0.6));
+}
+
+.ng-scene[data-scene='4'].is-assembling .ng-bat-boiler,
+.ng-scene[data-scene='4'].is-assembled .ng-bat-boiler {
+  transform: translate3d(0, 0, 0) rotateX(0deg) scale(1);
+  transition-delay: 0ms;
+}
+
+.ng-scene[data-scene='4'].is-assembling .ng-bat-rest,
+.ng-scene[data-scene='4'].is-assembled .ng-bat-rest {
+  transform: translate3d(0, 0, 0) rotateX(0deg) scale(1);
+  transition-delay: 140ms;
+}
+
+.ng-scene[data-scene='4'].is-assembling .ng-bat-iron,
+.ng-scene[data-scene='4'].is-assembled .ng-bat-iron {
+  transform: translate3d(0, 0, 0) rotateX(0deg) scale(1);
+  transition-delay: 280ms;
+}
+
+.ng-scene[data-scene='4'].is-video .ng-layer--video {
+  opacity: 1;
+}
+
+.ng-scene[data-scene='4'].is-hold .ng-layer--final {
+  opacity: 1;
+  transform: scale(1);
+}
+
+/* --------------------------------------------------------------------------
+   2 & 4. Restrained dimensional monolith assembly for machines missing photo/CAD
+   (RICOMA EM-10S and XINFLYING XF-702E — zero invented internal components)
+   -------------------------------------------------------------------------- */
+.ng-monolith {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transform-style: preserve-3d;
+  background: radial-gradient(ellipse 68% 58% at 50% 48%, rgba(246, 90, 5, 0.14), rgba(11, 13, 16, 0.96) 72%);
+}
+
+.ng-mono-plate {
+  position: absolute;
+  width: min(74%, 440px);
+  height: min(56%, 220px);
+  border-radius: 14px;
+  transition:
+    transform 1050ms cubic-bezier(0.16, 1, 0.3, 1),
+    opacity 720ms ease;
+}
+
+.ng-mono-plate--back {
+  border: 1px solid rgba(246, 90, 5, 0.42);
+  background: linear-gradient(135deg, rgba(246, 90, 5, 0.14), rgba(20, 23, 28, 0.65));
+  transform: translate3d(-34px, 24px, -90px) rotateY(-12deg) rotateX(8deg);
+  opacity: 0.72;
+}
+
+.ng-mono-plate--mid {
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  background: linear-gradient(160deg, #1b1f27 0%, #101318 100%);
+  box-shadow: 0 24px 52px rgba(0, 0, 0, 0.56);
+  transform: translate3d(28px, -18px, -30px) rotateY(9deg) rotateX(-6deg);
+}
+
+.ng-mono-plate--front {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 14px;
+  padding: 20px 26px;
+  text-align: center;
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.05), rgba(13, 15, 18, 0.88));
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  box-shadow: 0 28px 64px rgba(0, 0, 0, 0.64);
+  transform: translate3d(0, -28px, 110px) rotateX(10deg);
+}
+
+.ng-scene.is-assembling .ng-mono-plate--back,
+.ng-scene.is-assembled .ng-mono-plate--back {
+  transform: translate3d(0, 0, -14px) rotateY(0deg) rotateX(0deg);
+  transition-delay: 0ms;
+}
+
+.ng-scene.is-assembling .ng-mono-plate--mid,
+.ng-scene.is-assembled .ng-mono-plate--mid {
+  transform: translate3d(0, 0, -6px) rotateY(0deg) rotateX(0deg);
+  transition-delay: 140ms;
+}
+
+.ng-scene.is-assembling .ng-mono-plate--front,
+.ng-scene.is-assembled .ng-mono-plate--front {
+  transform: translate3d(0, 0, 0) rotateX(0deg);
+  border-color: rgba(246, 90, 5, 0.6);
+  transition-delay: 260ms;
+}
+
+.ng-mono-logo {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 12px 24px;
+  border-radius: 10px;
+  background: #ffffff;
+  max-width: 220px;
+  box-shadow: 0 10px 26px rgba(0, 0, 0, 0.4);
+}
+
+.ng-mono-logo img {
+  display: block;
+  width: 100%;
+  max-height: 46px;
+  object-fit: contain;
+}
+
+.ng-mono-title {
+  margin: 0;
+  font-family: var(--font-display, 'Barlow Condensed', sans-serif);
+  font-size: clamp(1.5rem, 3.2vw, 2.3rem);
+  font-weight: 800;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  line-height: 1;
+}
+
+.ng-mono-note {
+  margin: 0;
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  color: rgba(255, 190, 152, 0.9);
+  text-transform: uppercase;
+}
+
+/* Circular glowing turntable ring beneath the active machine */
+.ng-intro__pedestal {
+  position: relative;
+  width: min(76vw, 700px);
+  height: 38px;
+  margin-top: -10px;
+  border-radius: 50%;
+  border: 2px solid rgba(246, 90, 5, 0.88);
+  background: radial-gradient(ellipse at 50% 50%, rgba(246, 90, 5, 0.22), transparent 68%);
+  box-shadow:
+    0 0 28px rgba(246, 90, 5, 0.5),
+    inset 0 0 20px rgba(246, 90, 5, 0.3);
+  pointer-events: none;
+  z-index: 2;
+}
+
+.ng-intro__pedestal::after {
+  content: '';
+  position: absolute;
+  inset: -7px -9%;
+  border-radius: 50%;
+  border: 1px solid rgba(255, 118, 43, 0.26);
+  animation: ng-pedestal-pulse 2.4s ease-in-out infinite;
+}
+
+@keyframes ng-pedestal-pulse {
+  0%, 100% {
+    opacity: 0.4;
+    transform: scaleX(1);
+  }
+  50% {
+    opacity: 0.9;
+    transform: scaleX(1.03);
+  }
+}
+
+/* Compact machine caption below pedestal */
+.ng-intro__caption {
+  margin-top: 12px;
+  text-align: center;
+  min-height: 58px;
+}
+
+.ng-intro__index {
+  display: inline-block;
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--orange-400, #ff762b);
+}
+
+.ng-intro__model {
+  margin: 2px 0 0;
+  font-family: var(--font-display, 'Barlow Condensed', sans-serif);
+  font-size: clamp(1.6rem, 3.2vw, 2.5rem);
+  font-weight: 800;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  line-height: 1;
+}
+
+.ng-intro__phase {
+  margin: 4px 0 0;
+  font-size: 0.8rem;
+  font-weight: 500;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: rgba(255, 255, 255, 0.62);
+}
+
+.ng-intro__spec {
+  margin: 4px 0 0;
+  font-size: 0.76rem;
+  letter-spacing: 0.05em;
+  color: rgba(255, 255, 255, 0.5);
+  min-height: 1.2em;
+}
+
+/* Minimal bottom timeline bar */
+.ng-intro__bottom {
+  position: relative;
+  z-index: 6;
+  width: min(100%, 940px);
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.ng-intro__tabs {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 8px;
+}
+
+.ng-intro__tab {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: rgba(255, 255, 255, 0.45);
+  font-family: inherit;
+  text-align: left;
+  cursor: pointer;
+  transition: color 200ms ease;
+}
+
+.ng-intro__tab:hover,
+.ng-intro__tab:focus-visible {
+  color: var(--white, #ffffff);
+  outline: none;
+}
+
+.ng-intro__tab.is-active,
+.ng-intro__tab.is-done {
+  color: rgba(255, 255, 255, 0.9);
+}
+
+.ng-intro__tab-label {
+  font-family: var(--font-display, 'Barlow Condensed', sans-serif);
+  font-size: 0.88rem;
+  font-weight: 700;
+  letter-spacing: 0.03em;
+  text-transform: uppercase;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.ng-intro__tab-track {
+  position: relative;
+  width: 100%;
+  height: 3px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.14);
+  overflow: hidden;
+}
+
+.ng-intro__tab-fill {
+  position: absolute;
+  inset: 0 auto 0 0;
+  width: 0%;
+  background: linear-gradient(90deg, #f65a05, #ff9c5a);
+  box-shadow: 0 0 10px rgba(246, 90, 5, 0.7);
+}
+
+.ng-intro__tab.is-done .ng-intro__tab-fill {
+  width: 100%;
+}
+
+/* Mobile responsiveness */
+@media (max-width: 720px) {
+  .ng-intro {
+    padding: 14px;
+  }
+
+  .ng-intro__brand-logo {
+    width: 34px;
+    height: 34px;
+  }
+
+  .ng-intro__skip {
+    padding: 8px 14px;
+    font-size: 0.8rem;
+  }
+
+  .ng-intro__stage {
+    width: 100%;
+    aspect-ratio: 4 / 3;
+    max-height: 52vh;
+  }
+
+  .ng-intro__pedestal {
+    width: 84vw;
+    height: 24px;
+    margin-top: -6px;
+  }
+
+  .ng-mono-plate {
+    width: 86%;
+    height: 68%;
+  }
+
+  .ng-mono-logo {
+    max-width: 170px;
+    padding: 9px 16px;
+  }
+
+  .ng-intro__tab-label {
+    font-size: 0.72rem;
+    letter-spacing: 0.01em;
+  }
+
+  .ng-intro__tabs {
+    gap: 5px;
+  }
+}
+
+@media (max-width: 460px) {
+  .ng-intro__tab-label {
+    display: none;
+  }
+
+  .ng-intro__brand-sub {
+    display: none;
+  }
+
+  .ng-intro__phase {
+    font-size: 0.72rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ng-intro,
+  .ng-scene,
+  .ng-machine,
+  .ng-layer,
+  .ng-slice,
+  .ng-mono-plate,
+  .ng-ricoma-frame,
+  .ng-intro__pedestal::after,
+  .ng-seam-flash,
+  .ng-layer--closeup img {
+    animation: none !important;
+    transition: none !important;
+  }
+}

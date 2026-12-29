@@ -8,9 +8,218 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="css/styles.css?v=20261227b">
+  <link rel="stylesheet" href="css/styles.css?v=20261229e">
+  <link rel="stylesheet" href="css/intro.css?v=20261227f">
+  <script>
+    try {
+      var ngParams = new URLSearchParams(window.location.search);
+      var ngReplay = ngParams.get('intro') === '1' || ngParams.get('replay') === '1';
+      var ngReduced = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      if (!ngReduced && (ngReplay || window.sessionStorage.getItem('nextgen_intro_seen') !== '1')) {
+        document.documentElement.classList.add('ng-intro-active');
+      }
+    } catch (e) {}
+  </script>
 </head>
 <body>
+  <!-- Full-screen exploded-to-assembled machine intro (plays once per visit; override with ?intro=1) -->
+  <div id="ng-intro" class="ng-intro" role="dialog" aria-modal="true" aria-label="NextGen Machine Trading LLC machine assembly intro" hidden>
+    <div class="ng-intro__studio" aria-hidden="true">
+      <div class="ng-intro__spotlight"></div>
+      <div class="ng-intro__floor-plane"></div>
+    </div>
+
+    <div class="ng-intro__top">
+      <div class="ng-intro__brand">
+        <img class="ng-intro__brand-logo" src="assets/images/logo-nextgen-hero.png" alt="NextGen Machine Trading LLC">
+        <div class="ng-intro__brand-text">
+          <span class="ng-intro__brand-name">NextGen Machine Trading LLC</span>
+          <span class="ng-intro__brand-sub">Create more, produce smarter.</span>
+        </div>
+      </div>
+      <button type="button" class="ng-intro__skip" data-intro-skip aria-label="Skip opening intro">
+        Skip intro
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg>
+      </button>
+    </div>
+
+    <div class="ng-intro__center">
+      <div class="ng-intro__stage">
+        <!-- 1. JUKI DDL-8000C — Real exploded view (head + hook drive shaft) -> video -> assembled machine -->
+        <div class="ng-scene" data-scene="0">
+          <div class="ng-machine">
+            <div class="ng-layer ng-layer--exploded">
+              <div class="ng-slice ng-juki-frame">
+                <img src="assets/images/client-products/juki-ddl-8000c-12-hook-drive-diagram.webp" alt="">
+              </div>
+              <div class="ng-slice ng-juki-head">
+                <img src="assets/images/client-products/juki-ddl-8000c-12-hook-drive-diagram.webp" alt="JUKI DDL-8000C lockstitch head">
+              </div>
+              <div class="ng-slice ng-juki-hook">
+                <img src="assets/images/client-products/juki-ddl-8000c-12-hook-drive-diagram.webp" alt="JUKI DDL-8000C rotary hook drive assembly">
+              </div>
+            </div>
+            <div class="ng-layer ng-layer--video">
+              <video
+                data-intro-video="juki"
+                muted
+                playsinline
+                preload="auto"
+                poster="assets/images/client-products/juki-ddl-8000c-12-hook-drive-diagram.webp"
+                aria-label="JUKI DDL-8000C hook drive assembly"
+              >
+                <source src="assets/videos/juki-ddl-8000c-hook-drive.webm" type="video/webm">
+              </video>
+            </div>
+            <div class="ng-layer ng-layer--final">
+              <img src="assets/images/client-products/juki-ddl-8000c-01-industrial-lockstitch.webp" alt="JUKI DDL-8000C assembled industrial lockstitch machine">
+            </div>
+            <div class="ng-layer ng-layer--closeup">
+              <img src="assets/images/client-products/juki-ddl-8000c-06-shirt-cuff.webp" alt="JUKI DDL-8000C shirt cuff straight-stitch operation close-up">
+              <div class="ng-closeup-scrim" aria-hidden="true"></div>
+            </div>
+            <div class="ng-seam-flash" aria-hidden="true"></div>
+          </div>
+        </div>
+
+        <!-- 2. RICOMA EM-10S — Real attached Ricoma video restyled for dark charcoal & orange theme -->
+        <div class="ng-scene" data-scene="1">
+          <div class="ng-machine">
+            <div class="ng-ricoma-frame">
+              <video
+                class="ng-ricoma-video"
+                data-intro-video="ricoma"
+                muted
+                playsinline
+                preload="auto"
+                aria-label="RICOMA EM-10S 10-needle embroidery machine in operation"
+              >
+                <source src="assets/videos/ricoma-em-10s.mp4" type="video/mp4">
+              </video>
+              <div class="ng-ricoma-vignette" aria-hidden="true"></div>
+              <div class="ng-ricoma-corners" aria-hidden="true"></div>
+            </div>
+            <div class="ng-seam-flash" aria-hidden="true"></div>
+          </div>
+        </div>
+
+        <!-- 3. GALAXY GX1206 — 6 real head slices converging seamlessly into the real 6-head photo -->
+        <div class="ng-scene" data-scene="2">
+          <div class="ng-machine">
+            <div class="ng-galaxy-bg">
+              <div class="ng-galaxy-photo-box">
+                <div class="ng-layer ng-galaxy-base">
+                  <img src="assets/images/machine-embroidery-galaxy.jpg" alt="GALAXY GX1206 6-head embroidery machine">
+                </div>
+                <div class="ng-slice ng-galaxy-slice ng-gx-1"><img src="assets/images/machine-embroidery-galaxy.jpg" alt=""></div>
+                <div class="ng-slice ng-galaxy-slice ng-gx-2"><img src="assets/images/machine-embroidery-galaxy.jpg" alt=""></div>
+                <div class="ng-slice ng-galaxy-slice ng-gx-3"><img src="assets/images/machine-embroidery-galaxy.jpg" alt=""></div>
+                <div class="ng-slice ng-galaxy-slice ng-gx-4"><img src="assets/images/machine-embroidery-galaxy.jpg" alt=""></div>
+                <div class="ng-slice ng-galaxy-slice ng-gx-5"><img src="assets/images/machine-embroidery-galaxy.jpg" alt=""></div>
+                <div class="ng-slice ng-galaxy-slice ng-gx-6"><img src="assets/images/machine-embroidery-galaxy.jpg" alt=""></div>
+              </div>
+            </div>
+            <div class="ng-layer ng-layer--closeup">
+              <img src="assets/images/machine-embroidery-closeup.jpg" alt="Galaxy multi-head embroidery hoop close-up">
+              <div class="ng-closeup-scrim" aria-hidden="true"></div>
+            </div>
+            <div class="ng-seam-flash" aria-hidden="true"></div>
+          </div>
+        </div>
+
+        <!-- 4. XINFLYING XF-702E — Restrained dimensional assembly plate (product photo/CAD not yet supplied) -->
+        <div class="ng-scene" data-scene="3">
+          <div class="ng-machine">
+            <div class="ng-monolith">
+              <div class="ng-mono-plate ng-mono-plate--back" aria-hidden="true"></div>
+              <div class="ng-mono-plate ng-mono-plate--mid" aria-hidden="true"></div>
+              <div class="ng-mono-plate ng-mono-plate--front">
+                <span class="ng-mono-logo">
+                  <img src="assets/images/brands/xinflying.png" alt="Xinflying logo">
+                </span>
+                <p class="ng-mono-title">XINFLYING XF-702E</p>
+                <p class="ng-mono-note">Source product photo or CAD needed</p>
+              </div>
+            </div>
+            <div class="ng-seam-flash" aria-hidden="true"></div>
+          </div>
+        </div>
+
+        <!-- 5. BATTISTELLA Saturnino — Real exploded view (iron / rest / boiler) -> assembly video -> assembled machine -->
+        <div class="ng-scene" data-scene="4">
+          <div class="ng-machine">
+            <div class="ng-layer ng-layer--exploded">
+              <div class="ng-slice ng-bat-boiler">
+                <img src="assets/images/client-products/battistella-saturnino-12-exploded-view.webp" alt="Battistella Saturnino stainless boiler">
+              </div>
+              <div class="ng-slice ng-bat-rest">
+                <img src="assets/images/client-products/battistella-saturnino-12-exploded-view.webp" alt="Battistella Saturnino rubber rest and safety plug">
+              </div>
+              <div class="ng-slice ng-bat-iron">
+                <img src="assets/images/client-products/battistella-saturnino-12-exploded-view.webp" alt="Battistella Saturnino EOS iron and cork grip">
+              </div>
+            </div>
+            <div class="ng-layer ng-layer--video">
+              <video
+                data-intro-video="battistella"
+                muted
+                playsinline
+                preload="auto"
+                poster="assets/images/client-products/battistella-saturnino-12-exploded-view.webp"
+                aria-label="Battistella Saturnino assembly"
+              >
+                <source src="assets/videos/battistella-saturnino-assembly.webm" type="video/webm">
+              </video>
+            </div>
+            <div class="ng-layer ng-layer--final">
+              <img src="assets/images/client-products/battistella-saturnino-01-steam-generator.webp" alt="Battistella Saturnino assembled steam generator">
+            </div>
+            <div class="ng-layer ng-layer--closeup">
+              <img src="assets/images/client-products/battistella-saturnino-05-steam-on-demand.webp" alt="Battistella Saturnino steam-on-demand pressing operation close-up">
+              <div class="ng-closeup-scrim" aria-hidden="true"></div>
+            </div>
+            <div class="ng-seam-flash" aria-hidden="true"></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="ng-intro__pedestal" aria-hidden="true"></div>
+
+      <div class="ng-intro__caption">
+        <span class="ng-intro__index" data-intro-index>01 / 05</span>
+        <h2 class="ng-intro__model" data-intro-model>JUKI DDL-8000C</h2>
+        <p class="ng-intro__phase" data-intro-phase>Exploded components</p>
+        <p class="ng-intro__spec" data-intro-spec>5,000 sti/min max · Electronic feed · Auto trimming</p>
+      </div>
+    </div>
+
+    <div class="ng-intro__bottom">
+      <div class="ng-intro__tabs" role="navigation" aria-label="Intro machines">
+        <button type="button" class="ng-intro__tab" data-intro-tab="0">
+          <span class="ng-intro__tab-label">1. JUKI DDL-8000C</span>
+          <span class="ng-intro__tab-track"><span class="ng-intro__tab-fill" data-intro-fill></span></span>
+        </button>
+        <button type="button" class="ng-intro__tab" data-intro-tab="1">
+          <span class="ng-intro__tab-label">2. RICOMA EM-10S</span>
+          <span class="ng-intro__tab-track"><span class="ng-intro__tab-fill" data-intro-fill></span></span>
+        </button>
+        <button type="button" class="ng-intro__tab" data-intro-tab="2">
+          <span class="ng-intro__tab-label">3. GALAXY GX1206</span>
+          <span class="ng-intro__tab-track"><span class="ng-intro__tab-fill" data-intro-fill></span></span>
+        </button>
+        <button type="button" class="ng-intro__tab" data-intro-tab="3">
+          <span class="ng-intro__tab-label">4. XINFLYING XF-702E</span>
+          <span class="ng-intro__tab-track"><span class="ng-intro__tab-fill" data-intro-fill></span></span>
+        </button>
+        <button type="button" class="ng-intro__tab" data-intro-tab="4">
+          <span class="ng-intro__tab-label">5. BATTISTELLA Saturnino</span>
+          <span class="ng-intro__tab-track"><span class="ng-intro__tab-fill" data-intro-fill></span></span>
+        </button>
+      </div>
+    </div>
+  </div>
+  <script src="js/intro.js?v=20261227f"></script>
+
   <a class="skip-link" href="#main-content">Skip to main content</a>
 
   <!-- Header -->
@@ -609,7 +818,7 @@
     </div>
   </footer>
 
-  <script src="js/catalog-data.js?v=20261227b"></script>
-  <script src="js/main.js?v=20261227b"></script>
+  <script src="js/catalog-data.js?v=20261229e"></script>
+  <script src="js/main.js?v=20261229e"></script>
 </body>
 </html>

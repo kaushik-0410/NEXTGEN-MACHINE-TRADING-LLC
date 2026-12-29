@@ -35,7 +35,7 @@ window.NEXTGEN_DATA = {
     {
       id: 'printing-machines',
       name: 'Printing machines',
-      shortDesc: 'DTF printing systems (A3 and 60 cm), DTG printers, and heat press equipment for garment decoration.',
+      shortDesc: 'DTF, UV DTF, UV flatbed, cylindrical UV, heat press, roll-to-roll and jumbo sublimation transfer, and rhinestone setting machines.',
       icon: 'printing'
     },
     {
@@ -420,38 +420,6 @@ window.NEXTGEN_DATA = {
       brochureAvailable: false
     },
     {
-      id: 'industrial-sewing-systems',
-      name: 'Industrial Sewing Machine Range',
-      categoryId: 'sewing-machines',
-      categoryLabel: 'Sewing Machines',
-      featured: false,
-      badge: 'Multi-Brand Lineup',
-      image: 'assets/images/about-machinery.jpg',
-      gallery: [
-        'assets/images/about-machinery.jpg'
-      ],
-      shortSummary: 'Industrial lockstitch, overlock, and specialty sewing equipment sourced from established brands for garment production.',
-      hoverSpecs: [
-        'Types: Lockstitch, overlock, specialized stitching',
-        'Brands referenced: Juki, Pegasus, Kingtex, Singer',
-        'Full model list available on enquiry'
-      ],
-      cardSpecs: [
-        'Lockstitch, overlock & specialty machines',
-        'Established global brand options',
-        '[Editable placeholder: select specific models]'
-      ],
-      overview: 'Industrial and domestic sewing machinery covering single-needle lockstitch, overlock, interlock, and specialized garment assembly stations. Contact our team for current UAE stock models.',
-      specs: [
-        { label: 'Machine Types', value: 'Lockstitch, Overlock, Specialized Stitching Configurations' },
-        { label: 'Brands Supplied', value: 'Juki, Pegasus, Kingtex, Singer & NextGen lines (subject to model availability)' },
-        { label: 'Specific Model Numbers', value: '[Editable Placeholder: Add specific in-stock model codes & motor types]', placeholder: true },
-        { label: 'Stitch Speed & Needle System', value: '[Editable Placeholder: Add verified model specifications]', placeholder: true }
-      ],
-      applications: ['Garment Factories', 'Tailoring Units', 'Uniform Manufacturing', 'Upholstery & Workwear'],
-      brochureAvailable: false
-    },
-    {
       id: 'commercial-laundry-equipment',
       name: 'Commercial Laundry & Pressing Systems',
       categoryId: 'laundry-machines',
@@ -670,4 +638,619 @@ window.NEXTGEN_DATA = {
   } else {
     Array.prototype.push.apply(products, listings);
   }
+})();
+
+// Client-supplied catalogue additions (Printing, UV, Heat Press, Sublimation, Rhinestone, Laser).
+// Structured with upsertProduct() so future batches can be appended without creating duplicates.
+(function () {
+  const products = window.NEXTGEN_DATA.products;
+  const ILLUSTRATIVE_NOTE = 'Illustrative render — official manufacturer photo pending confirmation';
+
+  function upsertProduct(entry) {
+    if (!entry || !entry.id) return;
+    if (products.some(function (existing) { return existing.id === entry.id; })) return;
+    products.push(entry);
+  }
+
+  function buildEntry(cfg) {
+    const isPending = Boolean(cfg.pendingConfirmation);
+    const specs = [
+      { label: 'Brand', value: cfg.brand },
+      { label: 'Category', value: cfg.subcategory }
+    ];
+    if (cfg.series) {
+      specs.push({ label: 'Series', value: cfg.series + ' series (not a separate product)' });
+    }
+    if (cfg.model) {
+      specs.push({ label: 'Model', value: cfg.model });
+    }
+    if (cfg.specRows && cfg.specRows.length) {
+      cfg.specRows.forEach(function (row) {
+        specs.push(row);
+      });
+    }
+    specs.push({
+      label: 'Full Technical Specifications',
+      value: '[Editable Placeholder: Confirm verified specifications, power rating & pricing on enquiry]',
+      placeholder: true
+    });
+
+    const cardSpecs = [
+      'Brand: ' + cfg.brand,
+      cfg.sizeLabel
+    ];
+    if (cfg.series) {
+      cardSpecs.push('Series: ' + cfg.series);
+    }
+    if (cfg.extraSpec) {
+      cardSpecs.push(cfg.extraSpec);
+    }
+
+    const hoverSpecs = cardSpecs.concat([
+      isPending ? 'Size / specs pending confirmation' : 'Request full specifications on enquiry'
+    ]);
+
+    return {
+      id: cfg.id,
+      name: cfg.name,
+      categoryId: cfg.categoryId || 'printing-machines',
+      categoryLabel: cfg.categoryLabel || ('Printing · ' + cfg.subcategory),
+      subcategory: cfg.subcategory,
+      brand: cfg.brand,
+      model: cfg.model || '',
+      series: cfg.series || '',
+      featured: false,
+      badge: cfg.badge || cfg.subcategory,
+      isIllustrative: true,
+      pendingConfirmation: isPending,
+      reviewFlag: isPending
+        ? 'Size not provided · Pending confirmation · Illustrative image'
+        : ILLUSTRATIVE_NOTE,
+      image: cfg.image,
+      gallery: [cfg.image],
+      shortSummary: cfg.shortSummary,
+      hoverSpecs: hoverSpecs,
+      cardSpecs: cardSpecs,
+      overview: cfg.overview,
+      specs: specs,
+      applications: cfg.applications,
+      brochureAvailable: false
+    };
+  }
+
+  const additions = [
+    // 3.1 DTF Printing Machines
+    {
+      id: 'xinflying-a3-dtf-printer',
+      name: 'Xinflying A3 DTF Printer (30 cm)',
+      subcategory: 'DTF Printing',
+      brand: 'Xinflying',
+      sizeLabel: 'Width: 30 cm (A3)',
+      image: 'assets/images/illustrative/xinflying-yinghe-dtf-a3-30cm.jpg',
+      badge: 'DTF · 30 cm',
+      shortSummary: 'Xinflying A3 Direct-to-Film (DTF) printer with 30 cm printing width.',
+      overview: 'Xinflying A3 DTF Printer listed with a 30 cm printing width. Contact NextGen Machine Trading LLC to confirm full technical specifications, printhead configuration, and availability.',
+      specRows: [{ label: 'Printing Width', value: '30 cm (A3)' }],
+      applications: ['Apparel Printing', 'T-Shirts & Custom Garments', 'Small-to-Medium Workshops']
+    },
+    {
+      id: 'xinflying-a1-dtf-printer',
+      name: 'Xinflying A1 DTF Printer (60 cm)',
+      subcategory: 'DTF Printing',
+      brand: 'Xinflying',
+      sizeLabel: 'Width: 60 cm (A1)',
+      image: 'assets/images/illustrative/xinflying-yinghe-dtf-a1-60cm.jpg',
+      badge: 'DTF · 60 cm',
+      shortSummary: 'Xinflying A1 Direct-to-Film (DTF) printer with 60 cm printing width.',
+      overview: 'Xinflying A1 DTF Printer listed with a 60 cm printing width. Contact NextGen Machine Trading LLC to confirm full technical specifications, printhead configuration, and availability.',
+      specRows: [{ label: 'Printing Width', value: '60 cm (A1)' }],
+      applications: ['High-Volume Apparel Printing', 'T-Shirts & Hoodies', 'Commercial Print Houses']
+    },
+    {
+      id: 'yinghe-a3-dtf-printer',
+      name: 'Yinghe A3 DTF Printer (30 cm)',
+      subcategory: 'DTF Printing',
+      brand: 'Yinghe',
+      sizeLabel: 'Width: 30 cm (A3)',
+      image: 'assets/images/illustrative/xinflying-yinghe-dtf-a3-30cm.jpg',
+      badge: 'DTF · 30 cm',
+      shortSummary: 'Yinghe A3 Direct-to-Film (DTF) printer with 30 cm printing width.',
+      overview: 'Yinghe A3 DTF Printer listed with a 30 cm printing width. Contact NextGen Machine Trading LLC to confirm full technical specifications, printhead configuration, and availability.',
+      specRows: [{ label: 'Printing Width', value: '30 cm (A3)' }],
+      applications: ['Apparel Printing', 'T-Shirts & Custom Garments', 'Small-to-Medium Workshops']
+    },
+    {
+      id: 'yinghe-a1-dtf-printer',
+      name: 'Yinghe A1 DTF Printer (60 cm)',
+      subcategory: 'DTF Printing',
+      brand: 'Yinghe',
+      sizeLabel: 'Width: 60 cm (A1)',
+      image: 'assets/images/illustrative/xinflying-yinghe-dtf-a1-60cm.jpg',
+      badge: 'DTF · 60 cm',
+      shortSummary: 'Yinghe A1 Direct-to-Film (DTF) printer with 60 cm printing width.',
+      overview: 'Yinghe A1 DTF Printer listed with a 60 cm printing width. Contact NextGen Machine Trading LLC to confirm full technical specifications, printhead configuration, and availability.',
+      specRows: [{ label: 'Printing Width', value: '60 cm (A1)' }],
+      applications: ['High-Volume Apparel Printing', 'T-Shirts & Hoodies', 'Commercial Print Houses']
+    },
+
+    // 3.2 UV Printing Machines
+    {
+      id: 'xinflying-a3-uv-dtf-printer',
+      name: 'Xinflying A3 UV DTF Printer (30 cm)',
+      subcategory: 'UV Printing',
+      brand: 'Xinflying',
+      sizeLabel: 'Size: 30 cm (A3 UV DTF)',
+      image: 'assets/images/illustrative/xinflying-yinghe-uv-dtf-printer.jpg',
+      badge: 'UV DTF · 30 cm',
+      shortSummary: 'Xinflying A3 UV DTF printer listed at 30 cm width.',
+      overview: 'Xinflying A3 UV DTF Printer listed with a 30 cm size. Confirm ink configuration, curing specs, and availability with our sales team.',
+      specRows: [{ label: 'Size / Width', value: '30 cm (A3 UV DTF)' }],
+      applications: ['UV DTF Film Transfers', 'Rigid Promotional Items', 'Signage & Branding']
+    },
+    {
+      id: 'xinflying-a1-uv-dtf-printer',
+      name: 'Xinflying A1 UV DTF Printer (60 cm)',
+      subcategory: 'UV Printing',
+      brand: 'Xinflying',
+      sizeLabel: 'Size: 60 cm (A1 UV DTF)',
+      image: 'assets/images/illustrative/xinflying-yinghe-uv-dtf-printer.jpg',
+      badge: 'UV DTF · 60 cm',
+      shortSummary: 'Xinflying A1 UV DTF printer listed at 60 cm width.',
+      overview: 'Xinflying A1 UV DTF Printer listed with a 60 cm size. Confirm ink configuration, curing specs, and availability with our sales team.',
+      specRows: [{ label: 'Size / Width', value: '60 cm (A1 UV DTF)' }],
+      applications: ['Wide-Format UV DTF Transfers', 'Commercial Branding', 'Hard Surface Labels']
+    },
+    {
+      id: 'xinflying-uv-flatbed-printer',
+      name: 'Xinflying UV Flatbed Printer (40 × 60 cm)',
+      subcategory: 'UV Printing',
+      brand: 'Xinflying',
+      sizeLabel: 'Size: 40 × 60 cm',
+      image: 'assets/images/illustrative/xinflying-yinghe-uv-flatbed-40x60.jpg',
+      badge: 'UV Flatbed',
+      shortSummary: 'Xinflying UV flatbed printer with 40 × 60 cm print area.',
+      overview: 'Xinflying UV Flatbed Printer listed with a 40 × 60 cm print size. Confirm substrate height, ink channels, and availability with our team.',
+      specRows: [{ label: 'Print Size', value: '40 × 60 cm' }],
+      applications: ['Flatbed UV Printing', 'Acrylic, Wood & Metal Gifts', 'Signage & Packaging']
+    },
+    {
+      id: 'xinflying-cylindrical-uv-printer',
+      name: 'Xinflying Cylindrical UV Printer',
+      subcategory: 'UV Printing',
+      brand: 'Xinflying',
+      sizeLabel: 'Size: Not provided (pending confirmation)',
+      pendingConfirmation: true,
+      image: 'assets/images/illustrative/xinflying-yinghe-cylindrical-uv-printer.jpg',
+      badge: 'Pending Size Confirmation',
+      shortSummary: 'Xinflying cylindrical UV printer — size marked not provided in client catalogue and pending confirmation.',
+      overview: 'Xinflying Cylindrical UV Printer listed from the client catalogue. Size/diameter specifications were marked "Not provided" and require confirmation from our team before quotation.',
+      specRows: [{ label: 'Size / Print Area', value: 'Not provided — pending confirmation', placeholder: true }],
+      applications: ['Cylindrical Bottles & Tumblers', 'Promotional Merchandise']
+    },
+    {
+      id: 'yinghe-a3-uv-dtf-printer',
+      name: 'Yinghe A3 UV DTF Printer (30 cm)',
+      subcategory: 'UV Printing',
+      brand: 'Yinghe',
+      sizeLabel: 'Size: 30 cm (A3 UV DTF)',
+      image: 'assets/images/illustrative/xinflying-yinghe-uv-dtf-printer.jpg',
+      badge: 'UV DTF · 30 cm',
+      shortSummary: 'Yinghe A3 UV DTF printer listed at 30 cm width.',
+      overview: 'Yinghe A3 UV DTF Printer listed with a 30 cm size. Confirm ink configuration, curing specs, and availability with our sales team.',
+      specRows: [{ label: 'Size / Width', value: '30 cm (A3 UV DTF)' }],
+      applications: ['UV DTF Film Transfers', 'Rigid Promotional Items', 'Signage & Branding']
+    },
+    {
+      id: 'yinghe-a1-uv-dtf-printer',
+      name: 'Yinghe A1 UV DTF Printer (60 cm)',
+      subcategory: 'UV Printing',
+      brand: 'Yinghe',
+      sizeLabel: 'Size: 60 cm (A1 UV DTF)',
+      image: 'assets/images/illustrative/xinflying-yinghe-uv-dtf-printer.jpg',
+      badge: 'UV DTF · 60 cm',
+      shortSummary: 'Yinghe A1 UV DTF printer listed at 60 cm width.',
+      overview: 'Yinghe A1 UV DTF Printer listed with a 60 cm size. Confirm ink configuration, curing specs, and availability with our sales team.',
+      specRows: [{ label: 'Size / Width', value: '60 cm (A1 UV DTF)' }],
+      applications: ['Wide-Format UV DTF Transfers', 'Commercial Branding', 'Hard Surface Labels']
+    },
+    {
+      id: 'yinghe-uv-flatbed-printer',
+      name: 'Yinghe UV Flatbed Printer (40 × 60 cm)',
+      subcategory: 'UV Printing',
+      brand: 'Yinghe',
+      sizeLabel: 'Size: 40 × 60 cm',
+      image: 'assets/images/illustrative/xinflying-yinghe-uv-flatbed-40x60.jpg',
+      badge: 'UV Flatbed',
+      shortSummary: 'Yinghe UV flatbed printer with 40 × 60 cm print area.',
+      overview: 'Yinghe UV Flatbed Printer listed with a 40 × 60 cm print size. Confirm substrate height, ink channels, and availability with our team.',
+      specRows: [{ label: 'Print Size', value: '40 × 60 cm' }],
+      applications: ['Flatbed UV Printing', 'Acrylic, Wood & Metal Gifts', 'Signage & Packaging']
+    },
+    {
+      id: 'yinghe-cylindrical-uv-printer',
+      name: 'Yinghe Cylindrical UV Printer',
+      subcategory: 'UV Printing',
+      brand: 'Yinghe',
+      sizeLabel: 'Size: Not provided (pending confirmation)',
+      pendingConfirmation: true,
+      image: 'assets/images/illustrative/xinflying-yinghe-cylindrical-uv-printer.jpg',
+      badge: 'Pending Size Confirmation',
+      shortSummary: 'Yinghe cylindrical UV printer — size marked not provided in client catalogue and pending confirmation.',
+      overview: 'Yinghe Cylindrical UV Printer listed from the client catalogue. Size/diameter specifications were marked "Not provided" and require confirmation from our team before quotation.',
+      specRows: [{ label: 'Size / Print Area', value: 'Not provided — pending confirmation', placeholder: true }],
+      applications: ['Cylindrical Bottles & Tumblers', 'Promotional Merchandise']
+    },
+
+    // 3.3 Heat Press Machines
+    {
+      id: 'cheran-cf-2002',
+      name: 'Cheran CF 2002 Heat Press (40 × 50 cm)',
+      subcategory: 'Heat Press',
+      brand: 'Cheran',
+      model: 'CF 2002',
+      sizeLabel: 'Press size: 40 × 50 cm',
+      image: 'assets/images/illustrative/cheran-cf-series-heat-press.jpg',
+      badge: 'Heat Press',
+      shortSummary: 'Cheran CF 2002 heat press machine with 40 × 50 cm press size.',
+      overview: 'Cheran CF 2002 heat press machine listed with a 40 × 50 cm press size. Contact NextGen for voltage, wattage, and delivery details.',
+      specRows: [{ label: 'Press Size', value: '40 × 50 cm' }],
+      applications: ['Garment Heat Transfer', 'DTF & Vinyl Curing', 'T-Shirts & Apparel']
+    },
+    {
+      id: 'cheran-cf-2030',
+      name: 'Cheran CF 2030 Heat Press (50 × 75 cm)',
+      subcategory: 'Heat Press',
+      brand: 'Cheran',
+      model: 'CF 2030',
+      sizeLabel: 'Press size: 50 × 75 cm',
+      image: 'assets/images/illustrative/cheran-cf-series-heat-press.jpg',
+      badge: 'Heat Press',
+      shortSummary: 'Cheran CF 2030 heat press machine with 50 × 75 cm press size.',
+      overview: 'Cheran CF 2030 heat press machine listed with a 50 × 75 cm press size. Contact NextGen for voltage, wattage, and delivery details.',
+      specRows: [{ label: 'Press Size', value: '50 × 75 cm' }],
+      applications: ['Garment Heat Transfer', 'Larger Apparel Panels', 'Commercial Printing Workshops']
+    },
+    {
+      id: 'cheran-cf-2730',
+      name: 'Cheran CF 2730 Heat Press (60 × 75 cm)',
+      subcategory: 'Heat Press',
+      brand: 'Cheran',
+      model: 'CF 2730',
+      sizeLabel: 'Press size: 60 × 75 cm',
+      image: 'assets/images/illustrative/cheran-cf-series-heat-press.jpg',
+      badge: 'Heat Press',
+      shortSummary: 'Cheran CF 2730 heat press machine with 60 × 75 cm press size.',
+      overview: 'Cheran CF 2730 heat press machine listed with a 60 × 75 cm press size. Contact NextGen for voltage, wattage, and delivery details.',
+      specRows: [{ label: 'Press Size', value: '60 × 75 cm' }],
+      applications: ['Wide-Area Heat Pressing', 'DTF & Sublimation Curing', 'Commercial Production']
+    },
+
+    // 3.4.1 Roll-to-Roll Sublimation Transfer (SWIFT series — series name only, not a separate product)
+    {
+      id: 'cheran-cfr-30',
+      name: 'Cheran CFR 30 Roll-to-Roll Sublimation Transfer (30 in)',
+      subcategory: 'Roll-to-Roll Sublimation',
+      brand: 'Cheran',
+      model: 'CFR 30',
+      series: 'SWIFT',
+      sizeLabel: 'Width: 30 inches',
+      image: 'assets/images/illustrative/cheran-cfr-swift-roll-sublimation.jpg',
+      badge: 'SWIFT Series · 30"',
+      shortSummary: 'Cheran CFR 30 (SWIFT series) roll-to-roll sublimation transfer machine, 30 inches wide.',
+      overview: 'Cheran CFR 30 roll-to-roll sublimation transfer machine in the SWIFT series with a 30-inch working width. Contact our team for drum, power, and production speed details.',
+      specRows: [{ label: 'Working Width', value: '30 inches' }],
+      applications: ['Roll-to-Roll Sublimation', 'Textile Fabrics', 'Sportswear & Ribbons']
+    },
+    {
+      id: 'cheran-cfr-44',
+      name: 'Cheran CFR 44 Roll-to-Roll Sublimation Transfer (44 in)',
+      subcategory: 'Roll-to-Roll Sublimation',
+      brand: 'Cheran',
+      model: 'CFR 44',
+      series: 'SWIFT',
+      sizeLabel: 'Width: 44 inches',
+      image: 'assets/images/illustrative/cheran-cfr-swift-roll-sublimation.jpg',
+      badge: 'SWIFT Series · 44"',
+      shortSummary: 'Cheran CFR 44 (SWIFT series) roll-to-roll sublimation transfer machine, 44 inches wide.',
+      overview: 'Cheran CFR 44 roll-to-roll sublimation transfer machine in the SWIFT series with a 44-inch working width. Contact our team for drum, power, and production speed details.',
+      specRows: [{ label: 'Working Width', value: '44 inches' }],
+      applications: ['Roll-to-Roll Sublimation', 'Apparel & Sportswear', 'Custom Textile Rolls']
+    },
+    {
+      id: 'cheran-cfr-65',
+      name: 'Cheran CFR 65 Roll-to-Roll Sublimation Transfer (65 in)',
+      subcategory: 'Roll-to-Roll Sublimation',
+      brand: 'Cheran',
+      model: 'CFR 65',
+      series: 'SWIFT',
+      sizeLabel: 'Width: 65 inches',
+      image: 'assets/images/illustrative/cheran-cfr-swift-roll-sublimation.jpg',
+      badge: 'SWIFT Series · 65"',
+      shortSummary: 'Cheran CFR 65 (SWIFT series) roll-to-roll sublimation transfer machine, 65 inches wide.',
+      overview: 'Cheran CFR 65 roll-to-roll sublimation transfer machine in the SWIFT series with a 65-inch working width. Contact our team for drum, power, and production speed details.',
+      specRows: [{ label: 'Working Width', value: '65 inches' }],
+      applications: ['Wide-Format Sublimation', 'Cut-and-Sew Sportswear', 'Soft Signage']
+    },
+    {
+      id: 'cheran-cfr-72',
+      name: 'Cheran CFR 72 Roll-to-Roll Sublimation Transfer (72 in)',
+      subcategory: 'Roll-to-Roll Sublimation',
+      brand: 'Cheran',
+      model: 'CFR 72',
+      series: 'SWIFT',
+      sizeLabel: 'Width: 72 inches',
+      image: 'assets/images/illustrative/cheran-cfr-swift-roll-sublimation.jpg',
+      badge: 'SWIFT Series · 72"',
+      shortSummary: 'Cheran CFR 72 (SWIFT series) roll-to-roll sublimation transfer machine, 72 inches wide.',
+      overview: 'Cheran CFR 72 roll-to-roll sublimation transfer machine in the SWIFT series with a 72-inch working width. Contact our team for drum, power, and production speed details.',
+      specRows: [{ label: 'Working Width', value: '72 inches' }],
+      applications: ['Wide-Format Sublimation', 'Home Textiles & Flags', 'Continuous Roll Production']
+    },
+
+    // 3.4.2 Jumbo Sublimation Transfer – Double Tray
+    {
+      id: 'cheran-cfj-2436',
+      name: 'Cheran CFJ 2436 Jumbo Sublimation Transfer (26 × 38 in)',
+      subcategory: 'Jumbo Sublimation',
+      brand: 'Cheran',
+      model: 'CFJ 2436',
+      sizeLabel: 'Transfer size: 26 × 38 inches',
+      extraSpec: 'Double Tray',
+      image: 'assets/images/illustrative/cheran-cfj-jumbo-double-tray.jpg',
+      badge: 'Double Tray · 26×38"',
+      shortSummary: 'Cheran CFJ 2436 double-tray jumbo sublimation transfer machine, 26 × 38 inches.',
+      overview: 'Cheran CFJ 2436 jumbo sublimation transfer machine with double tray configuration and 26 × 38 inch transfer size. Contact NextGen for full power and pressure specifications.',
+      specRows: [
+        { label: 'Transfer Size', value: '26 × 38 inches' },
+        { label: 'Configuration', value: 'Double Tray' }
+      ],
+      applications: ['All-Over Sublimation', 'Double-Tray Batch Production', 'Sportswear Panels']
+    },
+    {
+      id: 'cheran-cfj-3040',
+      name: 'Cheran CFJ 3040 Jumbo Sublimation Transfer (32 × 42 in)',
+      subcategory: 'Jumbo Sublimation',
+      brand: 'Cheran',
+      model: 'CFJ 3040',
+      sizeLabel: 'Transfer size: 32 × 42 inches',
+      extraSpec: 'Double Tray',
+      image: 'assets/images/illustrative/cheran-cfj-jumbo-double-tray.jpg',
+      badge: 'Double Tray · 32×42"',
+      shortSummary: 'Cheran CFJ 3040 double-tray jumbo sublimation transfer machine, 32 × 42 inches.',
+      overview: 'Cheran CFJ 3040 jumbo sublimation transfer machine with double tray configuration and 32 × 42 inch transfer size. Contact NextGen for full power and pressure specifications.',
+      specRows: [
+        { label: 'Transfer Size', value: '32 × 42 inches' },
+        { label: 'Configuration', value: 'Double Tray' }
+      ],
+      applications: ['All-Over Sublimation', 'Double-Tray Batch Production', 'Large Apparel Panels']
+    },
+    {
+      id: 'cheran-cfj-3646',
+      name: 'Cheran CFJ 3646 Jumbo Sublimation Transfer (38 × 48 in)',
+      subcategory: 'Jumbo Sublimation',
+      brand: 'Cheran',
+      model: 'CFJ 3646',
+      sizeLabel: 'Transfer size: 38 × 48 inches',
+      extraSpec: 'Double Tray',
+      image: 'assets/images/illustrative/cheran-cfj-jumbo-double-tray.jpg',
+      badge: 'Double Tray · 38×48"',
+      shortSummary: 'Cheran CFJ 3646 double-tray jumbo sublimation transfer machine, 38 × 48 inches.',
+      overview: 'Cheran CFJ 3646 jumbo sublimation transfer machine with double tray configuration and 38 × 48 inch transfer size. Contact NextGen for full power and pressure specifications.',
+      specRows: [
+        { label: 'Transfer Size', value: '38 × 48 inches' },
+        { label: 'Configuration', value: 'Double Tray' }
+      ],
+      applications: ['Jumbo Sublimation Transfer', 'High-Throughput Workshops', 'Home Textiles & Apparel']
+    },
+    {
+      id: 'cheran-cfj-4050',
+      name: 'Cheran CFJ 4050 Jumbo Sublimation Transfer (42 × 52 in)',
+      subcategory: 'Jumbo Sublimation',
+      brand: 'Cheran',
+      model: 'CFJ 4050',
+      sizeLabel: 'Transfer size: 42 × 52 inches',
+      extraSpec: 'Double Tray',
+      image: 'assets/images/illustrative/cheran-cfj-jumbo-double-tray.jpg',
+      badge: 'Double Tray · 42×52"',
+      shortSummary: 'Cheran CFJ 4050 double-tray jumbo sublimation transfer machine, 42 × 52 inches.',
+      overview: 'Cheran CFJ 4050 jumbo sublimation transfer machine with double tray configuration and 42 × 52 inch transfer size. Contact NextGen for full power and pressure specifications.',
+      specRows: [
+        { label: 'Transfer Size', value: '42 × 52 inches' },
+        { label: 'Configuration', value: 'Double Tray' }
+      ],
+      applications: ['Extra-Large Sublimation Panels', 'Double-Tray Production', 'Commercial Textile Printing']
+    },
+
+    // 3.5 Rhinestone Setting Machines
+    {
+      id: 'ds-tech-ds40-6c',
+      name: 'DS Tech DS40-6C Rhinestone Setting Machine',
+      subcategory: 'Rhinestone Setting',
+      brand: 'DS Tech',
+      model: 'DS40-6C',
+      sizeLabel: 'Working area: 400 × 400 mm',
+      extraSpec: '6-stone feeder',
+      image: 'assets/images/illustrative/ds-tech-ds40-6c-rhinestone-setter.jpg',
+      badge: '6-Stone Feeder',
+      shortSummary: 'DS Tech DS40-6C rhinestone setting machine with 400 × 400 mm working area and six-stone feeder.',
+      overview: 'DS Tech DS40-6C rhinestone setting machine featuring a 400 × 400 mm working area and a 6-stone feeder. Contact NextGen for speed, stone size compatibility, and commercial quotation.',
+      specRows: [
+        { label: 'Working Area', value: '400 × 400 mm' },
+        { label: 'Feeder Configuration', value: '6-stone feeder' }
+      ],
+      applications: ['Garment Embellishment', 'Fashion & Apparel Decoration', 'Motif & Stone Setting']
+    },
+
+    // 4. Laser Cutting Machines
+    {
+      id: 'gbos-gh16107',
+      name: 'GBOS GH16107 Laser Cutting Machine (1600 × 1000 mm)',
+      categoryId: 'laser-cutting-machines',
+      categoryLabel: 'Laser Cutting Machines',
+      subcategory: 'Laser Cutting',
+      brand: 'GBOS',
+      model: 'GH16107',
+      sizeLabel: 'Cutting area: 1600 × 1000 mm',
+      image: 'assets/images/illustrative/gbos-gh16107-laser-cutter.jpg',
+      badge: '1600 × 1000 mm',
+      shortSummary: 'GBOS GH16107 laser cutting machine with 1600 × 1000 mm cutting area.',
+      overview: 'GBOS GH16107 laser cutting machine listed with a 1600 × 1000 mm cutting area. Note: SWIFT is treated as a series name, not a separate product. Contact NextGen for laser power, supported materials, and availability.',
+      specRows: [{ label: 'Cutting Area', value: '1600 × 1000 mm' }],
+      applications: ['Industrial Laser Cutting', 'Garment & Textile Panels', 'Large-Format Sheet Processing']
+    },
+
+    // 5.1 Embroidery Machine Spare Parts & Accessories
+    {
+      id: 'embroidery-spare-parts-accessories',
+      name: 'Embroidery Machine Spare Parts & Accessories',
+      categoryId: 'spare-parts',
+      categoryLabel: 'Spare Parts · Embroidery',
+      subcategory: 'Embroidery Spare Parts',
+      brand: 'Multi-Brand',
+      sizeLabel: '12 listed components & frames',
+      extraSpec: 'Needles, bobbins, hoops, frames & step motor',
+      image: 'assets/images/illustrative/embroidery-spare-parts-accessories.jpg',
+      badge: 'Embroidery Parts',
+      shortSummary: 'Replacement spare parts and accessories for embroidery machines including needles, bobbins, hook shuttle, magnetic hoops, frames, and step motors.',
+      overview: 'Client-listed embroidery machine spare parts and accessories: Embroidery Needles, Bobbins, Bobbin Cases, Presser Foot, Timing Belts, Hook Shuttle, Bobbin Winder, Magnetic Hoops and Hoop Station, Shoe Frame, Socks Frame, 18-in-1 Embroidery Frames, and Step Motor. Share machine model and part code to confirm stock.',
+      specRows: [
+        { label: 'Included Items', value: 'Embroidery Needles, Bobbins, Bobbin Cases, Presser Foot, Timing Belts, Hook Shuttle, Bobbin Winder, Magnetic Hoops & Hoop Station, Shoe Frame, Socks Frame, 18-in-1 Embroidery Frames, Step Motor' },
+        { label: 'Ordering Method', value: 'Share machine model and part code via phone or WhatsApp (+971 50 734 6749)' }
+      ],
+      applications: ['Embroidery Machine Maintenance', 'Cap, Shoe & Sock Framing', 'Workshop Spares']
+    },
+
+    // 5.2 DTF Printing Machine Spare Parts & Consumables
+    {
+      id: 'dtf-spare-parts-consumables',
+      name: 'DTF Printing Machine Spare Parts & Consumables',
+      categoryId: 'spare-parts',
+      categoryLabel: 'Spare Parts · DTF Printing',
+      subcategory: 'DTF Spare Parts & Consumables',
+      brand: 'Multi-Brand',
+      sizeLabel: '9 listed parts & consumables',
+      extraSpec: 'Print head, PET roll, fixer powder & sensors',
+      image: 'assets/images/illustrative/dtf-spare-parts-consumables.jpg',
+      badge: 'DTF Parts & Consumables',
+      shortSummary: 'DTF printer spare parts and consumables including ink print head, PET roll, fixer powder, cables, step motor, and limit sensor.',
+      overview: 'Client-listed DTF printing machine spare parts and consumables: Ink Print Head, Ink Pad, DTF PET Roll, DTF Fixer Powder, Nozzle, Print Head Cable, Harness Cable, Step Motor, and Limit Sensor. Share printer model to confirm compatibility and stock.',
+      specRows: [
+        { label: 'Included Items', value: 'Ink Print Head, Ink Pad, DTF PET Roll, DTF Fixer Powder, Nozzle, Print Head Cable, Harness Cable, Step Motor, Limit Sensor' },
+        { label: 'Ordering Method', value: 'Share printer model and part code via phone or WhatsApp (+971 50 734 6749)' }
+      ],
+      applications: ['DTF Printer Maintenance', 'Transfer Film & Powder Supply', 'Printhead Replacement']
+    }
+  ];
+
+  additions.forEach(function (cfg) {
+    upsertProduct(buildEntry(cfg));
+  });
+})();
+
+
+// Flag entries that still lack a real client reference photo or full 4-angle gallery.
+(function () {
+  window.NEXTGEN_DATA.products.forEach(function (item) {
+    if (!item.image && (!Array.isArray(item.gallery) || !item.gallery.length)) {
+      item.reviewFlag = 'Client photo needed — not yet supplied';
+    }
+  });
+})();
+
+// Map the 25 client-supplied product photos (restyled onto dark charcoal + orange studio backdrop).
+// Slide 1 is the full supplied machine; Slides 2–4 are real detail views extracted from the same photo
+// until additional multi-angle photographs or AI-rotated views (once generator quota resets) are supplied.
+// Conflict entries (Image 05: 30 cm vs 26 cm; Image 16: CFR 30 vs CFR 50) are explicitly flagged.
+(function () {
+  const BASE = 'assets/images/client-products/rethemed/';
+  const CLIENT_PHOTO_MAP = {
+    'xinflying-a3-dtf-printer': '01-xinflying-a3-dtf-30cm',
+    'xinflying-a1-dtf-printer': '02-xinflying-a1-dtf-60cm',
+    'yinghe-a3-dtf-printer': '03-yinghe-a3-dtf-30cm',
+    'yinghe-a1-dtf-printer': '04-yinghe-a1-dtf-60cm',
+    'xinflying-a3-uv-dtf-printer': '05-xinflying-a3-uv-dtf-listed-30cm-image-label-26cm',
+    'xinflying-a1-uv-dtf-printer': '06-xinflying-a1-uv-dtf-60cm',
+    'xinflying-uv-flatbed-printer': '07-xinflying-uv-flatbed-40x60cm',
+    'xinflying-cylindrical-uv-printer': '08-xinflying-cylindrical-uv',
+    'yinghe-a3-uv-dtf-printer': '09-yinghe-a3-uv-dtf-30cm',
+    'yinghe-a1-uv-dtf-printer': '10-yinghe-a1-uv-dtf-60cm',
+    'yinghe-uv-flatbed-printer': '11-yinghe-uv-flatbed-40x60cm',
+    'yinghe-cylindrical-uv-printer': '12-yinghe-cylindrical-uv',
+    'cheran-cf-2002': '13-cheran-cf-2002-40x50cm',
+    'cheran-cf-2030': '14-cheran-cf-2030-50x75cm',
+    'cheran-cf-2730': '15-cheran-cf-2730-60x75cm',
+    'cheran-cfr-30': '16-cheran-cfr-attached-label-cfr50-confirm-model',
+    'cheran-cfr-44': '17-cheran-cfr-44in',
+    'cheran-cfr-65': '18-cheran-cfr-65in',
+    'cheran-cfr-72': '19-cheran-cfr-72in',
+    'cheran-cfj-2436': '20-cheran-cfj-2436-26x38in',
+    'cheran-cfj-3040': '21-cheran-cfj-3040-32x42in',
+    'cheran-cfj-3646': '22-cheran-cfj-3646-38x48in',
+    'cheran-cfj-4050': '23-cheran-cfj-4050-42x52in',
+    'ds-tech-ds40-6c': '24-ds-tech-ds40-6c-400x400-6-feeder',
+    'gbos-gh16107': '25-gbos-gh16107-1600x1000mm'
+  };
+
+  window.NEXTGEN_DATA.products.forEach(function (p) {
+    const stem = CLIENT_PHOTO_MAP[p.id];
+    if (!stem) return;
+
+    p.image = BASE + stem + '-01-hero.jpg';
+    p.gallery = [
+      BASE + stem + '-01-hero.jpg',
+      BASE + stem + '-02-upper-detail.jpg',
+      BASE + stem + '-03-controls-detail.jpg',
+      BASE + stem + '-04-workzone-detail.jpg'
+    ];
+    p.galleryCaptions = [
+      p.name + ' — client-supplied photo (charcoal & orange studio backdrop)',
+      p.name + ' — upper frame / head detail view',
+      p.name + ' — control panel & interface detail view',
+      p.name + ' — working zone / roller / bed detail view'
+    ];
+    p.isIllustrative = false;
+    p.hasCropAngles = true;
+    p.reviewFlag = p.pendingConfirmation
+      ? 'Size / specification pending confirmation'
+      : 'Client-supplied photo (restyled backdrop)';
+
+    // Flag explicit label-vs-list conflicts (do not present conflicting labels as confirmed)
+    if (p.id === 'xinflying-a3-uv-dtf-printer') {
+      p.name = 'Xinflying A3 UV DTF Printer (Width Pending Confirmation)';
+      p.badge = 'Confirm: 30 cm vs 26 cm';
+      p.pendingConfirmation = true;
+      p.conflictNote = 'Conflict flagged: catalogue list states 30 cm, while supplied image 05 reads "26cm". Confirm exact width before publishing.';
+      p.reviewFlag = '⚠ Conflict: list says 30 cm, image reads 26 cm — pending confirmation';
+      p.shortSummary = 'Xinflying A3 UV DTF printer — width conflict flagged (list says 30 cm; supplied image reads 26 cm).';
+      p.overview = 'Xinflying A3 UV DTF Printer. IMPORTANT: The client catalogue list states 30 cm, whereas the supplied image (05) visibly reads 26 cm. Please confirm the exact width and specifications before publishing.';
+      p.cardSpecs = ['Brand: Xinflying', 'Width pending confirmation (30 cm vs 26 cm)'];
+      p.hoverSpecs = ['Brand: Xinflying', '⚠ List: 30 cm · Image 05: 26 cm', 'Confirm before publishing'];
+      p.specs = [
+        { label: 'Brand', value: 'Xinflying' },
+        { label: 'Category', value: 'UV Printing' },
+        { label: 'Size / Width', value: 'Pending confirmation (list states 30 cm; supplied image 05 reads 26 cm)', placeholder: true },
+        { label: 'Full Technical Specifications', value: '[Editable Placeholder: Confirm verified specifications, printhead & pricing on enquiry]', placeholder: true }
+      ];
+    }
+
+    if (p.id === 'cheran-cfr-30') {
+      p.name = 'Cheran CFR Roll-to-Roll Sublimation Transfer (Model Pending Confirmation)';
+      p.model = 'CFR (30 vs 50 pending confirmation)';
+      p.badge = 'Confirm: CFR 30 vs CFR 50';
+      p.pendingConfirmation = true;
+      p.conflictNote = 'Conflict flagged: catalogue list states Cheran CFR 30 (30 in), while supplied image 16 reads "CFR 50". Confirm exact model before publishing.';
+      p.reviewFlag = '⚠ Conflict: list says CFR 30, image reads CFR 50 — pending confirmation';
+      p.shortSummary = 'Cheran CFR (SWIFT series) roll-to-roll sublimation transfer — model conflict flagged (list says CFR 30; supplied image reads CFR 50).';
+      p.overview = 'Cheran CFR roll-to-roll sublimation transfer machine in the SWIFT series. IMPORTANT: The client catalogue list states CFR 30 (30 inches), whereas the supplied image (16) visibly reads CFR 50. Please confirm the exact model and width before publishing.';
+      p.cardSpecs = ['Brand: Cheran', 'Series: SWIFT', 'Model pending confirmation (CFR 30 vs CFR 50)'];
+      p.hoverSpecs = ['Brand: Cheran', 'Series: SWIFT', '⚠ List: CFR 30 · Image 16: CFR 50', 'Confirm before publishing'];
+      p.specs = [
+        { label: 'Brand', value: 'Cheran' },
+        { label: 'Category', value: 'Roll-to-Roll Sublimation' },
+        { label: 'Series', value: 'SWIFT series (not a separate product)' },
+        { label: 'Model / Width', value: 'Pending confirmation (list states CFR 30 / 30 in; supplied image 16 reads CFR 50)', placeholder: true },
+        { label: 'Full Technical Specifications', value: '[Editable Placeholder: Confirm verified specifications, drum size & pricing on enquiry]', placeholder: true }
+      ];
+    }
+  });
 })();

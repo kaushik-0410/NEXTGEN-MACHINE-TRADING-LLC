@@ -207,10 +207,21 @@
     const headsSelect = document.querySelector('[data-emb-filter="heads"]');
     const typeSelect = document.querySelector('[data-emb-filter="machineType"]');
     const clearFilters = document.querySelector('[data-clear-emb]');
+    const printingFilters = document.querySelector('[data-printing-filters]');
+    const printFilterInputs = Array.from(document.querySelectorAll('[data-print-filter]'));
+    const printSubSelect = document.querySelector('[data-print-filter="subcategory"]');
+    const printBrandSelect = document.querySelector('[data-print-filter="brand"]');
+    const clearPrintFilters = document.querySelector('[data-clear-print]');
 
     function getEmbroideryProducts() {
       return window.NEXTGEN_DATA.products.filter(function (p) {
         return !p.catalogueLegacy && p.categoryId === 'embroidery-machines';
+      });
+    }
+
+    function getPrintingProducts() {
+      return window.NEXTGEN_DATA.products.filter(function (p) {
+        return !p.catalogueLegacy && p.categoryId === 'printing-machines';
       });
     }
 
@@ -262,6 +273,40 @@
       updateEmbroideryFilterOptions();
     }
 
+    function updatePrintingFilterOptions() {
+      const printProducts = getPrintingProducts();
+      const subcategories = [];
+      printProducts.forEach(function (p) {
+        if (p.subcategory && subcategories.indexOf(p.subcategory) === -1) {
+          subcategories.push(p.subcategory);
+        }
+      });
+      populateSelectOptions(printSubSelect, 'All subcategories', subcategories);
+
+      const selectedSub = printSubSelect ? printSubSelect.value : '';
+      const subMatches = selectedSub
+        ? printProducts.filter(function (p) { return p.subcategory === selectedSub; })
+        : printProducts;
+
+      const brands = [];
+      subMatches.forEach(function (p) {
+        if (p.brand && brands.indexOf(p.brand) === -1) brands.push(p.brand);
+      });
+      populateSelectOptions(printBrandSelect, 'All brands', brands);
+    }
+
+    function resetPrintingFilters() {
+      printFilterInputs.forEach(function (input) { input.value = ''; });
+      updatePrintingFilterOptions();
+    }
+
+    function getCategoryCount(catId) {
+      return window.NEXTGEN_DATA.products.filter(function (item) {
+        if (item.catalogueLegacy) return false;
+        return catId === 'all' || item.categoryId === catId;
+      }).length;
+    }
+
     const categories = [{ id: 'all', name: 'All Equipment' }].concat(
       window.NEXTGEN_DATA.categories.map(function (c) {
         return { id: c.id, name: c.name };
@@ -276,10 +321,12 @@
       pillsWrap.innerHTML = categories
         .map(function (cat) {
           const isActive = cat.id === activeCategory;
+          const catCount = getCategoryCount(cat.id);
           return (
             '<button type="button" class="filter-pill' + (isActive ? ' is-active' : '') + '"' +
             ' data-category="' + escapeHtml(cat.id) + '" aria-pressed="' + String(isActive) + '">' +
             escapeHtml(cat.name) +
+            '<span class="filter-pill__count">(' + catCount + ')</span>' +
             '</button>'
           );
         })
@@ -295,9 +342,23 @@
         if (activeCategory === 'embroidery-machines' && filterInputs.some(function (input) {
           return input.value && String(item[input.dataset.embFilter]) !== input.value;
         })) return false;
+        if (activeCategory === 'printing-machines' && printFilterInputs.some(function (input) {
+          return input.value && String(item[input.dataset.printFilter]) !== input.value;
+        })) return false;
         if (!q) return true;
-        const haystack = [item.name, item.categoryLabel, item.shortSummary, item.overview]
+        const haystack = [
+          item.name,
+          item.categoryLabel,
+          item.subcategory,
+          item.brand,
+          item.series,
+          item.model,
+          item.badge,
+          item.shortSummary,
+          item.overview
+        ]
           .concat(item.cardSpecs || [])
+          .filter(Boolean)
           .join(' ')
           .toLowerCase();
         return haystack.indexOf(q) !== -1;
@@ -332,7 +393,9 @@
       if (!btn) return;
       activeCategory = btn.getAttribute('data-category');
       resetEmbroideryFilters();
+      resetPrintingFilters();
       if (embroideryFilters) embroideryFilters.hidden = activeCategory !== 'embroidery-machines';
+      if (printingFilters) printingFilters.hidden = activeCategory !== 'printing-machines';
       const url = new URL(window.location.href);
       if (activeCategory === 'all') {
         url.searchParams.delete('category');
@@ -352,7 +415,9 @@
     }
 
     if (embroideryFilters) embroideryFilters.hidden = activeCategory !== 'embroidery-machines';
+    if (printingFilters) printingFilters.hidden = activeCategory !== 'printing-machines';
     updateEmbroideryFilterOptions();
+    updatePrintingFilterOptions();
     filterInputs.forEach(function (input) {
       input.addEventListener('change', function () {
         if (input === brandSelect) {
@@ -361,9 +426,25 @@
         renderGrid();
       });
     });
+    printFilterInputs.forEach(function (input) {
+      input.addEventListener('change', function () {
+        if (input === printSubSelect) {
+          updatePrintingFilterOptions();
+        }
+        renderGrid();
+      });
+    });
     if (clearFilters) {
       clearFilters.addEventListener('click', function () {
         resetEmbroideryFilters();
+        if (searchInput) searchInput.value = '';
+        searchTerm = '';
+        renderGrid();
+      });
+    }
+    if (clearPrintFilters) {
+      clearPrintFilters.addEventListener('click', function () {
+        resetPrintingFilters();
         if (searchInput) searchInput.value = '';
         searchTerm = '';
         renderGrid();
@@ -400,6 +481,7 @@
     const variantsWrap = document.querySelector('[data-detail-variants]');
     const appsList = document.querySelector('[data-detail-apps]');
     const brochureWrap = document.querySelector('[data-detail-brochure]');
+    const mediaNoteEl = document.querySelector('[data-detail-media-note]');
     const relatedWrap = document.querySelector('[data-detail-related]');
     const productSelect = document.querySelector('#quote-product');
 
@@ -408,6 +490,30 @@
     if (catEl) catEl.textContent = machine.categoryLabel || 'Flagged for Client Confirmation';
     if (badgeEl) badgeEl.textContent = machine.badge;
     if (overviewEl) overviewEl.textContent = machine.overview;
+
+    if (mediaNoteEl) {
+      if (machine.conflictNote || machine.isIllustrative || machine.hasIllustrativeViews || machine.hasCropAngles || machine.pendingConfirmation) {
+        const parts = [];
+        if (machine.conflictNote) {
+          parts.push('⚠ ' + machine.conflictNote);
+        }
+        if (machine.isIllustrative) {
+          parts.push('Illustrative concept view matching NextGen’s theme — not an official manufacturer photo.');
+        } else if (machine.hasCropAngles) {
+          parts.push('Slide 1 is the client-supplied photo (charcoal/orange studio backdrop). Slides 2–4 are real detail views extracted from the same supplied photo while awaiting multi-angle shots.');
+        } else if (machine.hasIllustrativeViews) {
+          parts.push('Includes illustrative concept angle views where official multi-angle photos are not yet supplied.');
+        }
+        if (machine.pendingConfirmation && !machine.conflictNote) {
+          parts.push('Size / specification marked "Not provided" and pending confirmation.');
+        }
+        parts.push('Request verified full specs on enquiry.');
+        mediaNoteEl.textContent = parts.join(' ');
+        mediaNoteEl.hidden = false;
+      } else {
+        mediaNoteEl.hidden = true;
+      }
+    }
 
     if (mainImg) {
       if (machine.image) {
@@ -422,21 +528,38 @@
     }
 
     if (thumbsWrap) {
-      // Remove the legacy thumbnail grid on all product detail pages.
       thumbsWrap.innerHTML = '';
       thumbsWrap.hidden = true;
     }
 
+    const captionEl = document.querySelector('[data-gallery-caption]');
     const galleryWrap = document.querySelector('.detail-gallery');
     const galleryStage = document.querySelector('.detail-gallery__main');
     if (galleryWrap && galleryStage && mainImg && mainImg.isConnected) {
       const imageGallery = Array.isArray(machine.gallery) && machine.gallery.length
         ? machine.gallery
         : (machine.image ? [machine.image] : []);
+      const customCaptions = Array.isArray(machine.galleryCaptions) ? machine.galleryCaptions : [];
+      function deriveCaption(src, idx) {
+        if (customCaptions[idx]) return customCaptions[idx];
+        const base = String(src || '').split('/').pop().replace(/\.[^.]+$/, '');
+        const cleaned = base
+          .replace(/^(?:juki-ddl-8000c|battistella-saturnino|galaxy-gx1201|jack-f6)-?\d*-?/i, '')
+          .replace(/[-_]+/g, ' ')
+          .replace(/\s+\d+$/, '')
+          .trim();
+        if (!cleaned) return machine.name + ' — view ' + (idx + 1);
+        const titled = cleaned.charAt(0).toUpperCase() + cleaned.slice(1);
+        return machine.name + ' — ' + titled;
+      }
+
       const hasVideoSlide = Boolean(machine.video && mainVideo && videoSource);
-      const slides = (hasVideoSlide ? [{ type: 'video', src: machine.video }] : []).concat(
-        imageGallery.map(function (src) {
-          return { type: 'image', src: src };
+      const slides = (hasVideoSlide
+        ? [{ type: 'video', src: machine.video, poster: machine.image || '', caption: machine.name + ' — product video overview' }]
+        : []
+      ).concat(
+        imageGallery.map(function (src, idx) {
+          return { type: 'image', src: src, caption: deriveCaption(src, idx) };
         })
       );
 
@@ -472,11 +595,65 @@
           '<button type="button" class="detail-gallery__btn" data-gallery-next aria-label="Next slide">' +
             '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg>' +
           '</button>';
-        galleryWrap.appendChild(controls);
+        if (captionEl && captionEl.parentNode === galleryWrap) {
+          galleryWrap.insertBefore(controls, captionEl);
+        } else {
+          galleryWrap.appendChild(controls);
+        }
+
+        const thumbButtons = [];
+        if (thumbsWrap) {
+          thumbsWrap.innerHTML = slides
+            .map(function (slide, idx) {
+              const imgSrc = slide.type === 'video' ? (slide.poster || machine.image || '') : slide.src;
+              const playOverlay = slide.type === 'video'
+                ? '<span class="detail-gallery__thumb-play" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor"><polygon points="6 4 20 12 6 20 6 4"/></svg></span>'
+                : '';
+              return (
+                '<button type="button" class="detail-gallery__thumb' + (idx === 0 ? ' is-active' : '') + '"' +
+                ' data-gallery-thumb="' + idx + '" aria-label="Show slide ' + (idx + 1) + ': ' + escapeHtml(slide.caption) + '"' +
+                ' aria-current="' + (idx === 0 ? 'true' : 'false') + '">' +
+                  (imgSrc ? '<img src="' + escapeHtml(imgSrc) + '" alt="" loading="lazy">' : '') +
+                  playOverlay +
+                '</button>'
+              );
+            })
+            .join('');
+          thumbsWrap.hidden = false;
+          thumbsWrap.querySelectorAll('[data-gallery-thumb]').forEach(function (btn) {
+            thumbButtons.push(btn);
+            btn.addEventListener('click', function () {
+              const idx = Number(btn.getAttribute('data-gallery-thumb'));
+              if (!Number.isNaN(idx)) showSlide(idx);
+            });
+          });
+        }
 
         const prevBtn = controls.querySelector('[data-gallery-prev]');
         const nextBtn = controls.querySelector('[data-gallery-next]');
         const counterEl = controls.querySelector('[data-gallery-counter]');
+
+        function updateActiveThumb(idx) {
+          thumbButtons.forEach(function (btn, i) {
+            const active = i === idx;
+            btn.classList.toggle('is-active', active);
+            btn.setAttribute('aria-current', active ? 'true' : 'false');
+            if (active && thumbsWrap && typeof btn.offsetLeft === 'number') {
+              const left = btn.offsetLeft - (thumbsWrap.clientWidth / 2) + (btn.clientWidth / 2);
+              thumbsWrap.scrollTo({ left: Math.max(0, left), behavior: 'smooth' });
+            }
+          });
+        }
+
+        function updateCaption(slide) {
+          if (!captionEl) return;
+          if (slide && slide.caption) {
+            captionEl.textContent = slide.caption;
+            captionEl.hidden = false;
+          } else {
+            captionEl.hidden = true;
+          }
+        }
 
         function preloadNext() {
           const nextSlide = slides[(currentIndex + 1) % slides.length];
@@ -528,6 +705,8 @@
           if (counterEl) {
             counterEl.textContent = (currentIndex + 1) + ' / ' + slides.length;
           }
+          updateCaption(slide);
+          updateActiveThumb(currentIndex);
 
           if (slide.type === 'video' && mainVideo && videoSource) {
             mainImg.classList.remove('is-fading');
@@ -565,8 +744,7 @@
           }
           const wasHidden = mainImg.hidden;
           mainImg.hidden = false;
-          const photoIndex = currentIndex - (hasVideoSlide ? 1 : 0) + 1;
-          const photoAlt = machine.name + ' — photo ' + photoIndex + ' of ' + imageGallery.length;
+          const photoAlt = slide.caption || (machine.name + ' — photo ' + (currentIndex + 1));
 
           if (skipFade || reduceMotion || wasHidden) {
             mainImg.classList.remove('is-fading');
@@ -1095,8 +1273,8 @@
           });
           if (volume !== 'small') {
             items.push({
-              machine: findProd('industrial-sewing-systems'),
-              why: 'Represents industrial lockstitch, overlock, and specialty stitching equipment for ongoing workshop or factory production.'
+              machine: findProd('juki-ddl-8000c'),
+              why: 'Direct-drive, high-speed 1-needle industrial lockstitch option for ongoing workshop or factory production.'
             });
           }
         } else if (volume === 'high') {

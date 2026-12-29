@@ -8,7 +8,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="css/styles.css?v=20261227b">
+  <link rel="stylesheet" href="css/styles.css?v=20261229e">
 </head>
 <body>
   <a class="skip-link" href="#main-content">Skip to main content</a>
@@ -113,6 +113,20 @@
           <button type="button" class="btn btn--outline-dark btn--sm" data-clear-emb>Clear Filters</button>
         </div>
 
+        <div class="embroidery-filters" data-printing-filters hidden>
+          <label>Subcategory
+            <select data-print-filter="subcategory" aria-label="Filter by Subcategory">
+              <option value="">All subcategories</option>
+            </select>
+          </label>
+          <label>Brand
+            <select data-print-filter="brand" aria-label="Filter by Brand">
+              <option value="">All brands</option>
+            </select>
+          </label>
+          <button type="button" class="btn btn--outline-dark btn--sm" data-clear-print>Clear Filters</button>
+        </div>
+
         <p style="margin: 0 0 20px; font-size: 0.9rem; font-weight: 600; color: var(--text-muted);" data-catalog-count aria-live="polite"></p>
 
         <div class="machines-grid" data-catalog-grid></div>
@@ -200,7 +214,7 @@
     </div>
   </footer>
 
-  <script src="js/catalog-data.js?v=20261227b"></script>
-  <script src="js/main.js?v=20261227b"></script>
+  <script src="js/catalog-data.js?v=20261229e"></script>
+  <script src="js/main.js?v=20261229e"></script>
 </body>
 </html>
